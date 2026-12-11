@@ -1,65 +1,110 @@
-# Design System: Dark Editorial, Branded From the V Mark
+# Design System: Blueprint and Breach (Scroll-Story Rebuild)
 
-Reference for everyone building pages on tech.vantixia.in. All styles live in `css/site.css`; behaviour in `js/site.js` (navigation, tables, year) and `js/motion.js` (reveals, progress bar, parallax, the Home sequence). Start every page from `docs/page-template.html`, then run `npm run sync`.
+Reference for everyone building pages on tech.vantixia.in. All styles live in `css/site.css`; the machine-readable summary is `DESIGN.md` at the repo root. The rebuild contract is `docs/superpowers/specs/2026-12-11-xql-rebuild-design.md`; typography follows vantixia.in by owner decision (`docs/reference/vantixia-in-typography.md`).
 
-Principles: quiet, print-like, high-contrast serif headlines; hairline rules instead of boxes and glows. Colour comes from the V mark itself: its blue for links, focus and actions, its red for attack and security moments, and the blue to red gradient only on the reading progress bar, key rules and the hero mark. The mark's slanted strokes are the one brand motif (see Motif). No glows, grid backgrounds, cut corners or gradient text. No stock photos or people. Spend boldness on type, the index list and the Home sequence; keep everything else calm.
+Principles: the page alternates two grounds by meaning. Paper chapters are building (cool drafting paper, blueprint-blue line work); ink chapters are breaking (near-black, and the only place the mark's red appears). Colour comes only from the V mark. No glows, shader backgrounds, glass, gradient text (except the 404 code) or invented proof.
+
+## Stylesheet Structure (Rebuild Phase 1, 2026-12-11)
+
+`css/site.css` declares `@layer tokens, base, chapter, layout, legacy, components, moments, utilities;`
+
+| Layer | Holds |
+|---|---|
+| `tokens` | Palette constants (`--c-*`), the design doc's names (`--ink`, `--paper`, `--mark-blue`, `--mark-red`), and every type, space, shape and motion value |
+| `base` | Element defaults, written only against tokens |
+| `chapter` | `[data-chapter="ink"]` and `[data-chapter="paper"]` set the semantic colour tokens; the page itself is ink; `html[data-theme]` gives the header the chapter beneath it |
+| `layout` | `.wrap`, `.grid`, `.chapter` (with `--h` for one or two screen heights) |
+| `legacy` | The pre-rebuild component rules (header, buttons, index list, cards, timeline, forms, prose and the rest below), rewired to the semantic tokens so every page keeps working mid-rebuild. A block is deleted once its replacement exists in `components` |
+| `components` | New components; they win over `legacy` |
+| `moments` | Maps the design-lab moment vocabulary onto ours inside `[data-moment]` (`--ink` there is the text colour, `--bg` the ground, `--s-*` space, `--t-*` type) |
+| `utilities` | Single-purpose helpers (`.visually-hidden`) |
+
+Rule: components read semantic tokens only. Never read `--ink` or `--paper` for a colour inside a component; palette constants (`--c-*`) belong to the chapter layer.
 
 ## Tokens
 
-### Colour
-
-| Token | Value | Use | Contrast on `--ink` |
-|---|---|---|---|
-| `--ink` | `#0c0d10` | Page background (cooled slightly from `#0e0d0b` so the blue sits in it) | |
-| `--ink-raised` | `#14151a` | Raised bands, cards, form fields | |
-| `--ink-raised-2` | `#1b1c22` | Inline code, rare third level | |
-| `--ivory` | `#ece7dd` | Body text, primary button fill | 15.77 : 1 |
-| `--ivory-bright` | `#f7f3ea` | Headings, emphasis | |
-| `--stone` | `#a9a296` | Secondary text, intros, descriptions | 7.68 : 1 |
-| `--faint` | `#9a9487` | Metadata and number labels only, never body copy | 6.44 : 1 (5.63 on `--ink-raised-2`) |
-| `--rule` / `--rule-strong` | ivory at 14% / 30% | Hairlines, borders | decorative |
-| `--blue-text` / `--blue-text-hover` | `#8fb0f5` / `#b9cdfa` | Links, focus ring, external link-outs (replaces the old cyan) | 8.97 / 12.19 : 1 (7.85 / 10.66 on `--ink-raised-2`) |
-| `--red-text` | `#ff8f95` | Text tied to the attack stage | 8.90 : 1 (7.78 on `--ink-raised-2`) |
-| `--blue-ui` / `--red-ui` | `#5f86e6` / `#ff6670` | Strokes and boundaries that carry meaning (need 3 : 1) | 5.59 / 6.84 : 1 |
-| `--ok` / `--err` | `#8fc99a` / `#f08a7e` | Form success and error states only | 10.17 / 8.00 : 1 |
-
-#### Brand colours (sampled from `img/vantixia-mark.png`)
-
-Sampled from the mark's opaque pixels with a small PNG decoder (no dependencies): the most frequent colours of each stroke, where the mark is unshaded.
+### Palette Constants
 
 | Token | Value | Use |
 |---|---|---|
-| `--v-blue` | `#0145c0` | The mark's blue: fills and strokes only (2.42 : 1, never text) |
-| `--v-blue-light` / `--v-blue-deep` | `#0569d1` / `#02178a` | The light and shaded ends of the mark's blue |
-| `--v-red` | `#e60d1e` | The mark's red: fills and strokes only (4.11 : 1, never body text) |
-| `--v-red-deep` | `#9a0415` | The shaded end of the mark's red |
-| `--v-gradient` | light blue, blue, red, left to right | The mark's own direction. Only on the progress bar, the current nav rule and the motif |
+| `--c-ink` (`--ink`) | `#07090d` | Ink chapter ground (cool near-black; the old `#0c0d10` is retired) |
+| `--c-ink-raised` (`--ink-raised`) | `#10141c` | Panels on ink |
+| `--c-ink-raised-2` | `#171c26` | Panels on panels |
+| `--c-paper` (`--paper`) | `#e8ebf0` | Paper chapter ground (cool drafting paper, not warm cream) |
+| `--c-paper-raised` | `#f5f7fa` | Cards on paper |
+| `--c-paper-sunk` | `#dde1e8` | Wells on paper |
+| `--c-paper-ink` (`--paper-ink`) | `#0d1220` | Headings on paper |
+| `--c-mark-blue` (`--mark-blue`, `--v-blue`) | `#0145c0` | The mark's blue: strokes, fills, line work, buttons and links on paper |
+| `--c-mark-blue-light` / `-deep` | `#0569d1` / `#02178a` | The mark's light and shaded blue |
+| `--c-mark-red` (`--mark-red`, `--v-red`) | `#e60d1e` | The mark's red: attack moments on ink only. 4.21:1 on ink, so never text |
+| `--c-mark-red-deep` | `#9a0415` | The mark's shaded red |
+| `--v-gradient` | blue to red, left to right | Progress bar, key rules, 404 code only |
 
-Rules: text never uses the pure mark colours, only the `-text` tints. Blue is the default accent; red is kept for the attack and security moments. No gradient text.
+### Chapter Tokens and Contrast
 
-Full ratio table (including on raised panels) is in the comment block at the top of `css/site.css`.
+Measured with WCAG 2.x relative luminance (script, and again in the browser by `tests/e2e/tokens.spec.ts`, which fails any text token under 4.5:1 or UI token under 3:1 on any surface of either ground).
+
+**Ink** (`:root`, `[data-chapter="ink"]`)
+
+| Token | Value | on ground `#07090d` | on raised `#10141c` | on raised-2 `#171c26` |
+|---|---|---|---|---|
+| `--text-strong` | `#f4f6fa` | 18.42 | 17.04 | 15.77 |
+| `--text` | `#dfe4ec` | 15.60 | 14.44 | 13.37 |
+| `--muted` | `#9aa3b2` | 7.83 | 7.25 | 6.71 |
+| `--faint` | `#8a93a3` | 6.44 | 5.96 | 5.51 |
+| `--blue-text` | `#8fb0f5` | 9.20 | 8.51 | 7.88 |
+| `--blue-text-hover` | `#b9cdfa` | 12.50 | 11.57 | 10.71 |
+| `--red-text` | `#ff8f95` | 9.12 | 8.44 | 7.81 |
+| `--ok` | `#8fc99a` | 10.43 | 9.65 | 8.93 |
+| `--err` | `#f08a7e` | 8.20 | 7.59 | 7.02 |
+| `--blue-ui` (3:1) | `#5f86e6` | 5.73 | 5.30 | 4.91 |
+| `--red-ui` (3:1) | `#ff6670` | 7.01 | 6.49 | 6.00 |
+| `--line-input` (3:1) | `#7d8494` | 5.31 | 4.92 | 4.55 |
+
+Button: `--btn-text` `#07090d` on `--btn-bg` `#f4f6fa`, 18.42. `--marker` (eyebrow marker) is `--red-text`. `--radius` 0.
+
+**Paper** (`[data-chapter="paper"]`)
+
+| Token | Value | on ground `#e8ebf0` | on raised `#f5f7fa` | on sunk `#dde1e8` |
+|---|---|---|---|---|
+| `--text-strong` | `#0d1220` | 15.63 | 17.40 | 14.24 |
+| `--text` | `#1f2636` | 12.65 | 14.09 | 11.53 |
+| `--muted` | `#4a5366` | 6.46 | 7.19 | 5.89 |
+| `--faint` | `#566074` | 5.29 | 5.89 | 4.82 |
+| `--blue-text` | `#0145c0` | 6.72 | 7.49 | 6.13 |
+| `--blue-text-hover` | `#02178a` | 11.78 | 13.11 | 10.73 |
+| `--red-text` | `#b00d1c` | 6.02 | 6.70 | 5.48 |
+| `--ok` | `#1f6b33` | 5.48 | 6.10 | 4.99 |
+| `--err` | `#a8261a` | 5.94 | 6.62 | 5.41 |
+| `--blue-ui` (3:1) | `#0145c0` | 6.72 | 7.49 | 6.13 |
+| `--red-ui` (3:1) | `#c40f1d` | 5.12 | 5.70 | 4.66 |
+| `--line-input` (3:1) | `#6b7486` | 3.93 | 4.38 | 3.58 |
+
+Button: `--btn-text` white on `--btn-bg` mark blue, 8.03. `--marker` is mark blue. `--radius` 6px.
+
+Hairlines (`--line`, `--line-strong`: text colour at 14% and 30%) are decorative separators, not information carriers. Selection: mark red with white text on both grounds.
 
 ### Type
 
-| Family | Token | Role | Weights shipped |
-|---|---|---|---|
-| Newsreader | `--font-display` | h1 to h4, statements, FAQ questions, index titles, pull-quotes | 300, 400, 400 italic |
-| Instrument Sans | `--font-body` | Body, UI, buttons, nav | 400, 500, 600 |
-| IBM Plex Mono | `--font-mono` | Number labels, metadata, code | 400, 500 |
+Every family, size, weight, tracking and leading is a custom property in the `tokens` layer:
+- Families: `--font-display`, `--font-body`, `--font-mono`, `--font-wordmark`, `--font-quote`.
+- Scales: `--fw-*`, `--lh-*`, `--ls-*`, `--step--2` to `--step-5`, `--fs-*`.
+- Roles: `--body-*`, `--heading-*`, `--h1-*` to `--h4-*`, `--hero-size`, `--lead-*`.
 
-Fluid scale (clamped between 360px and 1440px viewports): `--step--2` 12.5 to 13px (mono labels; nothing on the site renders below 12px), `--step--1` 15 to 16px (UI, nav, small print), `--step-0` 17 to 18px (body, card and list descriptions, buttons), `--step-1` 19 to 23px (lede), `--step-2` 23 to 32px (h3), `--step-3` 30 to 48px, `--step-4` 37 to 68px (h2), `--step-5` 42 to 84px (h1). The home hero title has its own clamp (42 to 78px).
+Base and legacy rules read only these. The role values are set by task 1.2 (vantixia.in typography); see the Typography section below once it lands.
 
-Rules: headings and buttons in title case; link labels and labels in sentence case ("Read the full profile on vantixia.in", "See how we work, stage by stage"); never all caps, except the wordmark; body copy max about 68 characters (`--measure`).
+### Space, Layout, Shape, Motion
 
-### Space, layout, shape, motion
+- Spacing: `--space-1` to `--space-7` (4px to 48px), fluid `--space-8` (48 to 80px), `--space-9` (64 to 100px), `--chapter-pad` (72 to 144px, chapter padding).
+- `.wrap`: max 1320px, fluid `--gutter`. `.grid`: 12 columns from 60rem, children span `--span`. `.chapter`: full-bleed band; `--h: 1 | 2` for one or two screens.
+- Radius: `--radius-ink` 0, `--radius-paper` 6px, exposed per chapter as `--radius`.
+- Motion: `--ease-out`, `--ease-draw`, `--dur-fast` 160ms, `--dur` 280ms, `--dur-slow` 900ms, `--dur-draw` 700ms, `--stagger` 70ms, `--v-angle` 33.2deg.
 
-- Spacing: `--space-1` to `--space-7` (4px to 48px), fluid `--space-8` (48 to 80px) and `--space-9` (64 to 100px, section padding). A section head sits 40 to 64px above its content.
-- `.wrap`: content container, max 1320px with fluid side gutters (`--gutter`).
-- Grid: 12 columns, `--col-gap`. Editorial convention: labels sit in columns 1 to 3, headings and content start at column 4 (`.rail-offset` applies that indent to any block).
-- Radius: `--radius` 2px on buttons and fields only. Cards are square.
-- Motion: `--ease-out`, `--dur-fast` 160ms, `--dur` 280ms, `--dur-slow` 900ms; for drawn lines `--ease-draw` and `--dur-draw` 700ms; `--stagger` 70ms between rows. `--v-angle` (33.2deg) is the mark's stroke angle off vertical. Everything is disabled under `prefers-reduced-motion` (see Motion).
+## Legacy Components (Pre-Rebuild; Being Replaced in Phases 3 and 5)
 
-## Components
+The sections below describe the pre-rebuild components that live in the `legacy` layer. Their colour names are now the semantic tokens (`--ivory` became `--text`, `--ivory-bright` `--text-strong`, `--stone` `--muted`, `--rule` `--line`, `--ink` `--ground`, `--ink-raised` `--raised`). The 3D Logo section remains current.
+
+## Components (Legacy)
 
 ### Layout
 

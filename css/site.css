@@ -4822,8 +4822,8 @@
     }
 
     body {
-      background: #fff;
-      color: #000;
+      background: var(--c-white);
+      color: var(--c-paper-ink);
     }
 
     h1,
@@ -4831,7 +4831,7 @@
     h3,
     h4,
     strong {
-      color: #000;
+      color: var(--c-paper-ink);
     }
   }
 }
@@ -5171,8 +5171,8 @@
     line-height: var(--lh-none);
     letter-spacing: var(--ls-none);
     background: linear-gradient(90deg, var(--blue-text), var(--red-text));
-    -webkit-background-clip: text;
-    background-clip: text;
+    /* impeccable-disable-next-line gradient-text -- owner decided: the vantixia.in typography spec allows gradient text on the 404 code only */
+    -webkit-background-clip: text; background-clip: text;
     color: transparent;
   }
 
@@ -5317,8 +5317,11 @@
 /* ========================================================================================================== */
 @layer moments {
   /* The design-lab moments (js/moments/<id>/moment.css, loaded unlayered) speak the lab's token names.
-     Inside a moment host those names point at ours. --ink is the lab's text colour, not our ground. */
-  [data-moment] {
+     Inside a moment host those names point at ours. --ink is the lab's text colour, not our ground. A custom
+     property is resolved where it is declared, so a chapter inside a moment (closing-lift's sheet) declares them
+     again: otherwise it would inherit the host's ground under its own text colours. */
+  [data-moment],
+  [data-moment] [data-chapter] {
     --ink: var(--text-strong);
     --bg: var(--ground);
     --ground-bg: var(--ground);
@@ -5338,6 +5341,24 @@
     --r-md: var(--radius);
     --r-lg: var(--radius);
     --nav-h: var(--header-h);
+  }
+
+  /* The lab's ground names for line-carries-colour's "from" option: base and surface are this chapter's own
+     grounds, inverse is the other ground (in alternating chapters, the one before). */
+  [data-moment][data-chapter],
+  [data-moment] [data-chapter] {
+    --p-bg: var(--ground);
+    --p-surface: var(--raised);
+  }
+
+  [data-moment][data-chapter="paper"],
+  [data-moment] [data-chapter="paper"] {
+    --p-inv-bg: var(--c-ink);
+  }
+
+  [data-moment][data-chapter="ink"],
+  [data-moment] [data-chapter="ink"] {
+    --p-inv-bg: var(--c-paper);
   }
 
   /* The pause button a moment adds to anything that moves by itself for more than 5 s (WCAG 2.2.2; the

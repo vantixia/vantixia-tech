@@ -2,7 +2,7 @@
    loop, and fades into the ground at both edges; the pause button sits outside the mask at the
    right. At rest the items wrap into a plain row. */
 .mo-mq { --mo-gap: 64px; --mo-dur: 40s; --mo-w: 1000px; position: relative; padding-block: var(--s-4); }
-.mo-mq .mo-mq__rail { display: flex; gap: var(--mo-gap); overflow: hidden; padding-right: 56px;
+.mo-mq .mo-mq__rail { display: flex; gap: var(--mo-gap); overflow: hidden; margin-right: 56px;   /* site: margin, so the edge fade ends before the pause button */
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
 .mo-mq .mo-mq__track { display: flex; align-items: center; gap: var(--mo-gap); flex: none; margin: 0; padding: 0; list-style: none; white-space: nowrap;
   font: 500 var(--t-lead)/1 var(--font-display); letter-spacing: -0.01em; color: var(--muted); }
@@ -18,7 +18,7 @@
 @media (prefers-reduced-motion: reduce) {
   .mo-mq .mo-mq__track { animation: none !important; }
   /* a preference that changed after the loop was built: no rail to clip, no copy, a wrapped row */
-  .mo-mq.is-live .mo-mq__rail { display: block; overflow: visible; padding-right: 0; -webkit-mask-image: none; mask-image: none; }
+  .mo-mq.is-live .mo-mq__rail { display: block; overflow: visible; margin-right: 0; -webkit-mask-image: none; mask-image: none; }
   .mo-mq.is-live .mo-mq__track { flex-wrap: wrap; white-space: normal; row-gap: var(--s-3); }
   .mo-mq.is-live .mo-mq__clone, .mo-mq.is-live .mo-mq__pause { display: none; }
 }

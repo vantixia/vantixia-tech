@@ -33,8 +33,7 @@ export default function (root, opts, lib) {
     const q = document.documentElement.scrollHeight <= vh * 1.05 ? 1 : lib.clamp((vh - r.bottom) / vh);           // 0: the sheet still covers the picture; 1: it has cleared
     img.style.transform = `scale(${lib.lerp(settle, 1, lib.ease.out(q)).toFixed(4)})`;
     const k = lib.ease.smooth(0.3, 0.85, q);
-    band.style.opacity = String(k);
-    band.style.transform = `translateY(${((1 - k) * 24).toFixed(1)}px)`;
+    band.style.opacity = String(k);   // site: opacity only, no scrubbed translate on the band's words (no parallax on text)
   }, { mode: 'view', margin: '0px', rest: () => { img.style.transform = ''; band.style.opacity = ''; band.style.transform = ''; } });   // site: off screen the band stands as written
   // a keyboard user who tabs to the action while the sheet still covers it: lift the sheet away so the band is shown.
   // keyboard focus only: a mouse press on a half-faded button must not scroll the page out from under the pointer

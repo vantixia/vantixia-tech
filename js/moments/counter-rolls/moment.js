@@ -55,7 +55,8 @@ export default function (root, opts, lib) {
   const run = () => built.forEach(({ el, cols }, n) => {
     el.classList.add('is-on');
     cols.forEach(({ strip, turns }, c) => {
-      const a = strip.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-turns * 10}em)` }], { duration: dur + c * 140, delay: n * stagger, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'forwards' });
+      // site: the strip moves in lines (lh), the height of its cells (moment.css)
+      const a = strip.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-turns * 10}lh)` }], { duration: dur + c * 140, delay: n * stagger, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'forwards' });
       // the last cell is the same digit as the first: cancelling at the end leaves the strip at rest, no change on screen
       a.finished.then(() => { try { a.cancel(); } catch { /* gone */ } }, () => {});
       anims.push(a);

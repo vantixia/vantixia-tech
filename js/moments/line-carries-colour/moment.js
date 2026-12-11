@@ -49,7 +49,7 @@ export default function (root, opts, lib) {
     const sr = stage.getBoundingClientRect(), gy = sr.top - r.top, h = sr.height;
     const cut = (1 - k) * h;                                            // the line's place in the stage's own coordinates
     root.style.setProperty('--mo-cut', `${cut.toFixed(1)}px`);
-    root.style.setProperty('--mo-below', `${(h - cut).toFixed(1)}px`);
+    root.style.setProperty('--mo-k', (h > 0 ? cut / h : 1).toFixed(4));   // site: the cover's scale (transform only, moment.css)
     const done = k >= 0.999;
     if (done !== open) { open = done; root.classList.toggle('is-open', done); if (done) bl.release(); }
     if (done) return;

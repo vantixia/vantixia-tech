@@ -26,7 +26,8 @@
                        visible page. Nothing waits for ever. Returns { destroy }.
   split(el, unit)      wraps the words ('words') or letters ('chars') of el in spans
                        (.mo-w, .mo-c, each with an inner .mo-i that moves) and keeps the text readable:
-                       the host gets aria-label, the spans aria-hidden. Returns the inner spans.
+                       a visually hidden copy (.mo-sr) is read, the spans are aria-hidden (site change; the
+                       lab put an aria-label on the host). Returns the inner spans.
   lines(words)         groups word spans into lines by their offsetTop; returns an array of arrays.
   fontsReady(ms)       resolves when the fonts are loaded, or after ms.
   clamp, lerp, ease    the maths.
@@ -106,7 +107,10 @@ export function once(el, fn, { threshold = 0.35, margin = '0px', rescue = 3000 }
 }
 
 export function split(el, unit = 'words') {
-  if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim());
+  // site: the text is read from a visually hidden copy, not an aria-label on the host (prohibited on a <p>, a <span>
+  // or a <div> without a role, so screen readers ignored it and the statement was silent). A host that already has
+  // an author aria-label keeps it.
+  const copy = el.getAttribute('aria-label') ? null : el.textContent.replace(/\s+/g, ' ').trim();
   const inners = [];
   const wrap = (text, cls) => {
     const s = document.createElement('span');
@@ -142,6 +146,7 @@ export function split(el, unit = 'words') {
   };
   walk(el);
   el.querySelectorAll('.mo-w').forEach(w => w.setAttribute('aria-hidden', 'true'));
+  if (copy) { const sr = document.createElement('span'); sr.className = 'visually-hidden mo-sr'; sr.textContent = copy; el.prepend(sr); }
   return inners;
 }
 

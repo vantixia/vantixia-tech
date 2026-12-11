@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, test, type Browser, type BrowserContextOptions, type Page } from '@playwright/test';
 import { ORIGIN, SITEMAP_PATHS } from './helpers';
@@ -89,6 +89,29 @@ async function inContext(browser: Browser, options: BrowserContextOptions, fn: (
   }
 }
 
+// Rules (Phase 2.3): the moments animate transform and opacity only. Their stylesheets may transition, animate and
+// promote nothing else, and their scripts write no inline style but transform, opacity and custom properties.
+test('rules: the moments animate transform and opacity only', () => {
+  const dir = resolve(process.cwd(), 'js/moments');
+  const ids = readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+  expect(ids.length).toBe(7);
+  const bad: string[] = [];
+  const allowed = (list: string) => list.split(/,(?![^(]*\))/).every((part) => /^(transform|opacity|none|all 0s)\b/.test(part.trim()));
+  for (const id of ids) {
+    const css = readFileSync(resolve(dir, id, 'moment.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const m of css.matchAll(/(?:^|[;{\s])transition:\s*([^;}]+)/g)) if (!allowed(m[1])) bad.push(`${id} css transition: ${m[1].trim()}`);
+    for (const m of css.matchAll(/will-change:\s*([^;}]+)/g)) if (!allowed(m[1])) bad.push(`${id} css will-change: ${m[1].trim()}`);
+    // a keyframes block may only set transform and opacity
+    for (const m of css.matchAll(/@keyframes[^{]+\{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}/g))
+      for (const p of m[1].matchAll(/([a-z-]+)\s*:/g)) if (!['transform', 'opacity'].includes(p[1])) bad.push(`${id} keyframes property: ${p[1]}`);
+    const js = readFileSync(resolve(dir, id, 'moment.js'), 'utf8');
+    for (const m of js.matchAll(/\.style\.([a-zA-Z]+)\s*=/g)) if (!['transform', 'opacity', 'objectPosition'].includes(m[1])) bad.push(`${id} js style.${m[1]}`);
+    for (const m of js.matchAll(/animate\(\[([^\]]*)\]/g))
+      for (const p of m[1].matchAll(/([a-zA-Z]+)\s*:/g)) if (!['transform', 'opacity'].includes(p[1])) bad.push(`${id} js animate ${p[1]}`);
+  }
+  expect(bad).toEqual([]);
+});
+
 test.describe('motion layer', () => {
   test.skip(({ browserName }) => browserName !== 'chromium', 'one engine is enough for the visibility sweep; Phase 6 widens it');
 
@@ -104,6 +127,28 @@ test.describe('motion layer', () => {
     expect(await hiddenText(page, live)).toEqual([]);
     await scrollThrough(page);
     expect(await hiddenText(page, live)).toEqual([]);
+    // words in the ground's own colour are as hidden as transparent ones: every heading and line of a moment
+    // stands at 3:1 or more on the nearest opaque ground behind it (a chapter inside a moment keeps its own tokens)
+    const low = await page.evaluate(() => {
+      const rgb = (c: string) => (c.match(/[\d.]+/g) || []).map(Number);
+      const lum = ([r, g, b]: number[]) => {
+        const f = (v: number) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+        return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+      };
+      const ground = (el: Element | null): number[] => {
+        for (let n = el; n; n = n.parentElement) {
+          const c = rgb(getComputedStyle(n).backgroundColor);
+          if (c.length >= 3 && (c.length < 4 || c[3] > 0.9)) return c;
+        }
+        return [7, 9, 13];
+      };
+      return [...document.querySelectorAll('[data-moment] :is(h2, h3, p):not(.mo-cl__band *)')].flatMap((el) => {
+        const a = lum(rgb(getComputedStyle(el).color)), b = lum(ground(el));
+        const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+        return ratio < 3 ? [`"${el.textContent!.trim().slice(0, 30)}" ${ratio.toFixed(2)}:1`] : [];
+      });
+    });
+    expect(low).toEqual([]);
     expect(errors).toEqual([]);
   });
 
@@ -115,6 +160,9 @@ test.describe('motion layer', () => {
       expect(still.every((s) => s === 'reduced')).toBe(true);
       expect(await hiddenText(page)).toEqual([]);
       expect(await page.evaluate(() => document.querySelector('[data-moment="pinned-chapters"]')!.classList.contains('is-live'))).toBe(false);
+      // a split statement is still read whole (the word spans are aria-hidden; a visually hidden copy is read)
+      expect(await page.locator('#m-wh').ariaSnapshot()).toContain('We design and build software, then an offensive security practice attacks it');
+      expect(await page.locator('#m-lr h2').ariaSnapshot()).toContain('Founder Line Rises in Here');
       expect(errors).toEqual([]);
     });
   });
@@ -137,6 +185,18 @@ test.describe('motion layer', () => {
       expect(await page.locator('h2').count()).toBe(5);
       expect(await hiddenText(page)).toEqual([]);
     });
+  });
+
+  test('moments: building a moment moves nothing (counter-rolls keeps the figures\' height)', async ({ browser }) => {
+    const heights: number[] = [];
+    for (const javaScriptEnabled of [false, true]) {
+      await inContext(browser, { viewport: { width: 1440, height: 900 }, javaScriptEnabled }, async (page) => {
+        await openFixture(page);
+        if (javaScriptEnabled) await ready(page);
+        heights.push(await page.locator('[data-moment="counter-rolls"]').evaluate((el) => Math.round(el.getBoundingClientRect().height)));
+      });
+    }
+    expect(heights[1]).toBe(heights[0]);
   });
 
   test('every page: no text waits hidden on load (a full-page capture), with motion and with reduced motion', async ({ browser }) => {

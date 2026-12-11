@@ -23,7 +23,7 @@ You are rebuilding tech.vantixia.in (Vantixia Technologies, the software arm of 
 - Animate transform and opacity only (plus the existing short stroke draws). No fade-in on every card or section, no parallax on text.
 - No em dashes anywhere. British spelling. Title-case headings. No ALL-CAPS eyebrow labels; mono type only for real data (CVE IDs, sequence numbers, dates).
 - Copy patterns from xql.group, never its code, copy, images or its glass-object look.
-- Work on branch `feature/xql-rebuild`. Commit per task. Never push, never change DNS.
+- Work on branch `feature/xql-rebuild`, created from `docs/xql-rebuild-plan` (not from main: the plan docs live there). Commit per task. Never push, never change DNS.
 
 ## Skills and Agents (Use Them, Do Not Skip)
 - **superpowers**: `superpowers:executing-plans` to run the plan; `superpowers:test-driven-development` for JS modules (write the Playwright or unit check first); `superpowers:systematic-debugging` on any failure; `superpowers:verification-before-completion` before calling any task done; `superpowers:requesting-code-review` at the end of each phase.

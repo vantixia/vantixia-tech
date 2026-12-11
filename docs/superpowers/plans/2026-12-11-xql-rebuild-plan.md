@@ -2,7 +2,7 @@
 
 Design: `docs/superpowers/specs/2026-12-11-xql-rebuild-design.md` (read it first; it is the contract).
 Status: DRAFT. Do not start Phase 1 until the owner approves the design doc.
-Branch: `feature/xql-rebuild` from `main`. Commit at the end of every task. Never push.
+Branch: `feature/xql-rebuild`, created from `docs/xql-rebuild-plan` (it holds these docs). Commit at the end of every task. Never push.
 
 Each task names the skill or agent that runs it. "Verify" lines are the done criteria; a task is not done until they pass.
 

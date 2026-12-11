@@ -4992,6 +4992,16 @@
     color: var(--blue-text);
   }
 
+  /* Chapter head: eyebrow, h2 and an optional intro, one column above the chapter content */
+  .chapter__head {
+    max-width: 52rem;
+    margin-bottom: var(--space-7);
+  }
+
+  .chapter__head .lede {
+    margin-top: var(--space-4);
+  }
+
   /* Inner page heading */
   .page-hero h1 {
     font-size: var(--h1-size);
@@ -5118,8 +5128,7 @@
   }
 
   /* Navigation: display face in caps; hover draws a 1px gradient underline that scales in */
-  .nav-link,
-  .nav-out {
+  .nav-link {
     font-family: var(--nav-family);
     font-size: var(--nav-size);
     font-weight: var(--nav-weight);

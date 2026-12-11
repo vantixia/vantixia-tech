@@ -139,7 +139,7 @@ Rules: heading source text stays Title Case (uppercase only through CSS on the h
 - A rail link scrolls to its chapter (smooth unless reduced motion), updates the hash and moves focus to the chapter's first h1 to h3 (made focusable with `tabindex="-1"` by script). The rail goes inert while the mobile menu is open, like the rest of the page.
 - Tests: `tests/e2e/chapters.spec.ts` against `tests/e2e/fixtures/chapters.html`.
 
-Page template (task 1.4): `docs/page-template.html` starts every new page: ink hero chapter (breadcrumbs, two-tone h1, one sentence, one button), the edge rail, paper and ink chapter stubs with `.eyebrow`, and the ink close; header and footer marker pairs for `npm run sync`; `/js/chapters.js` as a module. The footer partial is an ink chapter (`data-chapter="ink"`), so the header and rail theme correctly over it. `tests/e2e/template.spec.ts` stamps the partials into the template and checks it at 1440, 390 and 320.
+Page template (task 1.4): `docs/page-template.html` starts every new page: ink hero chapter (breadcrumbs, two-tone h1, one sentence, one button), the edge rail, paper and ink chapter stubs (`.chapter__head`: eyebrow, h2, optional intro, one column), and the ink close; header and footer marker pairs for `npm run sync`; `/js/chapters.js` as a module. The footer partial is an ink chapter (`data-chapter="ink"`), so the header and rail theme correctly over it. `tests/e2e/template.spec.ts` stamps the partials into the template and checks it at 1440, 390 and 320.
 
 ## Legacy Components (Pre-Rebuild; Being Replaced in Phases 3 and 5)
 

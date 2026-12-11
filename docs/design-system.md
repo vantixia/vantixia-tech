@@ -414,3 +414,9 @@ The U1 primitives carried to the inner pages; no new system, one new fallback ta
 - **Rows:** time-based (IntersectionObserver), not scroll-driven, so finished rows are not composited and the ledger text is crisp.
 - **Process timeline:** the tip sits at the middle of the viewport (inset and range corrected).
 - **Inner page hero glyph:** 1rem lower, clear of the lede's last line.
+
+## Changes From Final QA (2026-12-11)
+
+- **Button rows on phones:** below 30rem filled and outline buttons stack at full width; a `.btn--text` link keeps its own width so its arrow stays beside the label.
+- **Footer:** the Services list starts with "All Services" (`/services/`), so the footer alone reaches every top-level page when the menu script is unavailable. The base row (copyright and legal links) centres its items.
+- **Removed:** the unused `.fig-flow` draw and its `fig-draw` keyframes.

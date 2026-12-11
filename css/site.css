@@ -510,9 +510,10 @@ hr {
   gap: var(--space-3) var(--space-4);
 }
 
-/* Phones: a pair of buttons rarely fits one line, so stack them at full width */
+/* Phones: a pair of buttons rarely fits one line, so stack them at full width.
+   A text link keeps its own width so its arrow stays beside the label. */
 @media (max-width: 29.99rem) {
-  .btn-row > .btn {
+  .btn-row > .btn:not(.btn--text) {
     flex: 1 1 100%;
   }
 }
@@ -1255,12 +1256,6 @@ hr {
   .figure-line .fig-d4 {
     animation-delay: 560ms;
   }
-
-  .figure-line .fig-flow {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: fig-draw 1400ms var(--ease-out) 200ms forwards;
-  }
 }
 
 @keyframes fig-in {
@@ -1271,12 +1266,6 @@ hr {
   to {
     opacity: 1;
     transform: none;
-  }
-}
-
-@keyframes fig-draw {
-  to {
-    stroke-dashoffset: 0;
   }
 }
 
@@ -2294,6 +2283,7 @@ a.card--link:hover {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: center;
   gap: var(--space-3) var(--space-6);
   margin-top: var(--space-8);
   padding-top: var(--space-5);

@@ -129,6 +129,16 @@ Rules: heading source text stays Title Case (uppercase only through CSS on the h
 - Radius: `--radius-ink` 0, `--radius-paper` 6px, exposed per chapter as `--radius`.
 - Motion: `--ease-out`, `--ease-draw`, `--dur-fast` 160ms, `--dur` 280ms, `--dur-slow` 900ms, `--dur-draw` 700ms, `--stagger` 70ms, `--v-angle` 33.2deg.
 
+## Chapters, Header Theme and Edge Rail (Task 1.3)
+
+`js/chapters.js` (ES module, `// @ts-check`, loaded with `<script type="module" src="/js/chapters.js">`) reads the page's top-level `[data-chapter]` sections:
+
+- `<html data-theme="ink | paper">`: the ground of the chapter under the header's bottom edge. The chapter layer gives `html[data-theme="paper"] .site-header` the paper tokens, so the sticky header always takes the chapter beneath it. Without script the header stays ink (the page default).
+- `.site-header[data-compact]`: set once the first chapter is behind the header. Compact is drawn with transform and opacity only (the mark scales to 0.85, "TECHNOLOGIES" fades); the header never changes height, so nothing moves and `--header-h` stays true.
+- Edge rail: `<nav class="rail" aria-label="Page chapters" data-rail><ol class="rail__list"><li><a class="rail__link" href="#chapter-id"><span class="rail__label">Name</span></a></li>...</ol></nav>`, placed after the header. Fixed to the right edge from 64rem, hidden below. Each mark is a short rule in `--muted`; the current chapter (the one under the middle of the screen) gets `aria-current="true"`, a longer rule in `--marker`. The name shows on hover and keyboard focus. `<html data-rail-theme>` gives the rail the tokens of the chapter it sits over.
+- A rail link scrolls to its chapter (smooth unless reduced motion), updates the hash and moves focus to the chapter's first h1 to h3 (made focusable with `tabindex="-1"` by script). The rail goes inert while the mobile menu is open, like the rest of the page.
+- Tests: `tests/e2e/chapters.spec.ts` against `tests/e2e/fixtures/chapters.html`.
+
 ## Legacy Components (Pre-Rebuild; Being Replaced in Phases 3 and 5)
 
 The sections below describe the pre-rebuild components that live in the `legacy` layer. Their colour names are now the semantic tokens (`--ivory` became `--text`, `--ivory-bright` `--text-strong`, `--stone` `--muted`, `--rule` `--line`, `--ink` `--ground`, `--ink-raised` `--raised`). The 3D Logo section remains current.

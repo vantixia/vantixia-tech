@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture: Chapters, Header Theme and Edge Rail</title>
+  <!-- Test fixture only (tests/e2e/chapters.spec.ts serves it on the test origin through a route). -->
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="module" src="/js/chapters.js"></script>
+</head>
+<body>
+  <header class="site-header" data-header>
+    <div class="site-header__inner wrap">
+      <a class="brand" href="/" aria-label="Vantixia Technologies home">
+        <img class="brand__mark" src="/img/vantixia-mark.webp" alt="" width="157" height="120">
+        <span class="brand__word">VANTIXIA <span>TECHNOLOGIES</span></span>
+      </a>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Page chapters" data-rail>
+    <ol class="rail__list">
+      <li><a class="rail__link" href="#ch-hero"><span class="rail__label">Hero</span></a></li>
+      <li><a class="rail__link" href="#ch-build"><span class="rail__label">What We Build</span></a></li>
+      <li><a class="rail__link" href="#ch-break"><span class="rail__label">The Difference</span></a></li>
+      <li><a class="rail__link" href="#ch-stages"><span class="rail__label">Seven Stages</span></a></li>
+    </ol>
+  </nav>
+
+  <main id="main">
+    <section class="chapter" data-chapter="ink" id="ch-hero" aria-labelledby="h-hero" style="--h: 1">
+      <div class="wrap"><h1 id="h-hero">Software Built by Engineers</h1></div>
+    </section>
+    <section class="chapter" data-chapter="paper" id="ch-build" aria-labelledby="h-build" style="--h: 1">
+      <div class="wrap"><h2 id="h-build">What We Build</h2></div>
+    </section>
+    <section class="chapter" data-chapter="ink" id="ch-break" aria-labelledby="h-break" style="--h: 1">
+      <div class="wrap"><h2 id="h-break">The Difference</h2></div>
+    </section>
+    <section class="chapter" data-chapter="paper" id="ch-stages" aria-labelledby="h-stages" style="--h: 2">
+      <div class="wrap"><h2 id="h-stages">Seven Stages</h2></div>
+    </section>
+  </main>
+</body>
+</html>

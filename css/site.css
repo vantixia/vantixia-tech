@@ -441,7 +441,8 @@
      UI boundaries blue-ui 5.73, red-ui 7.01, line-input 5.31 on ink (3:1 or more). */
   :root,
   [data-chapter="ink"],
-  html[data-theme="ink"] .site-header {
+  html[data-theme="ink"] .site-header,
+  html[data-rail-theme="ink"] .rail {
     color-scheme: dark;
     --ground: var(--c-ink);
     --raised: var(--c-ink-raised);
@@ -475,7 +476,8 @@
      UI boundaries blue-ui 6.72, red-ui 5.12, line-input 3.93 on paper (3:1 or more). Button: white on
      mark blue 8.03:1. */
   [data-chapter="paper"],
-  html[data-theme="paper"] .site-header {
+  html[data-theme="paper"] .site-header,
+  html[data-rail-theme="paper"] .rail {
     color-scheme: light;
     --ground: var(--c-paper);
     --raised: var(--c-paper-raised);
@@ -5319,6 +5321,119 @@
   @media (max-width: 39.99rem) {
     .num-deco {
       display: none;
+    }
+  }
+/* ---- Header: compact once the first chapter is behind it (js/chapters.js sets [data-compact]).
+     Transform and opacity only: the header keeps its height, so nothing below it moves. ---- */
+  .site-header .brand__mark,
+  .site-header .brand__word span {
+    transition: transform var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out);
+  }
+
+  .site-header .brand__mark {
+    transform-origin: left center;
+  }
+
+  .site-header[data-compact] .brand__mark {
+    transform: scale(0.85);
+  }
+
+  .site-header[data-compact] .brand__word span {
+    opacity: 0;
+  }
+
+  /* ---- Edge rail: the page's chapters as small marks on the right edge (desktop only).
+     A real nav of links; js/chapters.js marks the current one and hands focus to the chapter heading. ---- */
+  .rail {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .rail {
+      display: block;
+      position: fixed;
+      top: 50%;
+      right: 0.75rem;
+      z-index: 40;
+      transform: translateY(-50%);
+      color: var(--muted);
+    }
+
+    .rail__list {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rail__link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      min-width: 1.5rem;
+      min-height: 1.75rem;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* the mark: a short rule, longer and in the chapter accent when current */
+    .rail__link::after {
+      content: "";
+      width: 0.75rem;
+      height: 2px;
+      background: currentColor;
+      transform-origin: right center;
+      transition: transform var(--dur) var(--ease-out);
+    }
+
+    .rail__link[aria-current]::after {
+      background: var(--marker);
+      transform: scaleX(2);
+    }
+
+    /* the chapter name shows beside its mark on hover and keyboard focus */
+    .rail__label {
+      padding: 0.15rem 0.45rem;
+      background: var(--ground);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: var(--eyebrow-size);
+      letter-spacing: var(--crumb-tracking);
+      text-transform: uppercase;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(0.4rem);
+      transition: opacity var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+      pointer-events: none;
+    }
+
+    .rail__link:hover .rail__label,
+    .rail__link:focus-visible .rail__label {
+      opacity: 1;
+      transform: none;
+    }
+
+    .rail__link:hover::after,
+    .rail__link:focus-visible::after {
+      transform: scaleX(1.5);
+    }
+
+    .rail__link[aria-current]:hover::after,
+    .rail__link[aria-current]:focus-visible::after {
+      transform: scaleX(2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header .brand__mark,
+    .site-header .brand__word span,
+    .rail__link::after,
+    .rail__label {
+      transition: none;
     }
   }
 }

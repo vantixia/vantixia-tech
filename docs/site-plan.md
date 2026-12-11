@@ -253,6 +253,7 @@ Goal: make the site feel unmistakably Vantixia (the V mark) and add purposeful s
 
 ### 9.2 Motion
 - Vanilla JS (`js/motion.js`) plus CSS scroll-driven animations (`animation-timeline: view()` / `scroll()`) where supported, IntersectionObserver fallback elsewhere. No libraries, no inline scripts; CSP unchanged.
-- Signature moments: hero V stroke draw on load; reading progress bar (blue to red); Home "Built, Then Broken" pinned sequence stepping Sketch, Build, Test, Attack, Release as the user scrolls; process timeline line draws with scroll; heading mask-wipe reveals; staggered service index rows; subtle parallax on the diagonal strokes.
+- Signature moments: hero V stroke draw on load (about 0.9s); reading progress bar (blue, with a red tip at the end of the read); Home "Built, Then Broken" pinned sequence stepping Sketch, Build, Test, Attack, Release as the user scrolls; process timeline line draws with scroll; heading mask-wipe reveals; staggered service index rows; subtle parallax on the diagonal strokes.
 - Rules: transform and opacity only, no layout thrash, no scroll-jacking (native scroll always works), content readable without JS, everything off under `prefers-reduced-motion`. Lighthouse must stay 95+; CLS 0.
+- The single allowed exception to transform and opacity: the short `stroke-dashoffset` load draws of the V trace (Home hero, 404); the Built, Then Broken figure steps with opacity and transform only. They last 0.7s and repaint a few hairlines in a small SVG. No other paint or layout property animates.
 - Tools: `frontend-design`, `impeccable`, `ecc:motion-foundations` / `ecc:motion-patterns` to build; `impeccable:impeccable-motion-reviewer`, `design-critic`, Playwright suite and Lighthouse to verify.

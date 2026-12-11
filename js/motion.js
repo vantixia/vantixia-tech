@@ -4,10 +4,11 @@
 
   What it does (each part is skipped when its markup is absent):
   - Reveal on scroll for [data-reveal] (one IntersectionObserver for the page).
-    "rows" and "wipe" run on CSS view timelines where the browser supports them,
-    so they are only observed here as a fallback.
+    "wipe" and "step" run on CSS view timelines where the browser supports them,
+    so they are only observed here as a fallback; "rows" always runs here.
   - Reading progress bar ([data-progress], in the header partial): CSS scroll()
-    timeline where supported, otherwise --progress is written here.
+    timeline where supported, otherwise --progress is written here. Under reduced
+    motion --progress is still written, so the bar stays as a static indicator.
   - Parallax on the diagonal strokes ([data-parallax]): CSS view timelines where
     supported, otherwise --parallax (transform only) is written here. "hero" (Home
     hero, inner page heroes) moves only as the hero scrolls away; "stroke" (a
@@ -17,9 +18,15 @@
     here, so the line's tip follows the middle of the viewport.
   - Built, Then Broken ([data-sequence]): on wide, tall-enough screens the section
     is pinned with position: sticky and data-step follows the native scroll.
+  - Home hero mark ([data-reveal="draw"]): on phones it sits below the fold, so its
+    load draw is held (.is-pending) until it enters, by the reveal observer above.
 
-  Under prefers-reduced-motion: reduce none of it runs and the CSS shows every
-  element in its final state. The page is complete without this file.
+  Each scroll task has a read phase and a write phase: every task reads its boxes
+  first, then every task writes, so a frame never interleaves layout reads with
+  style writes.
+
+  Under prefers-reduced-motion: reduce none of it runs (bar aside) and the CSS shows
+  every element in its final state. The page is complete without this file.
 */
 (function () {
   "use strict";
@@ -27,7 +34,8 @@
   var doc = document;
   var root = doc.documentElement;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var pinQuery = window.matchMedia("(min-width: 60rem) and (min-height: 40rem)");
+  // Pinned only where all five steps fit under the header (about 1280 by 800 and up)
+  var pinQuery = window.matchMedia("(min-width: 60rem) and (min-height: 50rem)");
   var supportsCss = window.CSS && typeof window.CSS.supports === "function";
   var hasScrollTimeline = supportsCss && CSS.supports("animation-timeline: scroll()");
   var hasViewTimeline = supportsCss && CSS.supports("animation-timeline: view()");
@@ -38,18 +46,24 @@
   }
 
   /* ---------- One rAF-throttled scroll and resize loop ---------- */
+  // Each task is { read: function (viewport) { return state; }, write: function (state) {} }.
+  // All reads run before any write. read gets a viewport-height getter (measured at
+  // most once per frame, only if a task asks) and may return null to skip its write.
   var tasks = [];
   var ticking = false;
 
-  // Tasks get a viewport-height getter, read at most once per frame and only by a
-  // task that needs it, so an idle task never forces a layout.
   function runTasks() {
     ticking = false;
     var height = 0;
     var viewport = function () {
       return height || (height = window.innerHeight || root.clientHeight);
     };
-    for (var i = 0; i < tasks.length; i++) tasks[i](viewport);
+    var states = [];
+    var i;
+    for (i = 0; i < tasks.length; i++) states.push(tasks[i].read(viewport));
+    for (i = 0; i < tasks.length; i++) {
+      if (states[i] !== null && states[i] !== undefined) tasks[i].write(states[i]);
+    }
   }
 
   function requestTick() {
@@ -58,8 +72,8 @@
     window.requestAnimationFrame(runTasks);
   }
 
-  function addTask(fn) {
-    tasks.push(fn);
+  function addTask(task) {
+    tasks.push(task);
     if (tasks.length === 1) {
       window.addEventListener("scroll", requestTick, { passive: true });
       window.addEventListener("resize", requestTick, { passive: true });
@@ -81,8 +95,9 @@
     var items = [];
     all.forEach(function (el) {
       var kind = el.getAttribute("data-reveal");
-      // CSS view timelines already handle these three
-      if (hasViewTimeline && (kind === "rows" || kind === "wipe" || kind === "step")) return;
+      // CSS view timelines already handle these two. "rows" stays here on purpose:
+      // a scroll-driven row would stay composited (soft text) after it has risen in.
+      if (hasViewTimeline && (kind === "wipe" || kind === "step")) return;
       items.push(el);
     });
     if (!items.length) return;
@@ -103,7 +118,13 @@
               el.classList.remove("is-pending");
             }
             observer.unobserve(el);
-          } else if (first && entry.rootBounds && entry.boundingClientRect.top >= entry.rootBounds.bottom / 0.92) {
+          } else if (
+            first &&
+            // A held draw shows nothing (its first frame is empty), so it may wait
+            // even when it peeks above the fold; anything else only when fully below
+            (el.getAttribute("data-reveal") === "draw" ||
+              (entry.rootBounds && entry.boundingClientRect.top >= entry.rootBounds.bottom / 0.92))
+          ) {
             el.classList.add("is-pending");
           } else if (first) {
             observer.unobserve(el); // already on screen or above it: leave it shown
@@ -135,14 +156,20 @@
     });
   }
 
-  /* ---------- Reading progress (fallback) ---------- */
+  /* ---------- Reading progress (fallback, and the static bar under reduced motion) ---------- */
   function initProgress() {
     var bar = doc.querySelector("[data-progress]");
-    if (!bar || hasScrollTimeline) return;
-    addTask(function (viewport) {
-      var max = root.scrollHeight - viewport();
-      var p = max > 0 ? clamp(window.scrollY / max, 0, 1) : 0;
-      bar.style.setProperty("--progress", p.toFixed(4));
+    if (!bar) return;
+    addTask({
+      read: function (viewport) {
+        // The CSS scroll() timeline drives the bar unless motion is reduced
+        if (hasScrollTimeline && !reduceMotion.matches) return null;
+        var max = root.scrollHeight - viewport();
+        return max > 0 ? clamp(window.scrollY / max, 0, 1) : 0;
+      },
+      write: function (p) {
+        bar.style.setProperty("--progress", p.toFixed(4));
+      }
     });
   }
 
@@ -154,25 +181,37 @@
     if (hasScrollTimeline && hasViewTimeline) return;
     var els = doc.querySelectorAll("[data-parallax]");
     if (!els.length) return;
-    addTask(function (getViewport) {
-      var viewport = getViewport();
-      els.forEach(function (el) {
-        var rect = el.getBoundingClientRect();
-        if (rect.bottom < -viewport || rect.top > viewport * 2) return;
-        var value;
-        var kind = el.getAttribute("data-parallax");
-        if (kind === "hero") {
-          var hero = el.closest(".hero, .page-hero") || el;
-          var box = hero.getBoundingClientRect();
-          value = clamp(-box.top / Math.max(box.height, 1), 0, 1);
-        } else if (kind === "stroke") {
-          value = clamp((rect.top - viewport / 2) / (viewport / 2), 0, 1);
-        } else {
-          var p = (viewport - rect.top) / (viewport + rect.height);
-          value = 1 - 2 * clamp(p, 0, 1);
-        }
-        el.style.setProperty("--parallax", value.toFixed(4));
-      });
+    addTask({
+      read: function (getViewport) {
+        var viewport = getViewport();
+        var values = [];
+        els.forEach(function (el) {
+          var rect = el.getBoundingClientRect();
+          if (rect.bottom < -viewport || rect.top > viewport * 2) {
+            values.push(null);
+            return;
+          }
+          var value;
+          var kind = el.getAttribute("data-parallax");
+          if (kind === "hero") {
+            var hero = el.closest(".hero, .page-hero") || el;
+            var box = hero.getBoundingClientRect();
+            value = clamp(-box.top / Math.max(box.height, 1), 0, 1);
+          } else if (kind === "stroke") {
+            value = clamp((rect.top - viewport / 2) / (viewport / 2), 0, 1);
+          } else {
+            var p = (viewport - rect.top) / (viewport + rect.height);
+            value = 1 - 2 * clamp(p, 0, 1);
+          }
+          values.push(value);
+        });
+        return values;
+      },
+      write: function (values) {
+        els.forEach(function (el, i) {
+          if (values[i] !== null) el.style.setProperty("--parallax", values[i].toFixed(4));
+        });
+      }
     });
   }
 
@@ -188,21 +227,34 @@
     lines.forEach(function (line) {
       line.classList.add("is-drawing");
     });
-    addTask(function (getViewport) {
-      var middle = getViewport() / 2;
-      lines.forEach(function (line) {
-        var rect = line.getBoundingClientRect();
-        var steps = line.querySelectorAll(".timeline__step");
-        var reached = [];
-        steps.forEach(function (step) {
-          reached.push(step.getBoundingClientRect().top + nodeOffset <= middle);
+    addTask({
+      read: function (getViewport) {
+        var middle = getViewport() / 2;
+        var states = [];
+        lines.forEach(function (line) {
+          var rect = line.getBoundingClientRect();
+          var steps = line.querySelectorAll(".timeline__step");
+          var reached = [];
+          steps.forEach(function (step) {
+            reached.push(step.getBoundingClientRect().top + nodeOffset <= middle);
+          });
+          // The line starts lineTop below the list's top (.timeline::after top:
+          // 0.6rem), so its tip sits at the middle of the viewport
+          var lineTop = parseFloat(window.getComputedStyle(line, "::after").top) || 0;
+          var length = Math.max(rect.height - lineTop, 1);
+          var draw = clamp((middle - rect.top - lineTop) / length, 0, 1);
+          states.push({ line: line, steps: steps, reached: reached, draw: draw });
         });
-        var draw = clamp((middle - rect.top) / Math.max(rect.height, 1), 0, 1);
-        line.style.setProperty("--draw", draw.toFixed(4));
-        steps.forEach(function (step, i) {
-          step.classList.toggle("is-reached", reached[i]);
+        return states;
+      },
+      write: function (states) {
+        states.forEach(function (state) {
+          state.line.style.setProperty("--draw", state.draw.toFixed(4));
+          state.steps.forEach(function (step, i) {
+            step.classList.toggle("is-reached", state.reached[i]);
+          });
         });
-      });
+      }
     });
     // Switching to reduced motion mid-visit shows the complete line (the CSS does
     // the rest); switching back resumes drawing on the next scroll.
@@ -235,13 +287,15 @@
       });
     }
 
-    function update() {
-      if (!pinned) return;
+    // p runs from 0 (stage just stuck under the header) to 1 (about to unstick);
+    // each of the five steps owns one fifth of that travel (35svh)
+    function read() {
+      if (!pinned) return null;
       var rect = section.getBoundingClientRect();
       var travel = section.offsetHeight - stage.offsetHeight;
       var top = parseFloat(window.getComputedStyle(stage).top) || 0;
       var p = travel > 0 ? clamp((top - rect.top) / travel, 0, 1) : 0;
-      setStep(Math.min(count, Math.floor(p * count) + 1));
+      return Math.min(count, Math.floor(p * count) + 1);
     }
 
     function setPinned() {
@@ -265,12 +319,14 @@
     started = true;
     onChange(pinQuery, setPinned);
     onChange(reduceMotion, setPinned);
-    addTask(update);
+    addTask({ read: read, write: setStep });
   }
 
   function init() {
     if (reduceMotion.matches) {
-      // The sequence still listens, so it pins if reduced motion is switched off later.
+      // The sequence still listens, so it pins if reduced motion is switched off later;
+      // the progress bar is written as a static indicator.
+      initProgress();
       initSequence();
       return;
     }

@@ -196,7 +196,7 @@
   --dur-slow: 900ms;
   /* Motion (js/motion.js and the motion section near the end of this file) */
   --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-draw: 1200ms;
+  --dur-draw: 700ms;
   --stagger: 70ms;
   /* The V's stroke angle: its strokes lean 33.2 degrees off vertical (dx/dy 0.655) */
   --v-angle: 33.2deg;
@@ -760,6 +760,16 @@ hr {
 .nav-toggle[aria-expanded="true"] .nav-toggle__icon::after {
   top: 5px;
   transform: rotate(-45deg);
+}
+
+/* With scripting on, the inline mobile nav is collapsed from the first paint, before
+   site.js (deferred) enhances the header. Otherwise, on a slow connection, the page
+   painted with the tall no-JS header and then jumped up about 140px when the menu
+   collapsed (mobile Lighthouse CLS 0.155). With JS off the inline nav still shows. */
+@media (max-width: 71.99rem) and (scripting: enabled) {
+  .site-header:not(.is-enhanced) .site-nav {
+    display: none;
+  }
 }
 
 /* Enhanced (JS) mobile menu: a full-height panel under the header */
@@ -3535,9 +3545,10 @@ ul.checklist,
    The motif is the V mark's geometry: strokes leaning 33.2 degrees off vertical,
    cut horizontally, stroke to gap 2:1, blue leaning one way and red the other.
    Motion is driven by CSS scroll timelines where supported and by js/motion.js
-   otherwise. Everything animates transform, opacity or (for the line traces)
-   stroke-dashoffset, and none of it runs under prefers-reduced-motion: reduce,
-   where every element rests in its final state.
+   otherwise. Everything animates transform or opacity, with one exception: the
+   short stroke-dashoffset draws of the V trace on load (Home hero, 404). The Built,
+   Then Broken figure steps with opacity and transform only. None of it runs under
+   prefers-reduced-motion: reduce, where every element rests in its final state.
    ========================================================================== */
 
 /* ---------- Motif: .v-glyph ---------- */
@@ -3630,8 +3641,9 @@ ul.checklist,
   position: absolute;
   right: max(calc(var(--gutter) - 3rem), calc((100% - var(--wrap-max)) / 2 - 3rem));
   --hero-glyph-w: clamp(15rem, 8rem + 20vw, 30rem);
-  /* The lower half of the glyph is cropped by the hero's bottom rule */
-  bottom: calc(var(--hero-glyph-w) * -0.2);
+  /* The lower half of the glyph (and 1rem more) is cropped by the hero's bottom
+     rule, which keeps its top clear of the lede's last line */
+  bottom: calc(var(--hero-glyph-w) * -0.2 - 1rem);
   width: var(--hero-glyph-w);
   aspect-ratio: 30 / 12;
   opacity: 0.15;
@@ -3654,10 +3666,22 @@ ul.checklist,
   inset: 0 0 auto 0;
   z-index: 60;
   height: 2px;
-  background: var(--v-gradient);
+  background: var(--blue-ui);
   transform-origin: 0 50%;
   transform: scaleX(var(--progress, 0));
   pointer-events: none;
+}
+
+/* The red tip covers the last 8% of the bar and fades in over the last 10% of the
+   page, so the bar only ends in red when the reader reaches the end. It scales with
+   the bar (transform) and fades (opacity); nothing else changes. */
+.read-progress::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 8%;
+  background: linear-gradient(90deg, var(--blue-ui), var(--red-ui));
+  opacity: clamp(0, (var(--progress, 0) - 0.9) * 10, 1);
 }
 
 /* ---------- V trace (hero, 404, Built Then Broken) ---------- */
@@ -3900,10 +3924,13 @@ ul.checklist,
   }
 }
 
-/* Pinned mode (set by js/motion.js; never under reduced motion) */
+/* Pinned mode (set by js/motion.js on screens at least 60rem wide and 50rem tall;
+   never under reduced motion). Each step costs 35svh of scroll. The stage is
+   compact: it starts just under the header and the intro line is visually hidden
+   (still read by screen readers), so all five steps fit a 50rem-tall viewport. */
 .sequence.is-pinned {
   --seq-steps: 5;
-  height: calc(100svh + var(--seq-steps) * 55svh);
+  height: calc(100svh + var(--seq-steps) * 35svh);
   padding-block: 0;
 }
 
@@ -3911,8 +3938,18 @@ ul.checklist,
   position: sticky;
   top: var(--header-h);
   display: grid;
-  align-content: center;
+  align-content: start;
   height: calc(100svh - var(--header-h));
+  padding-top: var(--space-7);
+}
+
+.sequence.is-pinned .sequence__head .section-intro {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .sequence.is-pinned .sequence__step {
@@ -3983,8 +4020,17 @@ ul.checklist,
   transform: none;
 }
 
-/* Release: the sketch lines step back and the mark stands complete */
+/* Release: the sketch lines and ink outlines step back and the mark stands complete
+   in its true colours (steps 2 to 4 keep the fills at 0.55) */
 .sequence.is-pinned[data-step="5"] .v-trace__sketch {
+  opacity: 0;
+}
+
+.sequence.is-pinned[data-step="5"] .v-trace__piece .v-trace__fill {
+  opacity: 1;
+}
+
+.sequence.is-pinned[data-step="5"] .v-trace__piece .v-trace__ink {
   opacity: 0;
 }
 
@@ -4064,8 +4110,10 @@ ul.checklist,
     "wipe"      heading revealed by a wipe with a blue leading edge (section headings);
                 set --wipe-bg if the heading sits on a raised band
     "step"      a process timeline stage rises in as it enters (see Process timeline)
-  "rows", "wipe" and "step" run on CSS view timelines where supported; otherwise,
-  and for the first two, js/motion.js adds .is-pending to elements below the fold and
+    "draw"      the Home hero mark: its load draw waits, paused, while it is below the
+                fold (phones) and plays when it enters; no fade or rise of its own
+  "wipe" and "step" run on CSS view timelines where supported; otherwise, and for
+  every other kind, js/motion.js adds .is-pending to elements below the fold and
   .is-revealed when they enter. Content is always visible without JS, and nothing
   is hidden under reduced motion.
 */
@@ -4084,7 +4132,7 @@ ul.checklist,
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
-  .is-pending[data-reveal]:not([data-reveal="rule"], [data-reveal="rows"], [data-reveal="wipe"]) {
+  .is-pending[data-reveal]:not([data-reveal="rule"], [data-reveal="rows"], [data-reveal="wipe"], [data-reveal="draw"]) {
     opacity: 0;
     transform: translateY(14px);
   }
@@ -4098,7 +4146,7 @@ ul.checklist,
     transform: translateY(1rem);
   }
 
-  .is-revealed[data-reveal]:not([data-reveal="rule"], [data-reveal="rows"], [data-reveal="wipe"]) {
+  .is-revealed[data-reveal]:not([data-reveal="rule"], [data-reveal="rows"], [data-reveal="wipe"], [data-reveal="draw"]) {
     opacity: 1;
     transform: none;
     transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
@@ -4117,9 +4165,10 @@ ul.checklist,
   .is-revealed[data-reveal="rule"] > li:nth-child(7)::before { transition-delay: 360ms; }
   .is-revealed[data-reveal="rule"] > li:nth-child(8)::before { transition-delay: 420ms; }
 
-  /* Rows: --i (row index) is set by js/motion.js for the fallback stagger */
+  /* Rows: --i (row index) is set by js/motion.js for the stagger. Fill backwards
+     only, so a finished row has no animation in effect and is not composited. */
   .is-revealed[data-reveal="rows"] > li {
-    animation: row-in 700ms var(--ease-out) both;
+    animation: row-in 700ms var(--ease-out) backwards;
     animation-delay: calc(var(--i, 0) * var(--stagger));
   }
 
@@ -4159,36 +4208,43 @@ ul.checklist,
     animation: wipe-edge 1000ms var(--ease-draw) both;
   }
 
-  /* Load: the hero trace draws itself, then its fill and guides settle in */
-  /* Only the hairlines repaint while drawing; the fill and guide layers fade as
-     whole elements (composited opacity) */
+  /* Load: the hero trace draws itself, then its fill and guides settle in, about
+     0.9s in all. Only the hairlines repaint while drawing (stroke-dashoffset, the one
+     allowed exception to transform and opacity); the fill and guide layers fade as
+     whole elements (composited opacity). */
   :is(.v-trace--hero, .v-trace--broken) .v-trace__line {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
-    animation: v-draw var(--dur-draw) var(--ease-draw) 120ms forwards;
+    animation: v-draw var(--dur-draw) var(--ease-draw) forwards;
   }
 
   :is(.v-trace--hero, .v-trace--broken) .v-trace__d1,
-  :is(.v-trace--hero, .v-trace--broken) .v-trace__d1 .v-trace__line { animation-delay: 220ms; }
+  :is(.v-trace--hero, .v-trace--broken) .v-trace__d1 .v-trace__line { animation-delay: 60ms; }
   :is(.v-trace--hero, .v-trace--broken) .v-trace__d2,
-  :is(.v-trace--hero, .v-trace--broken) .v-trace__d2 .v-trace__line { animation-delay: 320ms; }
+  :is(.v-trace--hero, .v-trace--broken) .v-trace__d2 .v-trace__line { animation-delay: 120ms; }
   :is(.v-trace--hero, .v-trace--broken) .v-trace__d3,
-  :is(.v-trace--hero, .v-trace--broken) .v-trace__d3 .v-trace__line { animation-delay: 480ms; }
+  :is(.v-trace--hero, .v-trace--broken) .v-trace__d3 .v-trace__line { animation-delay: 180ms; }
 
   .v-trace--broken .v-trace__fill,
   .v-trace__layer--fills {
-    animation: v-fade 700ms var(--ease-out) 1000ms both;
+    animation: v-fade 400ms var(--ease-out) 500ms both;
   }
 
   .v-trace__layer--guides {
-    animation: v-fade 900ms var(--ease-out) 1100ms both;
+    animation: v-fade 300ms var(--ease-out) 600ms both;
+  }
+
+  /* Phones: the hero mark sits below the fold, so js/motion.js marks it pending
+     (data-reveal="draw") and the draw waits, paused, until it scrolls into view */
+  .is-pending[data-reveal="draw"] :is(.v-trace__line, .v-trace__layer) {
+    animation-play-state: paused;
   }
 
   /* 404: the dashed red outline is drawn, then knocked out of place */
   .v-trace--broken .v-trace__piece--missing .v-trace__line {
     stroke-dasharray: 0.012 0.012;
     stroke-dashoffset: 0;
-    animation: v-fade 600ms var(--ease-out) 900ms both, v-knock 900ms var(--ease-out) 1200ms both;
+    animation: v-fade 400ms var(--ease-out) 500ms both, v-knock 600ms var(--ease-out) 700ms both;
   }
 
   /* Inner page hero: the glyph fades in once on load */
@@ -4204,6 +4260,11 @@ ul.checklist,
       animation-timeline: scroll(root block);
     }
 
+    .read-progress::after {
+      animation: read-progress-tip linear both;
+      animation-timeline: scroll(root block);
+    }
+
     .hero {
       view-timeline: --hero block;
     }
@@ -4215,7 +4276,7 @@ ul.checklist,
     }
 
     .v-trace__layer--guides {
-      animation: v-fade 900ms var(--ease-out) 1100ms both, parallax-hero-guides linear both;
+      animation: v-fade 300ms var(--ease-out) 600ms both, parallax-hero-guides linear both;
       animation-timeline: auto, --hero;
       animation-range: normal, exit 0% exit 100%;
     }
@@ -4226,19 +4287,11 @@ ul.checklist,
       animation-range: cover;
     }
 
-    /* Rows rise across the entry range but are shown in one step as they cross the
-       bottom edge: a half-transparent row would fall below its contrast ratio */
-    [data-reveal="rows"] > li {
-      animation: rise-in linear both, step-show steps(1, jump-start) both;
-      animation-timeline: view(), view();
-      animation-range: entry 5% entry 95%, entry 5% entry 95%;
-    }
-
-    [data-reveal="rows"] > li::before {
-      animation: rule-draw linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 80%;
-    }
+    /* Rows ("rows") are not scroll-driven: in Chromium a view-timeline animation keeps
+       its element on a composited layer for as long as it exists, whatever its fill,
+       and the ledger's text then renders soft. They use the time-based reveal above
+       (js/motion.js), whose animation finishes and fills backwards only, so each row
+       leaves its layer once it has risen in. */
 
     [data-reveal="wipe"]::after {
       opacity: 1;
@@ -4275,15 +4328,18 @@ ul.checklist,
     }
 
     /* Timeline: the line's tip sits at the middle of the viewport from the moment the
-       list's top reaches it until its foot does */
+       line's top (0.6rem below the list's, see .timeline::after) reaches it until the
+       list's foot does. The inset is 0 because the default (auto) takes on the page's
+       scroll-padding-top, which pushed the tip about 88px past the middle. */
     .timeline[data-timeline] {
       view-timeline: --timeline block;
+      view-timeline-inset: 0;
     }
 
     .timeline[data-timeline]::after {
       animation: timeline-draw linear both;
       animation-timeline: --timeline;
-      animation-range: cover 50vh cover calc(100% - 50vh);
+      animation-range: cover calc(50vh + 0.6rem) cover calc(100% - 50vh);
     }
 
     .timeline__step[data-reveal="step"] {
@@ -4301,7 +4357,7 @@ ul.checklist,
        shown in one step as it crosses the bottom edge rather than faded, so its text
        is never half-transparent (below its contrast ratio) at any scroll position. */
     .timeline__step[data-reveal="step"] > * {
-      animation: rise-in linear both, step-show steps(1, jump-start) both;
+      animation: rise-in linear backwards, step-show steps(1, jump-start) backwards;
       animation-timeline: --step, --step;
       animation-range: cover 0% cover 30vh, cover 0% cover 30vh;
     }
@@ -4341,15 +4397,6 @@ ul.checklist,
   }
 }
 
-@keyframes rule-draw {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
 @keyframes wipe-cover {
   from {
     opacity: 1;
@@ -4382,6 +4429,16 @@ ul.checklist,
   }
   to {
     transform: scaleX(1);
+  }
+}
+
+@keyframes read-progress-tip {
+  0%,
+  90% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
   }
 }
 
@@ -4472,11 +4529,8 @@ ul.checklist,
     scroll-behavior: auto !important;
   }
 
-  /* Static final states: no progress bar, no parallax offsets */
-  .read-progress {
-    display: none;
-  }
-
+  /* Static final states: no parallax offsets. The progress bar stays as a static
+     indicator: js/motion.js writes --progress on scroll, with no animation. */
   .hero__mark-inner,
   .v-trace__layer--guides,
   .cta-band--v::after,

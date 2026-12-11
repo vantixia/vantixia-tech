@@ -57,7 +57,7 @@ Rules: headings and buttons in title case; link labels and labels in sentence ca
 - `.wrap`: content container, max 1320px with fluid side gutters (`--gutter`).
 - Grid: 12 columns, `--col-gap`. Editorial convention: labels sit in columns 1 to 3, headings and content start at column 4 (`.rail-offset` applies that indent to any block).
 - Radius: `--radius` 2px on buttons and fields only. Cards are square.
-- Motion: `--ease-out`, `--dur-fast` 160ms, `--dur` 280ms, `--dur-slow` 900ms; for drawn lines `--ease-draw` and `--dur-draw` 1600ms; `--stagger` 70ms between rows. `--v-angle` (33.2deg) is the mark's stroke angle off vertical. Everything is disabled under `prefers-reduced-motion` (see Motion).
+- Motion: `--ease-out`, `--dur-fast` 160ms, `--dur` 280ms, `--dur-slow` 900ms; for drawn lines `--ease-draw` and `--dur-draw` 700ms; `--stagger` 70ms between rows. `--v-angle` (33.2deg) is the mark's stroke angle off vertical. Everything is disabled under `prefers-reduced-motion` (see Motion).
 
 ## Components
 
@@ -264,7 +264,7 @@ Error state: add `field--error` to `.field`, `aria-invalid="true"` to the contro
 - Focus: 2px `--blue-text` outline on `:focus-visible` everywhere; do not remove it.
 - `.visually-hidden`: text for screen readers only.
 - `.figure-line`: fine-line SVG figure set on the page with no box or fill (draw a "Fig." header rule and a closing rule inside the SVG) (ivory strokes via `currentColor`, `.fig-strong` for emphasis, secondary lines via `stroke-opacity` in markup). Give the `<svg>` `role="img"` and a `<title>`. Stroke width and label sizes are set in CSS in SVG user units: label `<text>` with `.fig-meta` (header line), `.fig-name` (stage name) or `.fig-sub` (one-line note); do not put `font-size` or `stroke-width` attributes in the markup.
-- Reveal on scroll: `data-reveal` (fade and rise), `data-reveal="rule"` (index list rules draw), `data-reveal="rows"` or `data-reveal="wipe"` (see Motion). Content is visible without JS and under reduced motion; only elements below the fold are ever hidden.
+- Reveal on scroll: `data-reveal` (fade and rise), `data-reveal="rule"` (index list rules draw), `data-reveal="rows"`, `data-reveal="wipe"` or `data-reveal="draw"` (see Motion). Content is visible without JS and under reduced motion; only elements below the fold are ever hidden.
 - `[data-year]`: replaced with the current year by `site.js`.
 
 ### Contact, insights and legal helpers
@@ -345,26 +345,29 @@ The raster logo (`img/vantixia-mark.png`, `.webp`) is always used unmodified. Th
 Files: `js/motion.js` (loaded on every page, `defer`, after `site.js`) and the "Brand motif and motion" section near the end of `css/site.css`. No libraries, no inline scripts or styles: JS only sets classes, attributes and CSS custom properties (`element.style.setProperty`), which the CSP allows.
 
 Rules:
-- Transform and opacity only (plus `stroke-dashoffset` for line traces). No layout properties, no scroll-jacking: the page always scrolls natively.
+- Transform and opacity only. No layout properties, no scroll-jacking: the page always scrolls natively.
+- The single allowed exception: the `stroke-dashoffset` load draws of the V trace (the Home hero and the 404 trace; the Built, Then Broken figure steps with opacity and transform only). They are short (0.7s) and repaint only a few hairlines in a small SVG, so they stay; nothing else may animate a paint or layout property.
 - Scroll-driven parts use CSS `animation-timeline: scroll()` / `view()` where supported; `motion.js` provides the fallback (one IntersectionObserver for reveals, one rAF-throttled scroll and resize loop for everything else).
-- Content is complete and visible without JS. Under `prefers-reduced-motion: reduce` nothing animates: the progress bar is hidden, parallax offsets are zero, reveals are skipped, the sequence is not pinned and every element rests in its final state.
+- Content is complete and visible without JS. Under `prefers-reduced-motion: reduce` nothing animates: the progress bar stays as a static indicator (JS writes `--progress` on scroll, no animation), parallax offsets are zero, reveals are skipped, the sequence is not pinned and every element rests in its final state.
+- Scroll tasks in `motion.js` are `addTask({ read, write })`: every task reads its boxes first, then every task writes, so a frame never interleaves layout reads with style writes. Keep new tasks to that shape.
+- Scroll-driven (`view()`) animations keep their element on a composited layer for as long as they exist (Chromium, whatever the fill mode). Never put one on a block of body text that stays on screen: text on a composited layer renders soft. That is why `rows` is time-based.
 - One orchestrated moment per page at most (the hero trace on Home, the knocked stroke on 404). Reveals are for headings and lists, not every block.
 
 ### API
 
 | Hook | Markup | What happens |
 |---|---|---|
-| Reading progress | `<div class="read-progress" aria-hidden="true" data-progress>` (in the header partial, every page) | A 2px blue to red bar at the top of the viewport scales with page scroll (CSS `scroll()`, else JS writes `--progress`). |
+| Reading progress | `<div class="read-progress" aria-hidden="true" data-progress>` (in the header partial, every page) | A 2px `--blue-ui` bar at the top of the viewport scales with page scroll (CSS `scroll()`, else JS writes `--progress`). A red tip (`::after`, the last 8% of the bar) fades in over the last 10% of the page, so the bar ends in red only at the end of the read. Transform and opacity only. |
 | Fade and rise | `data-reveal` | As before: elements below the fold rise in once when scrolled to (IntersectionObserver). |
 | Rule draw | `data-reveal="rule"` on an `.index-list` or `.service-index` | Hairlines draw in turn (IntersectionObserver). |
-| Rows | `data-reveal="rows"` on a list whose `li` carry a `::before` rule (`.index-list`) | Each row rises and its rule draws as it enters the viewport (CSS `view()`); fallback staggers rows by `--stagger` using `--i`, set by JS. |
-| Heading wipe | `data-reveal="wipe"` on an `h2` | A cover in the band's colour shrinks away to the right, led by a blue hairline (CSS `view()`, else IntersectionObserver). On a raised band the cover colour is set automatically (`.section--raised`, `.cta-band`); elsewhere set `--wipe-bg`. |
+| Rows | `data-reveal="rows"` on a list whose `li` carry a `::before` rule (`.index-list`) | Rows below the fold rise in turn (staggered by `--stagger` using `--i`, set by JS) and their rules draw when the list enters (IntersectionObserver, time-based, fill backwards only). Deliberately not scroll-driven: a finished row must leave its composited layer so the text renders crisp. |
+| Heading wipe | `data-reveal="wipe"` on an `h2` | A cover in the band's colour shrinks away to the right, led by a blue hairline (CSS `view()`, else IntersectionObserver). On a raised band the cover colour is set automatically (`.section--raised`, `.cta-band`); elsewhere set `--wipe-bg`. The cover is a flat block in that colour, so the heading must sit on a solid `--ink` or `--ink-raised` background: never use the wipe over an image, a gradient, the motif or any other pattern, where the cover would show as a box. |
 | Parallax | `data-parallax` on the element whose `transform` reads `--parallax` (`hero` for the hero mark) | The diagonal strokes drift up to 2.5rem against the scroll (CSS `view()`, else JS writes `--parallax`, -1 to 1). |
-| Pinned sequence | `<section class="section sequence" data-sequence>` with `.sequence__stage`, `.sequence__steps > li[data-step]`, `.sequence__figure` (see the markup comment in `site.css`) | On screens at least 60rem wide and 40rem tall, JS adds `.is-pinned`: the section becomes tall, the stage sticks under the header, and `data-step` (1 to 5) plus `aria-current="step"` follow the native scroll. CSS changes the figure per step: sketch outlines, then the blue strokes, then the red stroke strikes in at Attack, complete at Release. Otherwise it is a stacked list with the complete figure. |
+| Pinned sequence | `<section class="section sequence" data-sequence>` with `.sequence__stage`, `.sequence__steps > li[data-step]`, `.sequence__figure` (see the markup comment in `site.css`) | On screens at least 60rem wide and 50rem tall (where all five steps fit under the header), JS adds `.is-pinned`: the section grows by 35svh per step, the stage sticks under the header in a compact layout (top-aligned, the intro line visually hidden but still read), and `data-step` (1 to 5) plus `aria-current="step"` follow the native scroll. CSS changes the figure per step: sketch outlines, then the blue strokes (fills at 0.55), then the red stroke strikes in at Attack; at Release the ink outlines fade out and the fills reach full opacity, so the mark stands in its true colours. Otherwise it is a stacked list with the complete figure. |
 | Stroke accent | `data-parallax="stroke"` on a `.section--v` | The divider glyph slides into place along the mark's angle as the section rises to mid-viewport (CSS named view timeline `--stroke`, else JS writes `--parallax` from 1 to 0). |
 | Page hero | `class="page-hero page-hero--v" data-parallax="hero"` | The hero glyph fades in on load and drifts up as the hero exits (CSS view timeline `--page-hero`, else JS writes `--parallax` from 0 to 1 using the closest `.hero` or `.page-hero`). |
-| Process timeline | `data-timeline` on `ol.timeline`, `data-reveal="step"` on each `li.timeline__step` | A blue line (`.timeline::after`) grows over the grey rail with its tip at the middle of the viewport; each stage's node fills as the tip reaches it (red at `.timeline__step--secure`), and each stage's numeral then content rise in as it enters. CSS view timelines where supported; otherwise JS adds `.is-drawing`, writes `--draw` (0 to 1) and toggles `.is-reached`, and the stages use the plain fade and rise. Without JS and under reduced motion the line and nodes are complete. |
-| Load draw | `.v-trace--hero` / `.v-trace--broken` | The trace draws itself once on load (stroke-dashoffset, 1.2s, staggered), then its fill and guide layers fade in. Keep this the only load animation on a page: on Home, splitting it into composited layers took mobile Lighthouse total blocking time from about 600ms to under 100ms. |
+| Process timeline | `data-timeline` on `ol.timeline`, `data-reveal="step"` on each `li.timeline__step` | A blue line (`.timeline::after`) grows over the grey rail with its tip at the middle of the viewport; each stage's node fills as the tip reaches it (red at `.timeline__step--secure`), and each stage's numeral then content rise in as it enters. CSS view timelines where supported (with `view-timeline-inset: 0`, since the default inset takes on the page's `scroll-padding-top` and pushed the tip about 88px past the middle; the range starts 0.6rem later to match the line's `top`); otherwise JS adds `.is-drawing`, writes `--draw` (0 to 1, measured from the line's own top) and toggles `.is-reached`, and the stages use the plain fade and rise. Without JS and under reduced motion the line and nodes are complete. |
+| Load draw | `.v-trace--hero` / `.v-trace--broken` | The trace draws itself once on load (stroke-dashoffset, 700ms, strokes staggered 60, 120 and 180ms), then its fill layer fades in (400ms from 500ms) and its guides (300ms from 600ms): about 0.9s in all. On Home the hero mark carries `data-reveal="draw"`: where it is not yet in view (phones, below the fold) the draw is held paused (`.is-pending`) and plays as it enters. Keep this the only load animation on a page: on Home, splitting it into composited layers took mobile Lighthouse total blocking time from about 600ms to under 100ms. |
 
 ### Using it on a page
 
@@ -401,3 +404,13 @@ The U1 primitives carried to the inner pages; no new system, one new fallback ta
 - **Font fallback for weight 500:** a second `Instrument Sans Fallback` face (Arial at 104.7%) for 500 and 600. Arial has no medium weight, so buttons rendered narrower before the swap and a hero button pair rewrapped at about 1350px wide (CLS 0.08 on Process). Now 0.0001.
 - **New reveal kind:** `data-reveal="step"`, handled by CSS view timelines where supported and by the plain fade and rise elsewhere.
 - **Tests:** `tests/e2e/motion-404.spec.ts` checks reduced motion on Services, Process and an article too, and that the process line draws with the scroll and ends complete.
+
+## Changes From Motion Review 2 (2026-12-11)
+
+- **Pinned sequence:** pins only from 60rem wide and 50rem tall (was 40rem tall), in a compact, top-aligned stage with the intro visually hidden; 35svh of scroll per step (was 55svh). At 1280 by 720 and 1366 by 768 it is now the static stacked list. Release shows the mark in its true colours (fills 1, ink 0).
+- **Hero load:** about 0.9s (was about 2s). On phones the draw waits until the mark scrolls into view (`data-reveal="draw"`, the existing reveal observer).
+- **Progress bar:** `--blue-ui` with a red tip that fades in over the last 10% of the page; a static indicator under reduced motion.
+- **Fallback loop:** tasks are `{ read, write }`, all reads before any write.
+- **Rows:** time-based (IntersectionObserver), not scroll-driven, so finished rows are not composited and the ledger text is crisp.
+- **Process timeline:** the tip sits at the middle of the viewport (inset and range corrected).
+- **Inner page hero glyph:** 1rem lower, clear of the lede's last line.

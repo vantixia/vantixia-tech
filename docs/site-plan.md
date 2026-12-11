@@ -257,3 +257,40 @@ Goal: make the site feel unmistakably Vantixia (the V mark) and add purposeful s
 - Rules: transform and opacity only, no layout thrash, no scroll-jacking (native scroll always works), content readable without JS, everything off under `prefers-reduced-motion`. Lighthouse must stay 95+; CLS 0.
 - The single allowed exception to transform and opacity: the short `stroke-dashoffset` load draws of the V trace (Home hero, 404); the Built, Then Broken figure steps with opacity and transform only. They last 0.7s and repaint a few hairlines in a small SVG. No other paint or layout property animates.
 - Tools: `frontend-design`, `impeccable`, `ecc:motion-foundations` / `ecc:motion-patterns` to build; `impeccable:impeccable-motion-reviewer`, `design-critic`, Playwright suite and Lighthouse to verify.
+
+## 10. Interactive 3D Logo in the Home Hero (Approved 2026-12-11; steps 1 to 3 built)
+
+Scope: only the Home hero figure (right column, where the V trace draws today). Not a 3D site; the rest stays as built. The earlier rejection was of a whole-site 3D tower, not of a single focal object.
+
+### 10.1 What the Visitor Sees
+- The four V pieces (three blue strokes, one red) as solid extruded slabs with real depth, lit so the bevelled edges catch light. Colours are the mark's own blue #0145c0 and red #e60d1e, never altered.
+- Load: the existing 2D line draw plays (about 0.9s), then the slabs rise out of the drawing into 3D. The 2D drawing doubles as the poster, so there is never an empty box.
+- Pointer: the logo tilts gently toward the cursor (max about 15 degrees) and eases back when the pointer leaves.
+- Drag: grab and spin with inertia; it springs back to the front-facing pose so the mark is always read correctly at rest.
+- Scroll: as the hero leaves the viewport, the red stroke separates from the blue strokes slightly ("Built, Then Broken") and rejoins on scroll back.
+- Idle: a very slow breathing rotation (a few degrees), paused when off-screen or the tab is hidden.
+
+### 10.2 Approach (Recommended)
+- Geometry baked at build time: the four polygons already exist as straight-line SVG paths in `index.html`. A script (`scripts/build-logo-mesh.mjs`) extrudes them with a small bevel and writes a compact geometry file (`js/logo-mesh.js`, a few KB). No runtime triangulation.
+- Renderer: OGL 1.0.11 (Unlicense, verified on npm), vendored as unbundled ES modules under `js/vendor/ogl/`, only the files used. Roughly 25 to 35 KB gzip in total, versus about 170 KB for three.js. Alternative if we want zero dependencies: hand-written WebGL2 (more code to maintain, same visual).
+- Loading: `js/logo3d.js` is a module imported only after the page is idle and only when the hero is visible; nothing blocks the headline (the LCP element). CSP stays `script-src 'self'`.
+
+### 10.3 Fallbacks and Guardrails
+- `prefers-reduced-motion`: static 2D mark, no 3D load at all.
+- No WebGL, low memory (`navigator.deviceMemory` < 4), Save-Data, or a WebGL context loss: keep the 2D SVG.
+- Phones under 48rem: full 3D with horizontal drag only (see 10.5), so vertical scrolling is never captured.
+- Canvas is decorative (`aria-hidden`); the existing accessible label stays on the SVG. Content works without JS.
+- Rendering pauses when off-screen or the tab is hidden; device pixel ratio capped at 2.
+- Budgets: Lighthouse desktop 95+, mobile 90+, CLS 0, the added JS within 40 KB gzip, 60fps on a mid laptop.
+
+### 10.4 Build Steps
+1. Mesh script and geometry, plus a still-render check against the PNG mark for shape accuracy.
+2. `logo3d.js`: scene, lights, materials, the 2D-to-3D handover, tilt, drag with inertia, scroll separation, idle.
+3. Fallback gating and pause logic.
+4. QA: motion reviewer with frame captures, Playwright in 3 browsers (WebGL on and off, reduced motion), Lighthouse desktop and mobile, then a local commit.
+
+### 10.5 Owner Decisions (2026-12-11)
+- Renderer: OGL (vendored, no CDN).
+- Phones: full 3D with drag. To keep scrolling safe, the canvas uses `touch-action: pan-y`: horizontal swipes spin the logo around its vertical axis, vertical swipes always scroll the page. Static 2D still applies under reduced motion, Save-Data, low memory or no WebGL.
+- Desktop interactions: all four (tilt toward cursor, drag to spin with spring-back, scroll split, slow idle rotation).
+- Geometry source (changed during the build): instead of extruding the 2D paths, `scripts/build-logo-mesh.mjs` bakes the owner's procedural model from the design lab (`lab3d/dist/vantixia-mark.js`: six facets, roof-ridge tilt, chamfers, per facet colour ramps) with three.js in Node (devDependency only). OGL stays the renderer; the red family (outer and inner strips) is what separates on scroll. Details: `docs/design-system.md`, "3D Logo (Home Hero)".

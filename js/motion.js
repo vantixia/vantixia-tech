@@ -20,6 +20,8 @@
     is pinned with position: sticky and data-step follows the native scroll.
   - Home hero mark ([data-reveal="draw"]): on phones it sits below the fold, so its
     load draw is held (.is-pending) until it enters, by the reveal observer above.
+  - Home hero 3D mark ([data-logo3d]): js/logo3d.js, imported when idle and in view,
+    takes over from the 2D draw (see initLogo3d for the conditions and fallbacks).
 
   Each scroll task has a read phase and a write phase: every task reads its boxes
   first, then every task writes, so a frame never interleaves layout reads with
@@ -322,6 +324,87 @@
     addTask({ read: read, write: setStep });
   }
 
+  /* ---------- Home hero: interactive 3D mark ---------- */
+  // js/logo3d.js is imported only when the page has loaded and gone idle, the hero is on
+  // screen, motion is allowed, the device is not low on memory or saving data, and a
+  // WebGL context can be made (made here, so no WebGL means no download). Until then,
+  // and whenever any of that fails, the 2D trace is the mark. The scroll task below is
+  // its only observer: it reports visibility (rendering pauses off screen), the split
+  // as the hero leaves (0 to 1, like the hero parallax) and the trace's box for tilt.
+  function initLogo3d() {
+    var mark = doc.querySelector("[data-logo3d]");
+    if (!mark || !window.WebGLRenderingContext || !window.ResizeObserver) return;
+    var nav = window.navigator;
+    if (nav.deviceMemory && nav.deviceMemory < 4) return;
+    if (nav.connection && nav.connection.saveData) return;
+    var hero = mark.closest(".hero") || mark;
+    var trace = mark.querySelector(".v-trace--hero") || mark;
+    var api = null;
+    var state = null;
+    var idle = false;
+    var started = false;
+
+    function start() {
+      if (started || !idle || !state || !state.visible || reduceMotion.matches) return;
+      started = true;
+      var canvas = doc.createElement("canvas");
+      canvas.className = "hero__canvas";
+      var attributes = { alpha: true, premultipliedAlpha: true, antialias: true, depth: true, powerPreference: "low-power" };
+      var gl = null;
+      try {
+        gl = canvas.getContext("webgl2", attributes) || canvas.getContext("webgl", attributes);
+      } catch (error) {
+        gl = null;
+      }
+      if (!gl) return;
+      import("/js/logo3d.js")
+        .then(function (module) {
+          if (reduceMotion.matches) return;
+          api = module.mount({ mark: mark, canvas: canvas });
+          api.update(state);
+        })
+        .catch(function (error) {
+          // The 2D trace stays; say why in the console for whoever is debugging
+          if (window.console) window.console.warn("3D mark unavailable:", error);
+        });
+    }
+
+    addTask({
+      read: function (viewport) {
+        var box = hero.getBoundingClientRect();
+        var height = viewport();
+        return {
+          visible: box.bottom > 0 && box.top < height,
+          split: clamp(-box.top / Math.max(box.height, 1), 0, 1),
+          box: trace.getBoundingClientRect()
+        };
+      },
+      write: function (next) {
+        state = next;
+        if (api) api.update(next);
+        else start();
+      }
+    });
+
+    function goIdle() {
+      var done = function () {
+        idle = true;
+        start();
+      };
+      if ("requestIdleCallback" in window) window.requestIdleCallback(done, { timeout: 2500 });
+      else window.setTimeout(done, 800);
+    }
+    if (doc.readyState === "complete") goIdle();
+    else window.addEventListener("load", goIdle, { once: true });
+
+    onChange(reduceMotion, function (event) {
+      if (event.matches && api) {
+        api.destroy();
+        api = null;
+      }
+    });
+  }
+
   function init() {
     if (reduceMotion.matches) {
       // The sequence still listens, so it pins if reduced motion is switched off later;
@@ -335,6 +418,7 @@
     initParallax();
     initTimeline();
     initSequence();
+    initLogo3d();
   }
 
   if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init);

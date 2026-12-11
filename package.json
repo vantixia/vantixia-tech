@@ -12,9 +12,11 @@
     "serve": "node scripts/serve.mjs 5173",
     "shoot": "node scripts/qa-shoot.mjs",
     "og": "node scripts/og-image.mjs",
+    "mesh": "node scripts/build-logo-mesh.mjs",
     "e2e": "playwright test"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.2"
+    "@playwright/test": "1.65.2",
+    "three": "0.187.0"
   }
 }

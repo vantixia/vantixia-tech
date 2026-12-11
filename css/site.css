@@ -3774,6 +3774,40 @@ ul.checklist,
   transform: translate3d(0, calc(var(--parallax, 0) * -2.5rem), 0);
 }
 
+/* Home hero 3D mark (js/logo3d.js, added by js/motion.js): a canvas over the trace's
+   box that overhangs it by 20% on every side, so the turning slabs are never cropped.
+   Absolute, so it never moves the layout; the hero clips the overhang. Horizontal drags
+   spin the mark, vertical swipes always scroll the page (touch-action: pan-y). */
+.hero__canvas {
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 140%;
+  display: block;
+  opacity: 0;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 600ms var(--ease-out) 60ms;
+}
+
+.hero__canvas.is-live {
+  opacity: 1;
+}
+
+.hero__canvas.is-dragging {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__canvas {
+    display: none;
+  }
+}
+
 @media (max-width: 47.99rem) {
   .v-trace--hero .v-trace__line {
     stroke-width: 0.9;

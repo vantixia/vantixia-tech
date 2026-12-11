@@ -135,8 +135,10 @@
         <p class="hero__credit">The engineering practice of Vantixia</p>
       </div>
       <!-- A line trace of the V mark's strokes (the logo file itself is never redrawn);
-           its edges run on as faint guides behind the hero. Decorative. -->
-      <div class="hero__mark" aria-hidden="true" data-reveal="draw">
+           its edges run on as faint guides behind the hero. Decorative. Where motion,
+           memory and WebGL allow, js/motion.js hands it over to the 3D mark (js/logo3d.js),
+           a canvas added inside .hero__mark-inner; the guides stay. -->
+      <div class="hero__mark" aria-hidden="true" data-reveal="draw" data-logo3d>
         <div class="hero__mark-inner" data-parallax="hero">
           <!-- Three stacked layers so the fades and parallax stay on the compositor:
                guides, fills, then the hairlines that draw on load -->

@@ -283,6 +283,7 @@ Edit only `partials/header.html` and `partials/footer.html`, then `npm run sync`
 | `npm run serve` | Local server on http://127.0.0.1:5173 (folder `index.html`, 404 fallback). |
 | `npm run shoot -- /path/ name` | Full-page screenshots at 1440 and 390 into `docs/qa/`, fails on console errors, CSP violations or external requests. In Git Bash prefix with `MSYS_NO_PATHCONV=1`. |
 | `npm run og` | Re-render `img/og-default.png` (server must be running). |
+| `npm run mesh` | Re-bake `js/logo-mesh.js` (the 3D hero mark) from `scripts/vendor/vantixia-mark.js` with three.js in Node (devDependency only, never published). |
 
 ## Changes From Polish Pass
 
@@ -369,6 +370,8 @@ Rules:
 | Process timeline | `data-timeline` on `ol.timeline`, `data-reveal="step"` on each `li.timeline__step` | A blue line (`.timeline::after`) grows over the grey rail with its tip at the middle of the viewport; each stage's node fills as the tip reaches it (red at `.timeline__step--secure`), and each stage's numeral then content rise in as it enters. CSS view timelines where supported (with `view-timeline-inset: 0`, since the default inset takes on the page's `scroll-padding-top` and pushed the tip about 88px past the middle; the range starts 0.6rem later to match the line's `top`); otherwise JS adds `.is-drawing`, writes `--draw` (0 to 1, measured from the line's own top) and toggles `.is-reached`, and the stages use the plain fade and rise. Without JS and under reduced motion the line and nodes are complete. |
 | Load draw | `.v-trace--hero` / `.v-trace--broken` | The trace draws itself once on load (stroke-dashoffset, 700ms, strokes staggered 60, 120 and 180ms), then its fill layer fades in (400ms from 500ms) and its guides (300ms from 600ms): about 0.9s in all. On Home the hero mark carries `data-reveal="draw"`: where it is not yet in view (phones, below the fold) the draw is held paused (`.is-pending`) and plays as it enters. Keep this the only load animation on a page: on Home, splitting it into composited layers took mobile Lighthouse total blocking time from about 600ms to under 100ms. |
 
+| 3D hero mark | `data-logo3d` on the Home `.hero__mark` | See "3D Logo (Home Hero)" below. |
+
 ### Using it on a page
 
 1. Make sure the page head has `<script src="/js/site.js" defer></script>` then `<script src="/js/motion.js" defer></script>` (the page template has both). The progress bar comes with the header partial.
@@ -420,3 +423,30 @@ The U1 primitives carried to the inner pages; no new system, one new fallback ta
 - **Button rows on phones:** below 30rem filled and outline buttons stack at full width; a `.btn--text` link keeps its own width so its arrow stays beside the label.
 - **Footer:** the Services list starts with "All Services" (`/services/`), so the footer alone reaches every top-level page when the menu script is unavailable. The base row (copyright and legal links) centres its items.
 - **Removed:** the unused `.fig-flow` draw and its `fig-draw` keyframes.
+
+## 3D Logo (Home Hero) (2026-12-11)
+
+Plan: `docs/site-plan.md` section 10. Home only; the 2D trace stays the poster, the no-JS version and the fallback.
+
+**Files**
+- `js/logo3d.js` (ES module, renderer and interactions), `js/logo-mesh.js` (generated geometry), `js/vendor/ogl/` (OGL 1.0.11, Unlicense: `core/Renderer.js`, `core/Program.js`, `core/Geometry.js`, `math/Vec3.js`, `math/functions/Vec3Func.js`, unmodified, relative imports kept; licence in `LICENSE.txt`). All under `js`, which is on the build and serve allow-list.
+- Geometry source: the owner's procedural model from the design lab (`lab3d/dist/vantixia-mark.js`), copied unmodified to `scripts/vendor/vantixia-mark.js`. `npm run mesh` builds it with three.js in Node, applies each facet pivot, and writes positions, flat normals, sRGB colour ramps, a tag (bit 0 red family, bit 1 gloss streak) and indices: 1279 vertices, 1052 triangles.
+- Added JS, gzip: logo3d 6.2 KB, logo-mesh 12.6 KB, OGL 12.5 KB, the `initLogo3d` loader in `motion.js` about 1.4 KB; about 32.7 KB in all (budget 40 KB).
+
+**Loading** (`initLogo3d` in `js/motion.js`): after `load` plus an idle callback, and only while the hero is on screen. Skipped entirely under `prefers-reduced-motion: reduce`, `navigator.deviceMemory` below 4, `navigator.connection.saveData`, or without `WebGLRenderingContext` / `ResizeObserver`. The loader creates the canvas and its WebGL context itself, so a browser that cannot make a context never downloads the module. Visibility, the scroll split and the trace's box come from one `addTask({ read, write })` in the existing scroll loop; no new observers.
+
+**Look**: the model's own per facet colour ramps (sampled from the logo), lit with the lab rig's key and fill directions: Lambert balanced so a face square to the viewer shows its ramp colour unchanged, a sharp clearcoat style highlight (stronger on the two gloss edges) and a faint cool rim. Colours are never tinted. Transparent canvas on the page's dark ground.
+
+**Sequence and interactions**
+- Handover: the 2D line draw plays (about 0.9s); when its animations finish, the slabs rise out of it (depth 0 to full, 1.1s, ease out) while the canvas fades in (`.is-live`) and the trace's lines and fills fade out (Web Animations, so the CSS load animations are untouched). The guide lines stay.
+- Rest pose: 4 degrees down, 9 degrees toward the headline, with a breathing turn of 3 and 1.5 degrees.
+- Pointer tilt (mouse and pen, anywhere over the hero): up to 15 degrees toward the pointer, eased; back to rest when it leaves.
+- Drag to spin (any pointer, on the canvas): horizontal only, with inertia, then an under damped spring to the nearest front pose. `touch-action: pan-y`, so vertical swipes always scroll the page, phones included.
+- Scroll split: as the hero scrolls away (0 to 50% of its height), the red family (outer and inner strips) lifts away (translate and a small turn) and rejoins on the way back.
+- Rendering runs only while the hero is on screen and the tab is visible; DPR capped at 2; resized with a ResizeObserver on the canvas.
+
+**Layout**: `.hero__canvas` is absolute inside `.hero__mark-inner`, overhanging the trace box by 20% on each side so turning slabs are not cropped (the hero clips the overhang). The projection puts the model's front plane exactly over the trace. No layout shift; Lighthouse CLS 0.0001 desktop, 0 mobile.
+
+**Fallbacks**: a lost WebGL context, or a switch to reduced motion mid-visit, removes the canvas and cancels the fades, so the 2D trace returns as it was. The canvas is decorative (inside the `aria-hidden` figure); keyboard and screen reader users lose nothing.
+
+**QA**: `tests/e2e/logo3d.spec.ts` (canvas present and live with WebGL, 2D only and no 3D requests under reduced motion). Screenshots in `docs/qa/logo3d/` (regenerate with `node scripts/qa-logo3d.mjs` and `node scripts/qa-logo3d-front.mjs`, server on 5174).

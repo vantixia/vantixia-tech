@@ -17,7 +17,8 @@ Published paths (the allow-list in `scripts/site-files.mjs`):
 | `services/` | Services overview and the eight service pages |
 | `insights/` | Listing page plus one folder per article |
 | `css/site.css` | All styles and design tokens |
-| `js/site.js` | Navigation toggle, reveal-on-scroll, FAQ accordion, footer year |
+| `js/site.js` | Navigation toggle, scrollable table regions, footer year |
+| `js/motion.js` | Reveal on scroll, reading progress bar, parallax, the Home "Built, Then Broken" sequence (see `docs/design-system.md`, Motion) |
 | `js/contact.js` | Contact form, loaded only on `/contact/` |
 | `js/vendor/` | Vendored EmailJS SDK and its licence (no CDN) |
 | `fonts/` | Self-hosted woff2 files with their licences |

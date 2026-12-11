@@ -1,8 +1,8 @@
-# Design System: Dark Editorial
+# Design System: Dark Editorial, Branded From the V Mark
 
-Reference for everyone building pages on tech.vantixia.in. All styles live in `css/site.css`; all behaviour in `js/site.js`. Start every page from `docs/page-template.html`, then run `npm run sync`.
+Reference for everyone building pages on tech.vantixia.in. All styles live in `css/site.css`; behaviour in `js/site.js` (navigation, tables, year) and `js/motion.js` (reveals, progress bar, parallax, the Home sequence). Start every page from `docs/page-template.html`, then run `npm run sync`.
 
-Principles: quiet, print-like, high-contrast serif headlines; hairline rules instead of boxes and glows; one restrained cyan used only for links, focus and the link-out to vantixia.in. No gradients, glows, grid backgrounds, cut corners or red (those belong to the parent). No stock photos or people. Spend boldness on type and the index list; keep everything else calm.
+Principles: quiet, print-like, high-contrast serif headlines; hairline rules instead of boxes and glows. Colour comes from the V mark itself: its blue for links, focus and actions, its red for attack and security moments, and the blue to red gradient only on the reading progress bar, key rules and the hero mark. The mark's slanted strokes are the one brand motif (see Motif). No glows, grid backgrounds, cut corners or gradient text. No stock photos or people. Spend boldness on type, the index list and the Home sequence; keep everything else calm.
 
 ## Tokens
 
@@ -10,16 +10,32 @@ Principles: quiet, print-like, high-contrast serif headlines; hairline rules ins
 
 | Token | Value | Use | Contrast on `--ink` |
 |---|---|---|---|
-| `--ink` | `#0e0d0b` | Page background | |
-| `--ink-raised` | `#161512` | Raised bands, cards, form fields | |
-| `--ink-raised-2` | `#1d1b17` | Inline code, rare third level | |
-| `--ivory` | `#ece7dd` | Body text, primary button fill | 15.76 : 1 |
+| `--ink` | `#0c0d10` | Page background (cooled slightly from `#0e0d0b` so the blue sits in it) | |
+| `--ink-raised` | `#14151a` | Raised bands, cards, form fields | |
+| `--ink-raised-2` | `#1b1c22` | Inline code, rare third level | |
+| `--ivory` | `#ece7dd` | Body text, primary button fill | 15.77 : 1 |
 | `--ivory-bright` | `#f7f3ea` | Headings, emphasis | |
-| `--stone` | `#a9a296` | Secondary text, intros, descriptions | 7.67 : 1 |
-| `--faint` | `#9a9487` | Metadata and number labels only, never body copy | 6.44 : 1 (5.70 on `--ink-raised-2`) |
+| `--stone` | `#a9a296` | Secondary text, intros, descriptions | 7.68 : 1 |
+| `--faint` | `#9a9487` | Metadata and number labels only, never body copy | 6.44 : 1 (5.63 on `--ink-raised-2`) |
 | `--rule` / `--rule-strong` | ivory at 14% / 30% | Hairlines, borders | decorative |
-| `--cyan` / `--cyan-hover` | `#39d0ff` / `#8fe3ff` | Links, focus ring, external link-outs | 10.77 : 1 |
-| `--ok` / `--err` | `#8fc99a` / `#f08a7e` | Form success and error states only | 10.17 / 7.99 : 1 |
+| `--blue-text` / `--blue-text-hover` | `#8fb0f5` / `#b9cdfa` | Links, focus ring, external link-outs (replaces the old cyan) | 8.97 / 12.19 : 1 (7.85 / 10.66 on `--ink-raised-2`) |
+| `--red-text` | `#ff8f95` | Text tied to the attack stage | 8.90 : 1 (7.78 on `--ink-raised-2`) |
+| `--blue-ui` / `--red-ui` | `#5f86e6` / `#ff6670` | Strokes and boundaries that carry meaning (need 3 : 1) | 5.59 / 6.84 : 1 |
+| `--ok` / `--err` | `#8fc99a` / `#f08a7e` | Form success and error states only | 10.17 / 8.00 : 1 |
+
+#### Brand colours (sampled from `img/vantixia-mark.png`)
+
+Sampled from the mark's opaque pixels with a small PNG decoder (no dependencies): the most frequent colours of each stroke, where the mark is unshaded.
+
+| Token | Value | Use |
+|---|---|---|
+| `--v-blue` | `#0145c0` | The mark's blue: fills and strokes only (2.42 : 1, never text) |
+| `--v-blue-light` / `--v-blue-deep` | `#0569d1` / `#02178a` | The light and shaded ends of the mark's blue |
+| `--v-red` | `#e60d1e` | The mark's red: fills and strokes only (4.11 : 1, never body text) |
+| `--v-red-deep` | `#9a0415` | The shaded end of the mark's red |
+| `--v-gradient` | light blue, blue, red, left to right | The mark's own direction. Only on the progress bar, the current nav rule and the motif |
+
+Rules: text never uses the pure mark colours, only the `-text` tints. Blue is the default accent; red is kept for the attack and security moments. No gradient text.
 
 Full ratio table (including on raised panels) is in the comment block at the top of `css/site.css`.
 
@@ -41,7 +57,7 @@ Rules: headings and buttons in title case; link labels and labels in sentence ca
 - `.wrap`: content container, max 1320px with fluid side gutters (`--gutter`).
 - Grid: 12 columns, `--col-gap`. Editorial convention: labels sit in columns 1 to 3, headings and content start at column 4 (`.rail-offset` applies that indent to any block).
 - Radius: `--radius` 2px on buttons and fields only. Cards are square.
-- Motion: `--ease-out`, `--dur-fast` 160ms, `--dur` 280ms. Everything is disabled under `prefers-reduced-motion`.
+- Motion: `--ease-out`, `--dur-fast` 160ms, `--dur` 280ms, `--dur-slow` 900ms; for drawn lines `--ease-draw` and `--dur-draw` 1600ms; `--stagger` 70ms between rows. `--v-angle` (33.2deg) is the mark's stroke angle off vertical. Everything is disabled under `prefers-reduced-motion` (see Motion).
 
 ## Components
 
@@ -72,7 +88,7 @@ Number labels only where the content really is a sequence (home sections, proces
 | `.btn .btn--text` | Secondary action in running layout ("Compare engagement models"): ivory, underlined, with a drawn arrow that moves on hover. The arrow is CSS only; do not add an icon or arrow character to the label. |
 | `.btn--small` | Compact size (header). |
 | `.btn-row` | Wrapping row of buttons. Below 480px every button in a row goes full width and stacks. |
-| `.link-out` | Cyan external link with a decorative north-east arrow. Always `rel="noopener noreferrer"`. Wraps on phones, stays on one line from 48rem. In the header (`.site-nav .nav-out`) the text is stone and only the arrow is cyan, so Start a Project leads. |
+| `.link-out` | Blue (`--blue-text`) external link with a decorative north-east arrow. Always `rel="noopener noreferrer"`. Wraps on phones, stays on one line from 48rem. In the header (`.site-nav .nav-out`) the text is stone and only the arrow is blue, so Start a Project leads. |
 
 Button labels are a verb plus an object: "Start a Project", "Book a Scoping Call".
 
@@ -245,10 +261,10 @@ Error state: add `field--error` to `.field`, `aria-invalid="true"` to the contro
 ### Other
 
 - `.skip-link`: included in the header partial; first Tab stop on every page.
-- Focus: 2px cyan outline on `:focus-visible` everywhere; do not remove it.
+- Focus: 2px `--blue-text` outline on `:focus-visible` everywhere; do not remove it.
 - `.visually-hidden`: text for screen readers only.
 - `.figure-line`: fine-line SVG figure set on the page with no box or fill (draw a "Fig." header rule and a closing rule inside the SVG) (ivory strokes via `currentColor`, `.fig-strong` for emphasis, secondary lines via `stroke-opacity` in markup). Give the `<svg>` `role="img"` and a `<title>`. Stroke width and label sizes are set in CSS in SVG user units: label `<text>` with `.fig-meta` (header line), `.fig-name` (stage name) or `.fig-sub` (one-line note); do not put `font-size` or `stroke-width` attributes in the markup.
-- Reveal on scroll: `data-reveal` (fade and rise) or `data-reveal="rule"` (index list rules draw). Use at most once or twice per page. Content is visible without JS and under reduced motion; only elements below the fold are ever hidden.
+- Reveal on scroll: `data-reveal` (fade and rise), `data-reveal="rule"` (index list rules draw), `data-reveal="rows"` or `data-reveal="wipe"` (see Motion). Content is visible without JS and under reduced motion; only elements below the fold are ever hidden.
 - `[data-year]`: replaced with the current year by `site.js`.
 
 ### Contact, insights and legal helpers
@@ -305,3 +321,62 @@ From `docs/qa/design-critic-review.md`. No class was renamed or removed.
 - **`.brand__word`**: 0.8125rem at all widths; the form error glyph is 0.75rem. Nothing renders below 12px.
 - **`.split > div > .lede`** is ivory; a following plain `.section-foot-link` is stone at `--measure`.
 - **`.link-out`** may wrap below 48rem; `.split` columns may shrink (fixes a 445px-wide page at 390 on Secure Code Review).
+
+## Motif: the V's Slanted Strokes
+
+The mark's strokes lean 33.2 degrees off vertical (measured from the PNG: 0.655 px across per px down), are cut horizontally, and run stroke to gap at about 2 : 1; the blue strokes lean one way and the red the other. Everything below is derived from that. It is a signature, not a texture: use it where listed, never as a background on every element.
+
+| Class | What it is | Where it is used |
+|---|---|---|
+| `.v-glyph` | Two blue strokes and one red at the mark's angle, a CSS mask over the brand gradient. `<span class="v-glyph" aria-hidden="true"></span>`, sized in em. | Available for list markers and small labels. |
+| `.section--v` | Add to a `.section`: the glyph stands on the section's top rule at the content edge. | Home: Built, Then Broken and The Difference. At most two per page. |
+| footer rule | The same glyph on the footer's top rule (automatic, every page). | Shared footer. |
+| `.cta-band--v` | The glyph at poster scale, cropped by the band's lower right edge, with parallax. | Home CTA band only (other pages keep the plain band for now). |
+| `.v-trace` | An SVG line trace of the mark in its own 157 by 120 coordinates: per stroke, a `.v-trace__fill` (light fill) and a `.v-trace__line` (hairline, `pathLength="1"`). Piece colour from `.v-trace__piece--blue` / `--red`; `.v-trace__d1` to `__d3` stagger the draw. In the hero the trace is three stacked SVGs in one box (`.v-trace__layer--guides`, `.v-trace__layer--fills`, then the hairlines), so the fades and parallax run as composited opacity and transform and only the hairlines repaint while drawing; the guides are long hairlines that continue the stroke edges. | Hero (`.v-trace--hero`), 404 (`.v-trace--broken`, the red stroke dashed and knocked out of place), Home sequence (`.v-trace--seq`). |
+| `.sequence__step::before` | The glyph as a list marker beside the active step's number. | Home sequence, pinned mode. |
+
+The raster logo (`img/vantixia-mark.png`, `.webp`) is always used unmodified. The trace is a drawing of its strokes (hairline outlines and a light fill), never a solid copy of the mark and never a different logo. Copy the stroke paths from `index.html` (hero) when you need the trace elsewhere.
+
+## Motion
+
+Files: `js/motion.js` (loaded on every page, `defer`, after `site.js`) and the "Brand motif and motion" section near the end of `css/site.css`. No libraries, no inline scripts or styles: JS only sets classes, attributes and CSS custom properties (`element.style.setProperty`), which the CSP allows.
+
+Rules:
+- Transform and opacity only (plus `stroke-dashoffset` for line traces). No layout properties, no scroll-jacking: the page always scrolls natively.
+- Scroll-driven parts use CSS `animation-timeline: scroll()` / `view()` where supported; `motion.js` provides the fallback (one IntersectionObserver for reveals, one rAF-throttled scroll and resize loop for everything else).
+- Content is complete and visible without JS. Under `prefers-reduced-motion: reduce` nothing animates: the progress bar is hidden, parallax offsets are zero, reveals are skipped, the sequence is not pinned and every element rests in its final state.
+- One orchestrated moment per page at most (the hero trace on Home, the knocked stroke on 404). Reveals are for headings and lists, not every block.
+
+### API
+
+| Hook | Markup | What happens |
+|---|---|---|
+| Reading progress | `<div class="read-progress" aria-hidden="true" data-progress>` (in the header partial, every page) | A 2px blue to red bar at the top of the viewport scales with page scroll (CSS `scroll()`, else JS writes `--progress`). |
+| Fade and rise | `data-reveal` | As before: elements below the fold rise in once when scrolled to (IntersectionObserver). |
+| Rule draw | `data-reveal="rule"` on an `.index-list` or `.service-index` | Hairlines draw in turn (IntersectionObserver). |
+| Rows | `data-reveal="rows"` on a list whose `li` carry a `::before` rule (`.index-list`) | Each row rises and its rule draws as it enters the viewport (CSS `view()`); fallback staggers rows by `--stagger` using `--i`, set by JS. |
+| Heading wipe | `data-reveal="wipe"` on an `h2` | A cover in the band's colour shrinks away to the right, led by a blue hairline (CSS `view()`, else IntersectionObserver). On a raised band the cover colour is set automatically (`.section--raised`, `.cta-band`); elsewhere set `--wipe-bg`. |
+| Parallax | `data-parallax` on the element whose `transform` reads `--parallax` (`hero` for the hero mark) | The diagonal strokes drift up to 2.5rem against the scroll (CSS `view()`, else JS writes `--parallax`, -1 to 1). |
+| Pinned sequence | `<section class="section sequence" data-sequence>` with `.sequence__stage`, `.sequence__steps > li[data-step]`, `.sequence__figure` (see the markup comment in `site.css`) | On screens at least 60rem wide and 40rem tall, JS adds `.is-pinned`: the section becomes tall, the stage sticks under the header, and `data-step` (1 to 5) plus `aria-current="step"` follow the native scroll. CSS changes the figure per step: sketch outlines, then the blue strokes, then the red stroke strikes in at Attack, complete at Release. Otherwise it is a stacked list with the complete figure. |
+| Load draw | `.v-trace--hero` / `.v-trace--broken` | The trace draws itself once on load (stroke-dashoffset, 1.2s, staggered), then its fill and guide layers fade in. Keep this the only load animation on a page: on Home, splitting it into composited layers took mobile Lighthouse total blocking time from about 600ms to under 100ms. |
+
+### Using it on a page
+
+1. Make sure the page head has `<script src="/js/site.js" defer></script>` then `<script src="/js/motion.js" defer></script>` (the page template has both). The progress bar comes with the header partial.
+2. Pick at most one heading or list reveal per section: `data-reveal="wipe"` on the section `h2`, `data-reveal="rows"` on an index list.
+3. Use `.section--v` on at most two section boundaries per page.
+4. Check the page with reduced motion on (DevTools rendering panel) and with JS off: everything must read in full.
+5. Run `npm run sync`, `npm run lint`, then the Playwright suite (`tests/e2e/motion-404.spec.ts` covers reduced motion).
+
+## Changes From Brand and Motion Upgrade, Stage 1 (2026-12-11)
+
+Home, header, footer and 404 only; other pages pick up the token changes but keep their layouts.
+
+- **Tokens:** cyan retired; links, focus and link-outs use `--blue-text`. Near-black cooled (`--ink` `#0c0d10`), brand colours and tints added (see Colour). `theme-color` is `#0c0d10` on every page.
+- **Header:** reading progress bar; the current nav link's rule is the brand gradient; the link-out arrow is blue.
+- **Footer:** the motif glyph stands on the footer's top rule.
+- **Home hero:** the five-stage figure moved into the new sequence section; the hero's right column is now the V trace (`.hero__mark`), drawn on load, with guide lines and parallax.
+- **Home sequence (new section 01, "Built, Then Broken"):** the old Fig. 1 stages (Sketch, Build, Test, Attack, Release) with their lines from the process preview and The Difference copy; the following section labels moved up by one (02 to 08).
+- **Home reveals:** headings use the wipe; the services list uses rows.
+- **404:** the V trace with its red stroke dashed and knocked out of place.
+- **Reveal code** moved from `js/site.js` to `js/motion.js` (one observer per page).

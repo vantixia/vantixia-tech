@@ -1,0 +1,239 @@
+/*
+  Vantixia Technologies: motion. No dependencies, no external requests.
+  Loaded on every page with <script src="/js/motion.js" defer></script> after site.js.
+
+  What it does (each part is skipped when its markup is absent):
+  - Reveal on scroll for [data-reveal] (one IntersectionObserver for the page).
+    "rows" and "wipe" run on CSS view timelines where the browser supports them,
+    so they are only observed here as a fallback.
+  - Reading progress bar ([data-progress], in the header partial): CSS scroll()
+    timeline where supported, otherwise --progress is written here.
+  - Parallax on the diagonal strokes ([data-parallax]): CSS view timelines where
+    supported, otherwise --parallax (-1 to 1, transform only) is written here.
+  - Built, Then Broken ([data-sequence]): on wide, tall-enough screens the section
+    is pinned with position: sticky and data-step follows the native scroll.
+
+  Under prefers-reduced-motion: reduce none of it runs and the CSS shows every
+  element in its final state. The page is complete without this file.
+*/
+(function () {
+  "use strict";
+
+  var doc = document;
+  var root = doc.documentElement;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var pinQuery = window.matchMedia("(min-width: 60rem) and (min-height: 40rem)");
+  var supportsCss = window.CSS && typeof window.CSS.supports === "function";
+  var hasScrollTimeline = supportsCss && CSS.supports("animation-timeline: scroll()");
+  var hasViewTimeline = supportsCss && CSS.supports("animation-timeline: view()");
+
+  function onChange(query, fn) {
+    if (query.addEventListener) query.addEventListener("change", fn);
+    else if (query.addListener) query.addListener(fn);
+  }
+
+  /* ---------- One rAF-throttled scroll and resize loop ---------- */
+  var tasks = [];
+  var ticking = false;
+
+  // Tasks get a viewport-height getter, read at most once per frame and only by a
+  // task that needs it, so an idle task never forces a layout.
+  function runTasks() {
+    ticking = false;
+    var height = 0;
+    var viewport = function () {
+      return height || (height = window.innerHeight || root.clientHeight);
+    };
+    for (var i = 0; i < tasks.length; i++) tasks[i](viewport);
+  }
+
+  function requestTick() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(runTasks);
+  }
+
+  function addTask(fn) {
+    tasks.push(fn);
+    if (tasks.length === 1) {
+      window.addEventListener("scroll", requestTick, { passive: true });
+      window.addEventListener("resize", requestTick, { passive: true });
+      // First measurement once the page has laid itself out, not during start-up
+      if (doc.readyState === "complete") requestTick();
+      else window.addEventListener("load", requestTick, { once: true });
+    }
+  }
+
+  function clamp(value, min, max) {
+    return Math.min(max, Math.max(min, value));
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  function initReveal() {
+    var all = doc.querySelectorAll("[data-reveal]");
+    if (!all.length || !("IntersectionObserver" in window)) return;
+
+    var items = [];
+    all.forEach(function (el) {
+      var kind = el.getAttribute("data-reveal");
+      // CSS view timelines already handle these two
+      if (hasViewTimeline && (kind === "rows" || kind === "wipe")) return;
+      items.push(el);
+    });
+    if (!items.length) return;
+
+    // The observer's first report on each element doubles as the fold check, so
+    // nothing is measured synchronously: an element already on screen is left alone,
+    // one below the fold is hidden until it enters. Nothing visible ever blinks out.
+    var seen = typeof WeakSet === "function" ? new WeakSet() : null;
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          var el = entry.target;
+          var first = seen && !seen.has(el);
+          if (seen) seen.add(el);
+          if (entry.isIntersecting) {
+            if (!first) {
+              el.classList.add("is-revealed");
+              el.classList.remove("is-pending");
+            }
+            observer.unobserve(el);
+          } else if (first && entry.rootBounds && entry.boundingClientRect.top >= entry.rootBounds.bottom / 0.92) {
+            el.classList.add("is-pending");
+          } else if (first) {
+            observer.unobserve(el); // already on screen or above it: leave it shown
+          }
+        });
+      },
+      // rootBounds.bottom is 92% of the viewport height because of this bottom margin
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+    );
+    if (!seen) return;
+
+    items.forEach(function (el) {
+      if (el.getAttribute("data-reveal") === "rows") {
+        // Row index for the fallback stagger (CSS custom property, not an inline style rule)
+        Array.prototype.forEach.call(el.children, function (row, i) {
+          row.style.setProperty("--i", String(i));
+        });
+      }
+      observer.observe(el);
+    });
+
+    // Switching to reduced motion mid-visit shows everything at once.
+    onChange(reduceMotion, function (event) {
+      if (!event.matches) return;
+      observer.disconnect();
+      doc.querySelectorAll(".is-pending").forEach(function (el) {
+        el.classList.remove("is-pending");
+      });
+    });
+  }
+
+  /* ---------- Reading progress (fallback) ---------- */
+  function initProgress() {
+    var bar = doc.querySelector("[data-progress]");
+    if (!bar || hasScrollTimeline) return;
+    addTask(function (viewport) {
+      var max = root.scrollHeight - viewport();
+      var p = max > 0 ? clamp(window.scrollY / max, 0, 1) : 0;
+      bar.style.setProperty("--progress", p.toFixed(4));
+    });
+  }
+
+  /* ---------- Parallax on the diagonal strokes (fallback) ---------- */
+  // --parallax runs from 1 (element entering at the bottom) to -1 (leaving at the top),
+  // the same range the CSS view timelines cover. The hero only moves as it exits.
+  function initParallax() {
+    if (hasScrollTimeline && hasViewTimeline) return;
+    var els = doc.querySelectorAll("[data-parallax]");
+    if (!els.length) return;
+    addTask(function (getViewport) {
+      var viewport = getViewport();
+      els.forEach(function (el) {
+        var rect = el.getBoundingClientRect();
+        if (rect.bottom < -viewport || rect.top > viewport * 2) return;
+        var value;
+        if (el.getAttribute("data-parallax") === "hero") {
+          var hero = el.closest(".hero") || el;
+          var box = hero.getBoundingClientRect();
+          value = clamp(-box.top / Math.max(box.height, 1), 0, 1);
+        } else {
+          var p = (viewport - rect.top) / (viewport + rect.height);
+          value = 1 - 2 * clamp(p, 0, 1);
+        }
+        el.style.setProperty("--parallax", value.toFixed(4));
+      });
+    });
+  }
+
+  /* ---------- Built, Then Broken: pinned sequence ---------- */
+  function initSequence() {
+    var section = doc.querySelector("[data-sequence]");
+    if (!section) return;
+    var steps = section.querySelectorAll("[data-step]");
+    var stage = section.querySelector(".sequence__stage");
+    if (!steps.length || !stage) return;
+    var count = steps.length;
+    var current = 0;
+    var pinned = false;
+    var started = false;
+
+    function setStep(n) {
+      if (n === current) return;
+      current = n;
+      section.setAttribute("data-step", String(n));
+      steps.forEach(function (step) {
+        if (Number(step.getAttribute("data-step")) === n) step.setAttribute("aria-current", "step");
+        else step.removeAttribute("aria-current");
+      });
+    }
+
+    function update() {
+      if (!pinned) return;
+      var rect = section.getBoundingClientRect();
+      var travel = section.offsetHeight - stage.offsetHeight;
+      var top = parseFloat(window.getComputedStyle(stage).top) || 0;
+      var p = travel > 0 ? clamp((top - rect.top) / travel, 0, 1) : 0;
+      setStep(Math.min(count, Math.floor(p * count) + 1));
+    }
+
+    function setPinned() {
+      var want = pinQuery.matches && !reduceMotion.matches;
+      if (want === pinned) return;
+      pinned = want;
+      section.classList.toggle("is-pinned", want);
+      if (want) {
+        if (!current) setStep(1);
+        if (started) requestTick();
+      } else {
+        current = 0;
+        section.removeAttribute("data-step");
+        steps.forEach(function (step) {
+          step.removeAttribute("aria-current");
+        });
+      }
+    }
+
+    setPinned();
+    started = true;
+    onChange(pinQuery, setPinned);
+    onChange(reduceMotion, setPinned);
+    addTask(update);
+  }
+
+  function init() {
+    if (reduceMotion.matches) {
+      // The sequence still listens, so it pins if reduced motion is switched off later.
+      initSequence();
+      return;
+    }
+    initReveal();
+    initProgress();
+    initParallax();
+    initSequence();
+  }
+
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", init);
+  else init();
+})();

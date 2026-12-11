@@ -2,13 +2,14 @@
   Vantixia Technologies: site behaviour. No dependencies, no external requests.
   Loaded with <script src="/js/site.js" defer></script> in <head>.
   Everything here is progressive: the page is complete and usable without it.
+  Reveal on scroll, the reading progress bar, parallax and the Home sequence live in
+  js/motion.js.
 */
 (function () {
   "use strict";
 
   var doc = document;
   var root = doc.documentElement;
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var desktopNav = window.matchMedia("(min-width: 72rem)");
 
   /* ---------- Mobile navigation ---------- */
@@ -102,44 +103,6 @@
     if (best) best.setAttribute("aria-current", path === best.getAttribute("href") ? "page" : "true");
   }
 
-  /* ---------- Reveal on scroll ---------- */
-  function initReveal() {
-    var items = doc.querySelectorAll("[data-reveal]");
-    if (!items.length || reduceMotion.matches || !("IntersectionObserver" in window)) return;
-
-    var fold = window.innerHeight || root.clientHeight;
-    var observer = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-revealed");
-          entry.target.classList.remove("is-pending");
-          observer.unobserve(entry.target);
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-    );
-
-    items.forEach(function (el) {
-      // Only hide what starts below the fold, so nothing visible ever blinks out.
-      if (el.getBoundingClientRect().top > fold) {
-        el.classList.add("is-pending");
-        observer.observe(el);
-      }
-    });
-
-    // If the user switches to reduced motion mid-visit, show everything at once.
-    var showAll = function (event) {
-      if (!event.matches) return;
-      observer.disconnect();
-      doc.querySelectorAll(".is-pending").forEach(function (el) {
-        el.classList.remove("is-pending");
-      });
-    };
-    if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", showAll);
-    else if (reduceMotion.addListener) reduceMotion.addListener(showAll);
-  }
-
   /* ---------- Scrollable table regions ---------- */
   // A table region needs a tab stop only while it actually scrolls; stacked on
   // phones it does not, and the extra stop is just noise.
@@ -171,7 +134,6 @@
   function init() {
     initNav();
     initActiveLink();
-    initReveal();
     initScrollRegions();
     initYear();
   }

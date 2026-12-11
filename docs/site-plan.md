@@ -237,3 +237,22 @@ Missing or failing tools are noted once and replaced by the general-purpose agen
 6. Legal pages, Insights with three articles, SEO files.
 7. QA: Playwright sweep, Lighthouse, ECC agent reviews, fixes.
 8. Local preview for your sign-off, then git commit. Push and DNS only on your go-ahead.
+
+---
+
+## 9. Brand and Motion Upgrade (Requested 2026-12-11)
+
+Goal: make the site feel unmistakably Vantixia (the V mark) and add purposeful scroll-driven motion, without losing the editorial quality, performance or accessibility already verified.
+
+### 9.1 Theme From the Mark
+- Sample the exact blue and red from `img/vantixia-mark.png`. They replace cyan as the brand accents: blue for links, focus and primary actions; red for "attack / security" moments and highlights. A blue-to-red gradient (the mark's own direction) is used sparingly: progress bar, key rules, the hero mark.
+- Text colours must still reach 4.5:1. Use lighter tints of the blue and red for text; the pure logo colours are for marks, strokes and fills only.
+- Base stays dark editorial; the near-black may be shifted slightly cooler so the blue sits naturally. Typography unchanged.
+- Motif: the V's slanted parallel strokes. Used for section dividers, the hero backdrop, list markers, the 404 page and the CTA band. Never as decoration on every element.
+- The logo file is used unmodified. Animated versions are drawn as SVG strokes that trace the mark's geometry; the mark itself is never redrawn as a different logo.
+
+### 9.2 Motion
+- Vanilla JS (`js/motion.js`) plus CSS scroll-driven animations (`animation-timeline: view()` / `scroll()`) where supported, IntersectionObserver fallback elsewhere. No libraries, no inline scripts; CSP unchanged.
+- Signature moments: hero V stroke draw on load; reading progress bar (blue to red); Home "Built, Then Broken" pinned sequence stepping Sketch, Build, Test, Attack, Release as the user scrolls; process timeline line draws with scroll; heading mask-wipe reveals; staggered service index rows; subtle parallax on the diagonal strokes.
+- Rules: transform and opacity only, no layout thrash, no scroll-jacking (native scroll always works), content readable without JS, everything off under `prefers-reduced-motion`. Lighthouse must stay 95+; CLS 0.
+- Tools: `frontend-design`, `impeccable`, `ecc:motion-foundations` / `ecc:motion-patterns` to build; `impeccable:impeccable-motion-reviewer`, `design-critic`, Playwright suite and Lighthouse to verify.

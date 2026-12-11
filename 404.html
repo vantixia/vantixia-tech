@@ -10,16 +10,18 @@
   <meta name="description" content="This page does not exist on tech.vantixia.in. Head back to the home page, the services or the contact page.">
   <link rel="icon" href="/img/vantixia-mark.png" type="image/png">
   <link rel="apple-touch-icon" href="/img/vantixia-mark.png">
-  <meta name="theme-color" content="#0e0d0b">
+  <meta name="theme-color" content="#0c0d10">
   <link rel="preload" href="/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
+  <script src="/js/motion.js" defer></script>
 </head>
 <body data-page="not-found">
 <!-- header:start -->
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header" data-header>
+  <div class="read-progress" aria-hidden="true" data-progress></div>
   <div class="site-header__inner wrap">
     <a class="brand" href="/" aria-label="Vantixia Technologies home">
       <img class="brand__mark" src="/img/vantixia-mark.webp" alt="" width="157" height="120">
@@ -48,6 +50,26 @@
 
 <main id="main">
   <section class="not-found">
+    <!-- The V trace with its red stroke missing: a piece that is not where it should be. Decorative. -->
+    <div class="not-found__mark" aria-hidden="true">
+      <svg class="v-trace v-trace--broken" viewBox="0 0 157 120" focusable="false">
+        <g class="v-trace__piece v-trace__piece--blue">
+          <path class="v-trace__fill" d="M1 3H19L43.5 40.5H25.5Z"/>
+          <path class="v-trace__line" pathLength="1" d="M1 3H19L43.5 40.5H25.5Z"/>
+        </g>
+        <g class="v-trace__piece v-trace__piece--blue v-trace__d1">
+          <path class="v-trace__fill" d="M32 51H51L86 92L81 116L79 118.5L77 116Z"/>
+          <path class="v-trace__line" pathLength="1" d="M32 51H51L86 92L81 116L79 118.5L77 116Z"/>
+        </g>
+        <g class="v-trace__piece v-trace__piece--blue v-trace__d2">
+          <path class="v-trace__fill" d="M28 3H44.5L89 67L78.5 80Z"/>
+          <path class="v-trace__line" pathLength="1" d="M28 3H44.5L89 67L78.5 80Z"/>
+        </g>
+        <g class="v-trace__piece v-trace__piece--red v-trace__piece--missing v-trace__d3">
+          <path class="v-trace__line" pathLength="1" d="M117 3H155L81.5 116.5L82.5 108L85 96L88.5 84L90.5 75L127 18L123.5 15.5L120 18L98 51L92.5 58L85 47L104 16Z"/>
+        </g>
+      </svg>
+    </div>
     <div class="wrap">
       <p class="not-found__code">Error 404</p>
       <h1 id="nf-title">This Page Is Not Here</h1>

@@ -1,20 +1,29 @@
 /*
-  Vantixia Technologies: site stylesheet ("Dark Editorial")
+  Vantixia Technologies: site stylesheet ("Dark Editorial", branded from the V mark)
   One file, no build step. Mobile first. Tokens live in :root.
+
+  Brand colours are sampled from img/vantixia-mark.png (pixel histogram of the opaque
+  pixels): --v-blue #0145c0 and --v-red #e60d1e are the mark's pure stroke colours,
+  --v-blue-deep #02178a and --v-red-deep #9a0415 its shaded ends. The pure colours are
+  for marks, strokes, fills and the gradient only; text uses the tints below.
 
   Contrast ratios (WCAG 2.x relative luminance, computed with a script, not estimated)
   ----------------------------------------------------------------------------------
-  Text colour        on --ink #0e0d0b   on --ink-raised #161512   on --ink-raised-2 #1d1b17
-  --ivory  #ece7dd   15.76 : 1          14.82 : 1                 13.95 : 1
-  --stone  #a9a296    7.67 : 1           7.21 : 1                  6.79 : 1
-  --faint  #9a9487    6.44 : 1           6.05 : 1                  5.70 : 1
-  --cyan   #39d0ff   10.77 : 1          10.12 : 1                  9.53 : 1
-  --ok     #8fc99a   10.17 : 1           9.55 : 1                  9.00 : 1
-  --err    #f08a7e    7.99 : 1           7.51 : 1                  7.08 : 1
-  --ink on --ivory (primary button text): 15.76 : 1
+  Text colour             on --ink #0c0d10   on --ink-raised #14151a   on --ink-raised-2 #1b1c22
+  --ivory      #ece7dd   15.77 : 1          14.79 : 1                 13.79 : 1
+  --stone      #a9a296    7.68 : 1           7.20 : 1                  6.71 : 1
+  --faint      #9a9487    6.44 : 1           6.04 : 1                  5.63 : 1
+  --blue-text  #8fb0f5    8.97 : 1           8.42 : 1                  7.85 : 1
+  --blue-text-hover #b9cdfa 12.19 : 1        11.44 : 1                 10.66 : 1
+  --red-text   #ff8f95    8.90 : 1           8.35 : 1                  7.78 : 1
+  --ok         #8fc99a   10.17 : 1           9.54 : 1                  8.89 : 1
+  --err        #f08a7e    8.00 : 1           7.50 : 1                  6.99 : 1
+  UI boundaries (need 3:1): --blue-ui #5f86e6 5.59 : 1, --red-ui #ff6670 6.84 : 1,
+  --rule-input #7d7a70 4.52 : 1 (4.24 on --ink-raised).
+  Pure mark colours, not for text: --v-blue 2.42 : 1, --v-red 4.11 : 1.
+  --ink on --ivory (primary button text): 15.77 : 1
   Body text uses --ivory (AAA). Secondary text uses --stone (AAA). --faint is AA for
-  normal text on every surface (raised from #8e887d in the design-review pass); use it
-  for metadata only, never for body copy.
+  normal text on every surface; use it for metadata only, never for body copy.
   Hairlines (--rule) are decorative separators, not information carriers.
 */
 
@@ -101,9 +110,10 @@
   color-scheme: dark;
 
   /* Colour */
-  --ink: #0e0d0b;
-  --ink-raised: #161512;
-  --ink-raised-2: #1d1b17;
+  /* Near-black cooled slightly from the warm #0e0d0b so the mark's blue sits in it */
+  --ink: #0c0d10;
+  --ink-raised: #14151a;
+  --ink-raised-2: #1b1c22;
   --ivory: #ece7dd;
   --ivory-bright: #f7f3ea;
   --stone: #a9a296;
@@ -113,8 +123,23 @@
   /* Form control borders carry meaning (the field edge), so they need 3:1 against
      both the field fill and the page (WCAG 1.4.11); --rule-strong is too faint. */
   --rule-input: #7d7a70;
-  --cyan: #39d0ff;
-  --cyan-hover: #8fe3ff;
+
+  /* Brand, sampled from the V mark (see the header comment) */
+  --v-blue: #0145c0;
+  --v-blue-deep: #02178a;
+  --v-blue-light: #0569d1;
+  --v-red: #e60d1e;
+  --v-red-deep: #9a0415;
+  /* Text-safe tints of the same hues (links, focus, labels) */
+  --blue-text: #8fb0f5;
+  --blue-text-hover: #b9cdfa;
+  --red-text: #ff8f95;
+  /* UI-boundary tints (3:1 or better): strokes that carry meaning */
+  --blue-ui: #5f86e6;
+  --red-ui: #ff6670;
+  /* The mark's own direction: blue on the left, red on the right. Use sparingly:
+     the reading progress bar, key rules and the hero mark. */
+  --v-gradient: linear-gradient(90deg, var(--v-blue-light), var(--v-blue) 38%, var(--v-red) 70%, var(--v-red));
   --ok: #8fc99a;
   --err: #f08a7e;
 
@@ -157,6 +182,12 @@
   --dur-fast: 160ms;
   --dur: 280ms;
   --dur-slow: 900ms;
+  /* Motion (js/motion.js and the motion section near the end of this file) */
+  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-draw: 1200ms;
+  --stagger: 70ms;
+  /* The V's stroke angle: its strokes lean 33.2 degrees off vertical (dx/dy 0.655) */
+  --v-angle: 33.2deg;
 }
 
 /* ---------- Base ---------- */
@@ -167,6 +198,7 @@
 }
 
 html {
+  scrollbar-color: var(--rule-input) var(--ink);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-h) + 1rem);
@@ -258,7 +290,7 @@ ol {
 }
 
 a {
-  color: var(--cyan);
+  color: var(--blue-text);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
@@ -266,7 +298,7 @@ a {
 }
 
 a:hover {
-  color: var(--cyan-hover);
+  color: var(--blue-text-hover);
 }
 
 strong {
@@ -280,7 +312,7 @@ strong {
 }
 
 :focus-visible {
-  outline: 2px solid var(--cyan);
+  outline: 2px solid var(--blue-text);
   outline-offset: 3px;
   border-radius: var(--radius);
 }
@@ -473,9 +505,9 @@ hr {
   }
 }
 
-/* External link-out (cyan family thread). The arrow is decorative. */
+/* External link-out (brand blue tint). The arrow is decorative. */
 .link-out {
-  color: var(--cyan);
+  color: var(--blue-text);
   text-decoration: none;
 }
 
@@ -495,7 +527,7 @@ hr {
 }
 
 .link-out:hover {
-  color: var(--cyan-hover);
+  color: var(--blue-text-hover);
   text-decoration: underline;
 }
 
@@ -634,6 +666,11 @@ hr {
   transform: scaleX(1);
 }
 
+/* The current section is marked with the brand's blue to red rule */
+.nav-link[aria-current]::after {
+  background: var(--v-gradient);
+}
+
 .site-nav__actions {
   display: flex;
   flex-wrap: wrap;
@@ -650,13 +687,13 @@ hr {
 }
 
 /* The family link-out stays quiet in the header so Start a Project leads: stone
-   text like the nav, with only the arrow carrying the cyan thread. */
+   text like the nav, with only the arrow carrying the brand blue. */
 .site-nav .nav-out {
   color: var(--stone);
 }
 
 .site-nav .nav-out::after {
-  color: var(--cyan);
+  color: var(--blue-text);
 }
 
 .site-nav .nav-out:hover {
@@ -976,13 +1013,16 @@ hr {
       <h1 class="hero__title">...</h1>
       <div class="hero__copy"><p class="lede">...</p><div class="btn-row">...</div>
         <p class="hero__credit">...</p></div>
-      <figure class="hero__figure figure-line">...</figure>
+      <div class="hero__mark" aria-hidden="true">(V trace, see the motion section)</div>
     </div>
   </section>
-  Narrow: stacked. 48rem: title across, copy and figure side by side.
-  64rem: title and copy on the left, the figure as a full-height column on the right.
+  Narrow: stacked. 48rem: title across, copy and mark side by side.
+  64rem: title and copy on the left, the mark as a full-height column on the right.
+  The mark's guide lines run past it, so the hero clips its own overflow.
 */
 .hero {
+  position: relative;
+  overflow: clip;
   padding-block: clamp(2.5rem, 1.2rem + 3.5vw, 4.5rem) var(--space-8);
 }
 
@@ -1005,10 +1045,14 @@ hr {
   grid-area: copy;
 }
 
-.hero__layout > .hero__figure {
+.hero__layout {
+  position: relative;
+}
+
+.hero__layout > .hero__mark {
   grid-area: figure;
   width: 100%;
-  max-width: 24rem;
+  max-width: 15rem;
 }
 
 .hero__copy .lede {
@@ -1048,12 +1092,12 @@ hr {
     align-items: start;
   }
 
-  .hero__layout > .hero__figure {
+  .hero__layout > .hero__mark {
     max-width: none;
   }
 }
 
-/* Tablet: a fixed figure column, wide enough for legible labels */
+/* Tablet: a fixed column for the mark */
 @media (min-width: 48rem) and (max-width: 63.99rem) {
   .hero__layout {
     grid-template-columns: minmax(0, 1fr) 21.5rem;
@@ -1082,10 +1126,9 @@ hr {
     align-self: end;
   }
 
-  /* The figure frame starts on the title's first line */
-  .hero__layout > .hero__figure {
-    align-self: start;
-    margin-top: 0.6rem;
+  /* The mark sits optically centred against the title and copy */
+  .hero__layout > .hero__mark {
+    align-self: center;
   }
 
   /* The copy column runs the full height of the figure, so the credit line sits on
@@ -1427,7 +1470,7 @@ hr {
   }
 
   .service-index__item:has(a:focus-visible) {
-    outline: 2px solid var(--cyan);
+    outline: 2px solid var(--blue-text);
     outline-offset: 4px;
   }
 }
@@ -1998,7 +2041,7 @@ a.card--link:hover {
   text-decoration-color: var(--ivory);
 }
 
-/* Ivory IDs with a quiet underline: each row is a link, cyan stays for link-outs */
+/* Ivory IDs with a quiet underline: each row is a link, blue stays for link-outs */
 .cve-list__id {
   font-family: var(--font-mono);
   font-size: var(--step--1);
@@ -2115,7 +2158,7 @@ a.card--link:hover {
 }
 
 .faq__answer a {
-  color: var(--cyan);
+  color: var(--blue-text);
 }
 
 /* ---------- CTA band ---------- */
@@ -2216,7 +2259,7 @@ a.card--link:hover {
 }
 
 .site-footer a.link-out {
-  color: var(--cyan);
+  color: var(--blue-text);
 }
 
 .site-footer__where {
@@ -2856,9 +2899,9 @@ a.card--link:hover {
 .input:focus-visible,
 .select:focus-visible,
 .textarea:focus-visible {
-  outline: 2px solid var(--cyan);
+  outline: 2px solid var(--blue-text);
   outline-offset: 1px;
-  border-color: var(--cyan);
+  border-color: var(--blue-text);
 }
 
 /* Radio and checkbox groups */
@@ -3212,7 +3255,7 @@ a.card--link:hover {
   }
 
   .post-item:has(.post-item__link:focus-visible) {
-    outline: 2px solid var(--cyan);
+    outline: 2px solid var(--blue-text);
     outline-offset: 4px;
   }
 }
@@ -3426,8 +3469,15 @@ ul.checklist,
 
 /* ---------- 404 ---------- */
 .not-found {
+  position: relative;
+  overflow: clip;
   padding-block: var(--space-9);
   min-height: 60vh;
+}
+
+.not-found > .wrap {
+  position: relative;
+  z-index: 1;
 }
 
 .not-found__code {
@@ -3449,29 +3499,493 @@ ul.checklist,
   margin-top: var(--space-7);
 }
 
+/* The V trace with its red stroke knocked out of place, beside the message */
+.not-found__mark {
+  width: min(18rem, 60vw);
+  margin: 0 0 var(--space-7) var(--gutter);
+}
+
+@media (min-width: 60rem) {
+  .not-found__mark {
+    position: absolute;
+    top: 50%;
+    right: calc(max(var(--gutter), (100% - var(--wrap-max)) / 2) + 3rem);
+    width: clamp(16rem, 6rem + 18vw, 24rem);
+    margin: 0;
+    transform: translateY(-50%);
+  }
+}
+
+/* ==========================================================================
+   Brand motif and motion
+   --------------------------------------------------------------------------
+   The motif is the V mark's geometry: strokes leaning 33.2 degrees off vertical,
+   cut horizontally, stroke to gap 2:1, blue leaning one way and red the other.
+   Motion is driven by CSS scroll timelines where supported and by js/motion.js
+   otherwise. Everything animates transform, opacity or (for the line traces)
+   stroke-dashoffset, and none of it runs under prefers-reduced-motion: reduce,
+   where every element rests in its final state.
+   ========================================================================== */
+
+/* ---------- Motif: .v-glyph ---------- */
+/*
+  Two blue strokes and one red, at the mark's angle. A mask over the brand
+  gradient, so it works on any element or pseudo-element. Decorative only.
+  <span class="v-glyph" aria-hidden="true"></span>
+*/
+:root {
+  --v-glyph-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 12'%3E%3Cpath d='M0 0H3L10.86 12H7.86ZM4.5 0H7.5L15.36 12H12.36ZM26 0H29L21.14 12H18.14Z'/%3E%3C/svg%3E");
+  --v-glyph-fill: linear-gradient(90deg, var(--v-blue-light), var(--v-blue) 50%, var(--v-red) 62%);
+}
+
+.v-glyph,
+.section--v::before,
+.site-footer::before,
+.cta-band--v::after,
+.sequence__step::before {
+  background: var(--v-glyph-fill);
+  -webkit-mask: var(--v-glyph-mask) center / 100% 100% no-repeat;
+  mask: var(--v-glyph-mask) center / 100% 100% no-repeat;
+}
+
+.v-glyph {
+  display: inline-block;
+  width: 2.5em;
+  height: 1em;
+  vertical-align: middle;
+}
+
+/* Divider: the glyph standing on a section's top rule, at the content edge */
+.section--v {
+  position: relative;
+}
+
+.section--v::before,
+.site-footer::before {
+  content: "";
+  position: absolute;
+  top: -0.9375rem;
+  left: max(var(--gutter), calc((100% - var(--wrap-max)) / 2));
+  width: 2.34375rem;
+  height: 0.9375rem;
+}
+
+.site-footer {
+  position: relative;
+}
+
+/* CTA band (Home): the motif at poster scale, cropped by the band's right edge */
+.cta-band--v {
+  position: relative;
+  overflow: clip;
+}
+
+.cta-band--v > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.cta-band--v::after {
+  content: "";
+  position: absolute;
+  right: -4rem;
+  bottom: -11rem;
+  width: clamp(22rem, 10rem + 30vw, 40rem);
+  aspect-ratio: 30 / 12;
+  opacity: 0.16;
+  transform: translate3d(0, calc(var(--parallax, 0) * 2.5rem), 0);
+  pointer-events: none;
+}
+
+/* ---------- Reading progress (every page, in the header partial) ---------- */
+.read-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  height: 2px;
+  background: var(--v-gradient);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+  pointer-events: none;
+}
+
+/* ---------- V trace (hero, 404, Built Then Broken) ---------- */
+/*
+  An SVG line trace of the mark's strokes in its 157 by 120 coordinates. The logo
+  file itself is never redrawn: the trace stays a drawing (hairline outlines, a
+  light fill), never a solid copy of the mark.
+  <svg class="v-trace" viewBox="0 0 157 120">
+    <g class="v-trace__piece v-trace__piece--blue">
+      <path class="v-trace__fill" d="..."/><path class="v-trace__line" pathLength="1" d="..."/>
+    </g> ... (blue pieces, then the red piece; v-trace__d1 to d3 stagger the draw)
+  </svg>
+*/
+.v-trace {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.v-trace__line,
+.v-trace__ink,
+.v-trace__sketch,
+.v-trace__guide {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.v-trace__line,
+.v-trace__ink {
+  stroke-width: 0.6;
+}
+
+.v-trace__piece--blue .v-trace__line,
+.v-trace__piece--blue .v-trace__ink,
+.v-trace__line--blue {
+  stroke: var(--blue-text);
+}
+
+.v-trace__piece--red .v-trace__line,
+.v-trace__piece--red .v-trace__ink,
+.v-trace__line--red {
+  stroke: var(--red-text);
+}
+
+.v-trace__piece--blue .v-trace__fill,
+.v-trace__fill--blue {
+  fill: var(--v-blue);
+}
+
+.v-trace__piece--red .v-trace__fill,
+.v-trace__fill--red {
+  fill: var(--v-red);
+}
+
+.v-trace__fill {
+  opacity: 0.22;
+}
+
+.v-trace__guide {
+  stroke-width: 0.3;
+}
+
+.v-trace__guide--blue {
+  stroke: var(--blue-ui);
+  opacity: 0.4;
+}
+
+.v-trace__guide--red {
+  stroke: var(--red-ui);
+  opacity: 0.32;
+}
+
+/* Hero: the mark column sits under the text, its guides run behind the title */
+.hero__mark {
+  position: relative;
+  z-index: 0;
+}
+
+.hero__title,
+.hero__copy {
+  position: relative;
+  z-index: 1;
+}
+
+.hero__mark-inner {
+  position: relative;
+  transform: translate3d(0, calc(var(--parallax, 0) * -1.25rem), 0);
+}
+
+/* Hero layers: guides and fills sit under the hairline trace, in the same box */
+.v-trace__layer {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.v-trace__layer--guides {
+  transform: translate3d(0, calc(var(--parallax, 0) * -2.5rem), 0);
+}
+
+@media (max-width: 47.99rem) {
+  .v-trace--hero .v-trace__line {
+    stroke-width: 0.9;
+  }
+}
+
+/* 404: the red stroke is missing from its place, shown as a dashed outline set off to the side */
+.v-trace__piece--missing .v-trace__line {
+  stroke-dasharray: 0.012 0.012;
+  transform: translate(9px, -9px) rotate(5deg);
+  transform-origin: 118px 60px;
+}
+
+/* ---------- Built, Then Broken (Home) ---------- */
+/*
+  <section class="section sequence" data-sequence>
+    <div class="sequence__stage"><div class="wrap sequence__layout">
+      <header class="sequence__head">label, h2, intro</header>
+      <ol class="sequence__steps"><li class="sequence__step" data-step="1">h3 + p</li>...</ol>
+      <figure class="sequence__figure"><svg class="v-trace v-trace--seq">...</svg></figure>
+    </div></div>
+  </section>
+  Static by default: every step readable, the figure complete. js/motion.js adds
+  .is-pinned on wide, tall-enough screens (motion allowed): the section grows tall,
+  the stage sticks under the header and data-step (1 to 5) follows the scroll.
+  Each piece of the figure has a dashed sketch outline, a fill and an ink outline;
+  steps reveal the ink and fill piece by piece, and the red stroke strikes in at Attack.
+*/
+.sequence__layout {
+  display: grid;
+  gap: var(--space-7) var(--col-gap);
+}
+
+.sequence__head .section-label + h2 {
+  margin-top: var(--space-5);
+}
+
+.sequence__head h2 + .section-intro {
+  margin-top: var(--space-4);
+}
+
+.sequence__steps {
+  list-style: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* The number sits in a left column; the glyph marker joins it on the active step */
+.sequence__step {
+  --step-pad: var(--space-4);
+  position: relative;
+  padding: var(--step-pad) 0 var(--step-pad) 3rem;
+  border-top: 1px solid var(--rule);
+}
+
+.sequence__step h3 {
+  font-size: var(--step-2);
+}
+
+.sequence__num {
+  position: absolute;
+  left: 0;
+  top: calc(var(--step-pad) + 0.6rem);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  line-height: 1;
+  color: var(--ivory);
+}
+
+.sequence__step p {
+  margin-top: var(--space-1);
+  max-width: 44ch;
+  color: var(--ivory);
+}
+
+/* Marker: the motif glyph beside the active step's number (pinned mode only) */
+.sequence__step::before {
+  content: "";
+  position: absolute;
+  left: 1.85rem;
+  top: calc(var(--step-pad) + 0.55rem);
+  width: 1.75rem;
+  height: 0.7rem;
+  opacity: 0;
+}
+
+.sequence__figure {
+  margin: 0;
+  max-width: 20rem;
+}
+
+.sequence__caption {
+  margin-top: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  color: var(--ivory);
+}
+
+.sequence__caption span {
+  color: var(--stone);
+  margin-left: 0.6em;
+}
+
+.v-trace--seq .v-trace__sketch {
+  stroke: var(--stone);
+  stroke-width: 0.5;
+  stroke-dasharray: 2 2.5;
+  opacity: 0;
+}
+
+.v-trace--seq .v-trace__fill {
+  opacity: 0.55;
+}
+
+@media (min-width: 60rem) {
+  .sequence__layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    row-gap: var(--space-6);
+  }
+
+  .sequence__head {
+    grid-column: 1 / span 6;
+  }
+
+  .sequence__steps {
+    grid-column: 1 / span 6;
+  }
+
+  .sequence__figure {
+    grid-column: 8 / -1;
+    grid-row: 1 / span 2;
+    align-self: center;
+    max-width: none;
+  }
+
+  .sequence__head h2 {
+    max-width: 14ch;
+  }
+}
+
+/* Pinned mode (set by js/motion.js; never under reduced motion) */
+.sequence.is-pinned {
+  --seq-steps: 5;
+  height: calc(100svh + var(--seq-steps) * 55svh);
+  padding-block: 0;
+}
+
+.sequence.is-pinned .sequence__stage {
+  position: sticky;
+  top: var(--header-h);
+  display: grid;
+  align-content: center;
+  height: calc(100svh - var(--header-h));
+}
+
+.sequence.is-pinned .sequence__step {
+  --step-pad: var(--space-3);
+  padding-left: 4.5rem;
+  opacity: 0.62;
+  transition: opacity var(--dur) var(--ease-out);
+}
+
+.sequence.is-pinned .sequence__step::before {
+  transform: translateX(-0.5rem);
+  transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+}
+
+.sequence.is-pinned .sequence__step[aria-current="step"] {
+  opacity: 1;
+}
+
+.sequence.is-pinned .sequence__step[aria-current="step"]::before {
+  opacity: 1;
+  transform: none;
+}
+
+.sequence.is-pinned .sequence__step[aria-current="step"] .sequence__num {
+  color: var(--blue-text);
+}
+
+.sequence.is-pinned .sequence__step--attack[aria-current="step"] .sequence__num {
+  color: var(--red-text);
+}
+
+.sequence.is-pinned .v-trace__sketch {
+  opacity: 1;
+}
+
+.sequence.is-pinned .v-trace__fill,
+.sequence.is-pinned .v-trace__ink {
+  opacity: 0;
+  transition: opacity 600ms var(--ease-out);
+}
+
+.sequence.is-pinned .v-trace__sketch {
+  transition: opacity 600ms var(--ease-out);
+}
+
+.sequence.is-pinned .seq-r__strike {
+  transform: translate(14px, -14px);
+  transition: transform 700ms var(--ease-out);
+}
+
+/* Build: the outer blue stroke */
+.sequence.is-pinned[data-step="2"] :is(.seq-p1, .seq-p2) :is(.v-trace__ink, .v-trace__fill),
+/* Test: the inner blue stroke as well */
+.sequence.is-pinned:is([data-step="3"], [data-step="4"], [data-step="5"]) :is(.seq-p1, .seq-p2, .seq-p3) :is(.v-trace__ink, .v-trace__fill),
+/* Attack: the red stroke strikes in */
+.sequence.is-pinned:is([data-step="4"], [data-step="5"]) .seq-r :is(.v-trace__ink, .v-trace__fill) {
+  opacity: 1;
+}
+
+.sequence.is-pinned:is([data-step="2"], [data-step="3"], [data-step="4"], [data-step="5"]) .seq-p1 .v-trace__fill,
+.sequence.is-pinned:is([data-step="2"], [data-step="3"], [data-step="4"], [data-step="5"]) .seq-p2 .v-trace__fill,
+.sequence.is-pinned:is([data-step="3"], [data-step="4"], [data-step="5"]) .seq-p3 .v-trace__fill,
+.sequence.is-pinned:is([data-step="4"], [data-step="5"]) .seq-r .v-trace__fill {
+  opacity: 0.55;
+}
+
+.sequence.is-pinned:is([data-step="4"], [data-step="5"]) .seq-r__strike {
+  transform: none;
+}
+
+/* Release: the sketch lines step back and the mark stands complete */
+.sequence.is-pinned[data-step="5"] .v-trace__sketch {
+  opacity: 0;
+}
+
 /* ---------- Reveal on scroll ---------- */
 /*
-  Opt in with data-reveal (fade and rise) or data-reveal="rule" (hairline draws).
-  JS hides only elements that start below the fold, so content is always visible
-  without JS, and nothing is hidden under reduced motion.
+  Opt in with data-reveal:
+    (no value)  fade and rise           (any page)
+    "rule"      list hairlines draw     (any page)
+    "rows"      list rows rise in turn and their hairlines draw (Home services)
+    "wipe"      heading revealed by a wipe with a blue leading edge (Home headings);
+                set --wipe-bg if the heading sits on a raised band
+  "rows" and "wipe" run on CSS view timelines where supported; otherwise, and for
+  the first two, js/motion.js adds .is-pending to elements below the fold and
+  .is-revealed when they enter. Content is always visible without JS, and nothing
+  is hidden under reduced motion.
 */
+/* Clipped so the travelling edge never widens the page; the margin keeps descenders
+   and the cover's overhang inside the clip */
+[data-reveal="wipe"] {
+  position: relative;
+  overflow: clip;
+  overflow-clip-margin: 0.25em;
+  --wipe-bg: var(--ink);
+}
+
+.section--raised [data-reveal="wipe"],
+.cta-band [data-reveal="wipe"] {
+  --wipe-bg: var(--ink-raised);
+}
+
 @media screen and (prefers-reduced-motion: no-preference) {
-  .is-pending[data-reveal]:not([data-reveal="rule"]) {
+  .is-pending[data-reveal]:not([data-reveal="rule"], [data-reveal="rows"], [data-reveal="wipe"]) {
     opacity: 0;
     transform: translateY(14px);
   }
 
-  .is-pending[data-reveal="rule"] > li::before {
+  .is-pending:is([data-reveal="rule"], [data-reveal="rows"]) > li::before {
     transform: scaleX(0);
   }
 
-  .is-revealed[data-reveal]:not([data-reveal="rule"]) {
+  .is-pending[data-reveal="rows"] > li {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  .is-revealed[data-reveal]:not([data-reveal="rule"], [data-reveal="rows"], [data-reveal="wipe"]) {
     opacity: 1;
     transform: none;
     transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
   }
 
-  .is-revealed[data-reveal="rule"] > li::before {
+  .is-revealed:is([data-reveal="rule"], [data-reveal="rows"]) > li::before {
     transform: scaleX(1);
     transition: transform 1100ms var(--ease-out);
   }
@@ -3483,6 +3997,230 @@ ul.checklist,
   .is-revealed[data-reveal="rule"] > li:nth-child(6)::before { transition-delay: 300ms; }
   .is-revealed[data-reveal="rule"] > li:nth-child(7)::before { transition-delay: 360ms; }
   .is-revealed[data-reveal="rule"] > li:nth-child(8)::before { transition-delay: 420ms; }
+
+  /* Rows: --i (row index) is set by js/motion.js for the fallback stagger */
+  .is-revealed[data-reveal="rows"] > li {
+    animation: row-in 700ms var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * var(--stagger));
+  }
+
+  .is-revealed[data-reveal="rows"] > li::before {
+    transition-delay: calc(var(--i, 0) * var(--stagger));
+  }
+
+  /* Wipe: a cover in the band's colour shrinks away to the right, led by a hairline */
+  [data-reveal="wipe"]::before,
+  [data-reveal="wipe"]::after {
+    content: "";
+    position: absolute;
+    inset: -0.08em -0.12em;
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  [data-reveal="wipe"]::after {
+    background: var(--wipe-bg);
+    transform-origin: 100% 50%;
+  }
+
+  [data-reveal="wipe"]::before {
+    z-index: 1;
+    background: linear-gradient(90deg, var(--v-blue-light) 0 2px, transparent 2px);
+  }
+
+  .is-pending[data-reveal="wipe"]::after {
+    opacity: 1;
+  }
+
+  .is-revealed[data-reveal="wipe"]::after {
+    animation: wipe-cover 1000ms var(--ease-draw) both;
+  }
+
+  .is-revealed[data-reveal="wipe"]::before {
+    animation: wipe-edge 1000ms var(--ease-draw) both;
+  }
+
+  /* Load: the hero trace draws itself, then its fill and guides settle in */
+  /* Only the hairlines repaint while drawing; the fill and guide layers fade as
+     whole elements (composited opacity) */
+  :is(.v-trace--hero, .v-trace--broken) .v-trace__line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: v-draw var(--dur-draw) var(--ease-draw) 120ms forwards;
+  }
+
+  :is(.v-trace--hero, .v-trace--broken) .v-trace__d1,
+  :is(.v-trace--hero, .v-trace--broken) .v-trace__d1 .v-trace__line { animation-delay: 220ms; }
+  :is(.v-trace--hero, .v-trace--broken) .v-trace__d2,
+  :is(.v-trace--hero, .v-trace--broken) .v-trace__d2 .v-trace__line { animation-delay: 320ms; }
+  :is(.v-trace--hero, .v-trace--broken) .v-trace__d3,
+  :is(.v-trace--hero, .v-trace--broken) .v-trace__d3 .v-trace__line { animation-delay: 480ms; }
+
+  .v-trace--broken .v-trace__fill,
+  .v-trace__layer--fills {
+    animation: v-fade 700ms var(--ease-out) 1000ms both;
+  }
+
+  .v-trace__layer--guides {
+    animation: v-fade 900ms var(--ease-out) 1100ms both;
+  }
+
+  /* 404: the dashed red outline is drawn, then knocked out of place */
+  .v-trace--broken .v-trace__piece--missing .v-trace__line {
+    stroke-dasharray: 0.012 0.012;
+    stroke-dashoffset: 0;
+    animation: v-fade 600ms var(--ease-out) 900ms both, v-knock 900ms var(--ease-out) 1200ms both;
+  }
+
+  /* Scroll-driven, where the browser supports it. The JS fallback writes the same
+     values (--progress, --parallax) on the same elements. */
+  @supports (animation-timeline: scroll()) {
+    .read-progress {
+      animation: read-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    .hero {
+      view-timeline: --hero block;
+    }
+
+    .hero__mark-inner {
+      animation: parallax-hero-mark linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .v-trace__layer--guides {
+      animation: v-fade 900ms var(--ease-out) 1100ms both, parallax-hero-guides linear both;
+      animation-timeline: auto, --hero;
+      animation-range: normal, exit 0% exit 100%;
+    }
+
+    .cta-band--v::after {
+      animation: parallax-band linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+
+    [data-reveal="rows"] > li {
+      animation: row-in linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 95%;
+    }
+
+    [data-reveal="rows"] > li::before {
+      animation: rule-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+
+    [data-reveal="wipe"]::after {
+      opacity: 1;
+      animation: wipe-cover linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+
+    [data-reveal="wipe"]::before {
+      animation: wipe-edge linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes v-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes v-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes v-knock {
+  from {
+    transform: none;
+  }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rule-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes wipe-cover {
+  from {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(0);
+  }
+}
+
+@keyframes wipe-edge {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+@keyframes read-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes parallax-hero-mark {
+  to {
+    transform: translate3d(0, -1.25rem, 0);
+  }
+}
+
+@keyframes parallax-hero-guides {
+  to {
+    transform: translate3d(0, -2.5rem, 0);
+  }
+}
+
+@keyframes parallax-band {
+  from {
+    transform: translate3d(0, 2.5rem, 0);
+  }
+  to {
+    transform: translate3d(0, -2.5rem, 0);
+  }
 }
 
 /* ---------- Reduced motion ---------- */
@@ -3494,6 +4232,17 @@ ul.checklist,
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Static final states: no progress bar, no parallax offsets */
+  .read-progress {
+    display: none;
+  }
+
+  .hero__mark-inner,
+  .v-trace__layer--guides,
+  .cta-band--v::after {
+    transform: none;
   }
 }
 

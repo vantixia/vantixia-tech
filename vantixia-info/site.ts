@@ -245,7 +245,7 @@ export const site = {
     ariaLabel: 'Site',
     liftAriaLabel: 'Floors',
     primaryCta: 'Start a Project',
-    parentLink: { label: 'Vantixia Security', href: `${PARENT_URL}/` },
+    parentLink: { label: 'Vantixia Cybersecurity', href: `${PARENT_URL}/` },
     currentFloorPrefix: 'Floor',
   },
 

@@ -1,6 +1,6 @@
 # Vantixia Technologies: Site Plan
 
-Domain: `tech.vantixia.in`. Sister site to `vantixia.in` (Vantixia Security).
+Domain: `tech.vantixia.in`. Sister site to `vantixia.in` (Vantixia Cybersecurity).
 Status: DRAFT for approval. No code is written until this plan is approved.
 
 Sources of truth for facts: `vantixia-info/parent-brand-notes.md` (verbatim parent facts), `vantixia-info/site.ts` (reusable copy drafts), `vantixia-info/BRIEF.md` (hard rules).
@@ -42,7 +42,7 @@ The parent site is dark, neon cyan and red, a "cyber" look that suits offensive 
 **Decided: "Dark Editorial".** Dark like the parent, but quiet and print-like instead of neon and "cyber".
 
 - **Base:** warm near-black (around `#0d0c0b`, not the parent's blue-black `#04070e`) with warm ivory text (around `#ece7dd`) and a muted stone grey for secondary text. Slightly lifted panels for cards, separated by fine hairline rules rather than glowing borders.
-- **Accent:** one restrained accent. The parent's cyan appears only in small doses (links, focus rings, the "Vantixia Security" link-out) as the family thread. No red, no gradients, no glow, no grid background, no cut corners: those belong to the parent.
+- **Accent:** one restrained accent. The parent's cyan appears only in small doses (links, focus rings, the "Vantixia Cybersecurity" link-out) as the family thread. No red, no gradients, no glow, no grid background, no cut corners: those belong to the parent.
 - **Type:** large high-contrast serif for display headlines (magazine feel), a clean sans for body, IBM Plex Mono for small labels such as `01 / Discovery` (shared with the parent). Final faces picked in the design step, all self-hosted and checked for licence.
 - **Layout:** editorial grid with generous margins, asymmetric columns, large section numbers, pull-quotes, and long-form reading width (65 to 75 characters) on articles.
 - **Imagery:** no stock photos, no people, no AI faces. Fine-line SVG diagrams (architecture sketches, delivery timelines) drawn in ivory on dark.
@@ -67,7 +67,7 @@ The parent site is dark, neon cyan and red, a "cyber" look that suits offensive 
 | 17 to 19 | Privacy, Terms, Security Policy | `/privacy/`, `/terms/`, `/security-policy/` |
 | 20 | Not Found | `/404.html` |
 
-Header nav: Services, How We Work, Engagements, Insights, About, FAQ, a "Vantixia Security" link out to vantixia.in, and a "Start a Project" button.
+Header nav: Services, How We Work, Engagements, Insights, About, FAQ, a "Vantixia Cybersecurity" link out to vantixia.in, and a "Start a Project" button.
 Footer: services list, company links, contact (email, cal.com, socials from the parent), legal links, "A Vantixia company" line linking to vantixia.in.
 
 ---
@@ -80,7 +80,7 @@ Goal: in ten seconds, a visitor knows what we build, why security is the differe
 
 1. **Hero:** headline "Software built by engineers and broken by security researchers before it ships." Sub-line on web, mobile, APIs, AI and cloud delivery. Two buttons: Start a Project, See How We Work. Blueprint diagram of a product moving from sketch to release.
 2. **What we build:** eight service cards (build sheet style) linking to service pages.
-3. **The difference:** "We sit next to an offensive security practice." Three points: threat model at design time, security review on every merge, pre-release pentest by researchers from Vantixia Security. Link to vantixia.in.
+3. **The difference:** "We sit next to an offensive security practice." Three points: threat model at design time, security review on every merge, pre-release pentest by researchers from Vantixia Cybersecurity. Link to vantixia.in.
 4. **How we work (preview):** the seven-step delivery line from Discovery to Operate, linking to `/process/`.
 5. **Engagement models (preview):** three cards, linking to `/engagements/`.
 6. **Founder strip:** Rajnish Kumar, Founder and Lead Security Consultant, with the verbatim credential line (nine certifications, seven published CVEs, 10+ hall-of-fame recognitions; parent updated 2026-12-10) and a link to the CVE write-ups on vantixia.in.
@@ -134,7 +134,7 @@ A comparison table (best for, how scope works, how you are billed in general ter
 1. The story: Vantixia Technologies is the engineering practice of Vantixia, built next to its offensive security practice.
 2. Founder block, verbatim from the parent: name, title, bio, the seven CVEs with links to vantixia.in write-ups, and the certification count only. No other people.
 3. Principles: four or five engineering principles we work by.
-4. Relationship to Vantixia Security: what each side does and how they work together.
+4. Relationship to Vantixia Cybersecurity: what each side does and how they work together.
 5. Location and time zones (verbatim parent line).
 
 ### 4.7 FAQ `/faq/`

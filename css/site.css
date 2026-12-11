@@ -613,7 +613,7 @@ hr {
   position: sticky;
 }
 
-@media (min-width: 72rem) {
+@media (min-width: 80rem) {
   .site-header {
     position: sticky;
   }
@@ -767,14 +767,14 @@ hr {
    site.js (deferred) enhances the header. Otherwise, on a slow connection, the page
    painted with the tall no-JS header and then jumped up about 140px when the menu
    collapsed (mobile Lighthouse CLS 0.155). With JS off the inline nav still shows. */
-@media (max-width: 71.99rem) and (scripting: enabled) {
+@media (max-width: 79.99rem) and (scripting: enabled) {
   .site-header:not(.is-enhanced) .site-nav {
     display: none;
   }
 }
 
 /* Enhanced (JS) mobile menu: a full-height panel under the header */
-@media (max-width: 71.99rem) {
+@media (max-width: 79.99rem) {
   .site-header.is-enhanced .site-nav {
     position: fixed;
     /* --nav-top is the measured header height, set by site.js when the menu opens */
@@ -834,7 +834,7 @@ hr {
   }
 }
 
-@media (min-width: 72rem) {
+@media (min-width: 80rem) {
   .site-header__inner {
     flex-wrap: nowrap;
   }
@@ -853,6 +853,26 @@ hr {
 
   .nav-toggle {
     display: none !important;
+  }
+
+  .nav-link,
+  .nav-out {
+    white-space: nowrap;
+  }
+}
+
+/* Between the desktop breakpoint and wide screens the full nav is tight: close up the gaps */
+@media (min-width: 80rem) and (max-width: 87.99rem) {
+  .site-nav {
+    gap: var(--space-4);
+  }
+
+  .site-nav__list {
+    gap: 0 var(--space-3);
+  }
+
+  .site-nav__actions {
+    gap: var(--space-3);
   }
 }
 
@@ -1881,7 +1901,7 @@ a.card--link:hover {
   line-height: 1.5;
 }
 
-/* Stage 05 (Secure) is where Vantixia Security works: a filled node marks it */
+/* Stage 05 (Secure) is where Vantixia Cybersecurity works: a filled node marks it */
 .process-line > li:nth-child(5)::after {
   background:
     radial-gradient(circle at 50% calc(var(--space-3) + 0.95rem), var(--ivory-bright) 0 4px, transparent 4.5px),

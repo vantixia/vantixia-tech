@@ -26,7 +26,7 @@ test.describe('desktop navigation', () => {
     });
   }
 
-  test('nav: brand, Start a Project, Vantixia Security link attrs', async ({ page }) => {
+  test('nav: brand, Start a Project, Vantixia Cybersecurity link attrs', async ({ page }) => {
     await page.goto('/about/');
     await page.locator('header .brand').click();
     await page.waitForURL(/\/$/);

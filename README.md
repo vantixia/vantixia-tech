@@ -1,8 +1,8 @@
 # Vantixia Technologies Website
 
-Source for [tech.vantixia.in](https://tech.vantixia.in), the website of Vantixia Technologies, the engineering practice of Vantixia. It builds web, mobile, API, AI and cloud software with security built in from the first design session: threats are modelled early, security is reviewed on every merge, and a pre-release pentest is run by researchers from Vantixia Security.
+Source for [tech.vantixia.in](https://tech.vantixia.in), the website of Vantixia Technologies, the engineering practice of Vantixia. It builds web, mobile, API, AI and cloud software with security built in from the first design session: threats are modelled early, security is reviewed on every merge, and a pre-release pentest is run by researchers from Vantixia Cybersecurity.
 
-The parent site is [vantixia.in](https://vantixia.in), the website of Vantixia Security, a founder-led offensive security practice based in Delhi, India. This site links to it for the security side of the work. Both sites are run by the same founder, Rajnish Kumar.
+The parent site is [vantixia.in](https://vantixia.in), the website of Vantixia Cybersecurity, a founder-led offensive security practice based in Delhi, India. This site links to it for the security side of the work. Both sites are run by the same founder, Rajnish Kumar.
 
 ## Structure
 

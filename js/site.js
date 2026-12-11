@@ -10,7 +10,7 @@
 
   var doc = document;
   var root = doc.documentElement;
-  var desktopNav = window.matchMedia("(min-width: 72rem)");
+  var desktopNav = window.matchMedia("(min-width: 80rem)");
 
   /* ---------- Mobile navigation ---------- */
   function initNav() {

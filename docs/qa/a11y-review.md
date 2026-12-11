@@ -74,7 +74,7 @@ Totals: Critical 0, Serious 1, Moderate 4, Minor 16.
 - Resolution: Fixed. Both selects now carry the `(optional)` cue.
 
 **m5. Hero figure is named twice (1.1.1 hygiene).** `index.html:135-136` and `203`. The `<figure>` is named by a visually hidden caption and the `<svg role="img">` carries a `<title>` with near-identical content, so it is read twice. Fix: drop `aria-labelledby` from the `<figure>` and keep the caption as the figure's visible-to-AT description, or give the SVG `aria-hidden="true"` and keep the figure naming.
-- Resolution: Fixed. Removed the visually hidden `figcaption` and the figure's `aria-labelledby`; the SVG `role="img"` with its `<title>` (which already says the attack stage is run by Vantixia Security) is now the single name.
+- Resolution: Fixed. Removed the visually hidden `figcaption` and the figure's `aria-labelledby`; the SVG `role="img"` with its `<title>` (which already says the attack stage is run by Vantixia Cybersecurity) is now the single name.
 
 **m6. `aria-label` on a `<pre>` with no role (4.1.2).** `insights/threat-modelling-new-web-app/index.html:289`. A `pre` has no role, and ARIA 1.2 prohibits naming a generic element, so the name is often ignored. Fix: `<pre tabindex="0" role="region" aria-label="TypeScript example">` (keep `tabindex="0"` for scroll access).
 - Resolution: Fixed. Every `<pre tabindex="0" aria-label>` in the three articles now has `role="region"`.

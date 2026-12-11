@@ -71,7 +71,7 @@ None.
    - Fix: Render IDs in ivory mono and keep cyan for the single "Verify on GCVE" link. Add an underline on hover.
    - **Resolution:** Fixed. `.cve-list__id` is ivory mono with a quiet underline (each row is a link); cyan stays for the Verify on GCVE link-out.
 
-8. **Cyan "Vantixia Security" nav item is the loudest element in the header.**
+8. **Cyan "Vantixia Cybersecurity" nav item is the loudest element in the header.**
    - Page: all pages, `.site-header` nav link-out.
    - Problem: It is brighter and bluer than the primary CTA and competes with "Start a Project", which draws the eye away from the revenue action. The brief says cyan is for sparing use.
    - Fix: Make it stone or ivory with the arrow glyph in cyan only, or move it into the footer and the About page.

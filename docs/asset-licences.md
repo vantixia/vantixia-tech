@@ -12,7 +12,16 @@ Every third-party file the public site ships, where it came from and under which
 
 ## Fonts
 
-See `fonts/LICENSES.md`. All families are SIL Open Font License 1.1 (`fonts/OFL.txt`), taken from the official Fontsource npm packages, latin subset only.
+Full table and copyright notices: `fonts/LICENSES.md`; licence text: `fonts/OFL.txt` (SIL Open Font License 1.1, identical in each package). Latin woff2 files only, copied from pinned devDependencies (`npm view` gave 5.3.1, OFL-1.1 for each on 2026-12-11); IBM Plex Mono was taken earlier by `npm pack` of 5.3.2.
+
+| Family | Package | Licence | Copyright |
+|---|---|---|---|
+| Chakra Petch 500, 600, 700 | `@fontsource/chakra-petch@5.3.1` | OFL-1.1 | Copyright 2018 The Chakra Petch Project Authors |
+| IBM Plex Sans 400, 500, 600 | `@fontsource/ibm-plex-sans@5.3.1` | OFL-1.1 | Copyright 2019 IBM Corp. |
+| IBM Plex Mono 400, 500 | `@fontsource/ibm-plex-mono@5.3.2` | OFL-1.1 | Copyright 2017 IBM Corp. |
+| Orbitron 700 | `@fontsource/orbitron@5.3.1` | OFL-1.1 | Copyright 2018 The Orbitron Project Authors |
+
+Removed 2026-12-11 (owner chose vantixia.in typography): Newsreader, Instrument Sans.
 
 ## Owner's Own Code (Design Lab)
 

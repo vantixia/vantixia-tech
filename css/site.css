@@ -29,45 +29,48 @@
 
 @layer tokens, base, chapter, layout, legacy, components, moments, utilities;
 
-/* ---------- Fonts (self-hosted, latin subset, OFL; see /fonts/LICENSES.md) ---------- */
+/* ---------- Fonts (self-hosted, latin subset, OFL; see /fonts/LICENSES.md) ----------
+   Type follows vantixia.in (owner decision, docs/reference/vantixia-in-typography.md):
+   Chakra Petch display, IBM Plex Sans body, IBM Plex Mono data and labels, Orbitron for the wordmark only.
+   Only the Chakra Petch 700 file is preloaded (the h1 on every page). */
 @font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/newsreader-latin-300-normal.woff2") format("woff2");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/newsreader-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Newsreader";
-  src: url("/fonts/newsreader-latin-400-italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Instrument Sans";
-  src: url("/fonts/instrument-sans-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Instrument Sans";
-  src: url("/fonts/instrument-sans-latin-500-normal.woff2") format("woff2");
+  font-family: "Chakra Petch";
+  src: url("/fonts/chakra-petch-latin-500-normal.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Instrument Sans";
-  src: url("/fonts/instrument-sans-latin-600-normal.woff2") format("woff2");
+  font-family: "Chakra Petch";
+  src: url("/fonts/chakra-petch-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("/fonts/chakra-petch-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/ibm-plex-sans-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("/fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -86,36 +89,109 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: "Orbitron";
+  src: url("/fonts/orbitron-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
-/* Metric-matched local fallbacks, so the swap to the web fonts barely moves text.
-   Values measured against Georgia and Arial in Chromium (size-adjust from average
-   advance width; overrides are the web font metrics divided by size-adjust). */
+/* Metric-matched local fallbacks, so the swap to the web fonts barely moves text (CLS 0).
+   Measured against Arial in Chromium by scripts/font-metrics.mjs: size-adjust is the advance-width ratio on the site's own
+   text (130 headings for Chakra Petch, 348 paragraphs for Plex Sans, across ten pages; the uppercase roles have their own
+   fallback below); the overrides are the web font's ascent and descent divided by size-adjust.
+   Arial has no 500 or 600 (Chromium draws 600 with Arial Bold), so each weight band gets its own face and adjustment. */
 @font-face {
-  font-family: "Newsreader Fallback";
-  src: local("Georgia");
-  size-adjust: 94.22%;
-  ascent-override: 78.54%;
-  descent-override: 28.66%;
+  font-family: "Chakra Petch Fallback";
+  src: local("Arial"), local("ArialMT"), local("Helvetica");
+  font-weight: 100 549;
+  size-adjust: 102.37%;
+  ascent-override: 96.71%;
+  descent-override: 30.28%;
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: "Instrument Sans Fallback";
-  src: local("Arial"), local("ArialMT"), local("Helvetica");
-  size-adjust: 100.89%;
-  ascent-override: 96.15%;
-  descent-override: 24.78%;
+  font-family: "Chakra Petch Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial"), local("Helvetica");
+  font-weight: 550 649;
+  size-adjust: 97.57%;
+  ascent-override: 101.47%;
+  descent-override: 31.77%;
   line-gap-override: 0%;
 }
-/* Arial has no 500, so medium text (buttons, nav) fell back narrower than the web
-   font and a hero button pair could rewrap on swap (layout shift at about 1350px).
-   A wider fallback for 500 keeps the line breaks the same. */
 @font-face {
-  font-family: "Instrument Sans Fallback";
+  font-family: "Chakra Petch Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial"), local("Helvetica");
+  font-weight: 650 900;
+  size-adjust: 99.17%;
+  ascent-override: 99.83%;
+  descent-override: 31.26%;
+  line-gap-override: 0%;
+}
+/* Uppercase text (nav, buttons, hero and page h1) is about 7 percent narrower in Chakra Petch than mixed case,
+   so caps roles get their own fallback, tuned on the uppercase sample alone. */
+@font-face {
+  font-family: "Chakra Petch Caps Fallback";
   src: local("Arial"), local("ArialMT"), local("Helvetica");
-  font-weight: 500 600;
-  size-adjust: 104.7%;
-  ascent-override: 92.65%;
-  descent-override: 23.88%;
+  font-weight: 100 549;
+  size-adjust: 92.58%;
+  ascent-override: 106.93%;
+  descent-override: 33.48%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Chakra Petch Caps Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial"), local("Helvetica");
+  font-weight: 550 649;
+  size-adjust: 92.86%;
+  ascent-override: 106.61%;
+  descent-override: 33.38%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Chakra Petch Caps Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial"), local("Helvetica");
+  font-weight: 650 900;
+  size-adjust: 94.27%;
+  ascent-override: 105.02%;
+  descent-override: 32.88%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "IBM Plex Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Helvetica");
+  font-weight: 100 449;
+  size-adjust: 100.37%;
+  ascent-override: 102.62%;
+  descent-override: 27.90%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "IBM Plex Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Helvetica");
+  font-weight: 450 549;
+  size-adjust: 102.48%;
+  ascent-override: 100.51%;
+  descent-override: 27.32%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "IBM Plex Sans Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial"), local("Helvetica");
+  font-weight: 550 900;
+  size-adjust: 96.57%;
+  ascent-override: 106.66%;
+  descent-override: 28.99%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Orbitron Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Arial"), local("Helvetica");
+  font-weight: 100 900;
+  size-adjust: 117.41%;
+  ascent-override: 86.03%;
+  descent-override: 20.44%;
   line-gap-override: 0%;
 }
 
@@ -153,15 +229,16 @@
     /* The mark's own direction: blue on the left, red on the right. Sparingly: progress bar, key rules, 404. */
     --v-gradient: linear-gradient(90deg, var(--c-mark-blue-light), var(--c-mark-blue) 38%, var(--c-mark-red) 70%, var(--c-mark-red));
 
-    /* ---- Type: families ---- */
-    --font-display: "Newsreader", "Newsreader Fallback", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-    --font-body: "Instrument Sans", "Instrument Sans Fallback", "Segoe UI", system-ui, -apple-system, sans-serif;
+    /* ---- Type: families (vantixia.in system; docs/reference/vantixia-in-typography.md) ---- */
+    --font-display: "Chakra Petch", "Chakra Petch Fallback", sans-serif;
+    --font-body: "IBM Plex Sans", "IBM Plex Sans Fallback", "Segoe UI", system-ui, -apple-system, sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-    --font-wordmark: var(--font-body);
+    --font-display-caps: "Chakra Petch", "Chakra Petch Caps Fallback", sans-serif;
+    --font-wordmark: "Orbitron", "Orbitron Fallback", sans-serif;
     --font-quote: var(--font-display);
 
-    /* ---- Type: weights ---- */
-    --fw-light: 300;
+    /* ---- Type: weights (the system ships no light weight; --fw-light is its lightest display weight) ---- */
+    --fw-light: 500;
     --fw-regular: 400;
     --fw-medium: 500;
     --fw-semibold: 600;
@@ -170,63 +247,145 @@
     /* ---- Type: leading ---- */
     --lh-crush: 0.9;
     --lh-none: 1;
-    --lh-display: 1.08;
+    --lh-display: 1.1;
     --lh-heading: 1.15;
+    --lh-card: 1.18;
     --lh-snug: 1.3;
-    --lh-ui: 1.45;
-    --lh-body: 1.6;
-    --lh-prose: 1.72;
+    --lh-ui: 1.5;
+    --lh-body: 1.7;
+    --lh-prose: 1.7;
 
     /* ---- Type: tracking ---- */
-    --ls-display-tight: -0.018em;
+    --ls-display-tight: 0.01em;
     --ls-none: 0;
-    --ls-label: 0.02em;
+    --ls-label: 0.04em;
     --ls-button: 0.08em;
     --ls-caps: 0.16em;
+    --ls-nav: 0.12em;
+    --ls-crumb: 0.14em;
+    --ls-wordmark: 0.15em;
+    --ls-eyebrow: 0.22em;
+    --ls-footer-head: 0.24em;
+    --ls-footer-base: 0.1em;
 
-    /* ---- Type: fluid scale (min at 360px, max at 1440px viewport) ---- */
-    --step--2: clamp(0.78rem, 0.76rem + 0.1vw, 0.8125rem);
-    --step--1: clamp(0.9375rem, 0.91rem + 0.1vw, 1rem);
-    --step-0: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem);
-    --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
-    --step-2: clamp(1.45rem, 1.25rem + 0.9vw, 2rem);
-    --step-3: clamp(1.85rem, 1.45rem + 1.8vw, 3rem);
-    --step-4: clamp(2.3rem, 1.6rem + 3vw, 4.25rem);
-    --step-5: clamp(2.6rem, 1.55rem + 4.3vw, 5.25rem);
+    /* ---- Type: fluid steps (legacy rules still read these) ---- */
+    --step--2: 0.78rem;
+    --step--1: 0.92rem;
+    --step-0: 1rem;
+    --step-1: 1.08rem;
+    --step-2: 1.25rem;
+    --step-3: clamp(1.4rem, 3vw, 2.05rem);
+    --step-4: clamp(1.7rem, 3.4vw, 2.6rem);
+    --step-5: clamp(2.2rem, 5.5vw, 4.2rem);
 
     /* ---- Type: roles (base and components read these; change a role here, not in a rule) ---- */
     --body-family: var(--font-body);
-    --body-size: var(--step-0);
+    --body-size: 1rem;
     --body-weight: var(--fw-regular);
-    --body-leading: 1.65;
+    --body-leading: var(--lh-body);
     --body-tracking: var(--ls-none);
+    --p-margin: 0 0 1em;
 
     --heading-family: var(--font-display);
-    --heading-weight: var(--fw-regular);
-    --heading-leading: var(--lh-display);
-    --heading-tracking: -0.012em;
+    --heading-weight: var(--fw-semibold);
+    --heading-leading: var(--lh-heading);
+    --heading-tracking: var(--ls-none);
+    --heading-margin: 0 0 0.6em;
 
-    --h1-size: var(--step-5);
-    --h1-weight: var(--fw-light);
-    --h1-leading: 1.02;
-    --h1-tracking: -0.022em;
-    --h2-size: var(--step-4);
-    --h2-weight: var(--fw-light);
-    --h2-leading: var(--lh-display);
-    --h2-tracking: var(--ls-display-tight);
-    --h3-size: var(--step-2);
-    --h3-weight: var(--fw-regular);
+    --h1-size: clamp(2.2rem, 5.5vw, 4.2rem);
+    --h1-weight: var(--fw-bold);
+    --h1-leading: var(--lh-heading);
+    --h1-tracking: var(--ls-display-tight);
+    --h2-size: clamp(1.7rem, 3.4vw, 2.6rem);
+    --h2-weight: var(--fw-semibold);
+    --h2-leading: var(--lh-heading);
+    --h2-tracking: var(--ls-none);
+    --h3-size: 1.25rem;
+    --h3-weight: var(--fw-semibold);
     --h3-leading: var(--lh-heading);
-    --h3-tracking: -0.012em;
-    --h4-size: var(--step-1);
-    --h4-weight: var(--fw-regular);
-    --h4-leading: 1.25;
-    --h4-tracking: -0.012em;
+    --h3-tracking: var(--ls-none);
+    --h4-size: 1.05rem;
+    --h4-weight: var(--fw-semibold);
+    --h4-leading: var(--lh-heading);
+    --h4-tracking: var(--ls-none);
+    --h5-size: 1rem;
+    --h5-weight: var(--fw-semibold);
 
-    --hero-size: clamp(2.6rem, 1.25rem + 3.95vw, 4.85rem);
-    --lead-size: var(--step-1);
-    --lead-leading: 1.5;
+    --hero-size: clamp(1.9rem, 3.5vw, 3rem);
+    --hero-weight: var(--fw-bold);
+    --hero-leading: var(--lh-display);
+    --hero-tracking: var(--ls-display-tight);
+    --hero-case: uppercase;
+    --page-head-case: uppercase;
+
+    --card-h3-size: clamp(1.4rem, 3vw, 2.05rem);
+    --card-h3-weight: var(--fw-semibold);
+    --card-h3-leading: var(--lh-card);
+
+    --lead-size: 1.08rem;
+    --lead-weight: var(--fw-regular);
+    --lead-leading: var(--lh-body);
+    --lead-measure: 54ch;
+    --page-sub-size: 1.05rem;
+    --page-sub-measure: 68ch;
     --strong-weight: var(--fw-semibold);
+
+    --eyebrow-family: var(--font-mono);
+    --eyebrow-size: 0.74rem;
+    --eyebrow-tracking: var(--ls-eyebrow);
+    --eyebrow-tracking-narrow: var(--ls-caps);
+    --eyebrow-marker-weight: var(--fw-medium);
+
+    --btn-family: var(--font-display-caps);
+    --btn-size: 0.92rem;
+    --btn-weight: var(--fw-semibold);
+    --btn-tracking: var(--ls-button);
+    --btn-case: uppercase;
+
+    --nav-family: var(--font-display-caps);
+    --nav-size: 0.88rem;
+    --nav-size-drawer: 1.05rem;
+    --nav-weight: var(--fw-medium);
+    --nav-tracking: var(--ls-nav);
+    --nav-btn-size: 0.78rem;
+
+    --wordmark-weight: var(--fw-bold);
+    --wordmark-tracking: var(--ls-wordmark);
+    --wordmark-tracking-narrow: 0.12em;
+
+    --footer-head-size: 0.72rem;
+    --footer-head-tracking: var(--ls-footer-head);
+    --footer-link-size: 0.92rem;
+    --footer-base-size: 0.72rem;
+    --footer-base-tracking: var(--ls-footer-base);
+
+    --crumb-size: 0.74rem;
+    --crumb-tracking: var(--ls-crumb);
+
+    --stat-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    --stat-weight: var(--fw-bold);
+    --stat-label-size: 0.82rem;
+    --stat-label-leading: var(--lh-ui);
+
+    --cve-kicker-size: 0.78rem;
+    --cve-kicker-tracking: var(--ls-crumb);
+    --cve-title-size: 1.45rem;
+    --cve-title-weight: var(--fw-semibold);
+    --chip-size: 0.75rem;
+    --chip-tracking: var(--ls-label);
+
+    --prose-size: 1.02rem;
+    --prose-leading: var(--lh-prose);
+    --prose-measure: 76ch;
+    --prose-heading-margin: 1.8em 0 0.6em;
+    --legal-h2-size: clamp(1.25rem, 2.3vw, 1.6rem);
+
+    --code-404-size: clamp(5rem, 18vw, 11rem);
+    --deco-num-size: clamp(80px, 9vw, 130px);
+    --deco-num-opacity: 0.06;
+
+    --quote-family: var(--font-quote);
+    --quote-weight: var(--fw-semibold);
 
     /* Small fixed sizes the legacy rules used as literals */
     --fs-glyph: 0.85em;
@@ -301,7 +460,8 @@
     --red-ui: #ff6670;
     --ok: #8fc99a;
     --err: #f08a7e;
-    --btn-bg: var(--text-strong);
+    --btn-bg: var(--text);
+    --btn-bg-hover: var(--text-strong);
     --btn-text: var(--c-ink);
     --marker: var(--red-text);   /* eyebrow markers: the mark's red family, at a text-safe tint */
     --selection-bg: var(--c-mark-red);
@@ -335,6 +495,7 @@
     --ok: #1f6b33;
     --err: #a8261a;
     --btn-bg: var(--c-mark-blue);
+    --btn-bg-hover: var(--c-mark-blue-deep);
     --btn-text: var(--c-white);
     --marker: var(--c-mark-blue);
     --selection-bg: var(--c-mark-red);
@@ -403,8 +564,9 @@
   h1,
   h2,
   h3,
-  h4 {
-    margin: 0;
+  h4,
+  h5 {
+    margin: var(--heading-margin);
     font-family: var(--heading-family);
     font-weight: var(--heading-weight);
     line-height: var(--heading-leading);
@@ -441,13 +603,19 @@
     letter-spacing: var(--h4-tracking);
   }
 
+  h5 {
+    font-size: var(--h5-size);
+    font-weight: var(--h5-weight);
+  }
+
   p {
-    margin: 0;
+    margin: var(--p-margin);
     text-wrap: pretty;
   }
 
-  p + p {
-    margin-top: 1em;
+  /* The last heading or paragraph in a block adds no trailing space */
+  :where(h1, h2, h3, h4, h5, p):last-child {
+    margin-bottom: 0;
   }
 
   ul,
@@ -2515,6 +2683,7 @@
   }
 
   .page-hero h1 {
+    font-family: var(--font-display-caps);
     max-width: 18ch;
     margin-top: var(--space-6);
   }
@@ -4800,7 +4969,358 @@
 
 /* ========================================================================================================== */
 @layer components {
-  /* New components land here (they win over legacy). */
+  /* ---- Type treatments from vantixia.in (docs/reference/vantixia-in-typography.md), on new and legacy markup.
+     Every value comes from a type token. Heading source text stays Title Case; uppercase is CSS only. ---- */
+
+  /* Hero h1: line 1 plain; .h-two__rest (line 2) in the chapter's accent */
+  .hero__title,
+  .h-hero {
+    font-family: var(--font-display-caps);
+    font-size: var(--hero-size);
+    font-weight: var(--hero-weight);
+    line-height: var(--hero-leading);
+    letter-spacing: var(--hero-tracking);
+    text-transform: var(--hero-case);
+    overflow-wrap: break-word;
+  }
+
+  /* Two-tone heading: two full sentences, the second on its own line in the accent */
+  .h-two__rest {
+    display: block;
+    color: var(--blue-text);
+  }
+
+  /* Inner page heading */
+  .page-hero h1 {
+    font-size: var(--h1-size);
+    font-weight: var(--h1-weight);
+    letter-spacing: var(--h1-tracking);
+    text-transform: var(--page-head-case);
+    overflow-wrap: break-word;
+  }
+
+  .lede {
+    font-size: var(--lead-size);
+    font-weight: var(--lead-weight);
+    line-height: var(--lead-leading);
+    color: var(--muted);
+    max-width: var(--lead-measure);
+  }
+
+  .page-hero .lede {
+    font-size: var(--page-sub-size);
+    max-width: var(--page-sub-measure);
+  }
+
+  /* Eyebrow: "//: 01 CAPABILITIES" then a short gradient rule. New markup: <p class="eyebrow"><b>//:</b> 01 Name</p>.
+     The legacy .section-label gets the same look, its marker drawn by CSS and hidden from assistive tech. */
+  .eyebrow,
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    margin: 0 0 1.2em;
+    font-family: var(--eyebrow-family);
+    font-size: var(--eyebrow-size);
+    font-weight: var(--fw-regular);
+    letter-spacing: var(--eyebrow-tracking);
+    line-height: var(--lh-ui);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .eyebrow > b,
+  .section-label::before {
+    font-weight: var(--eyebrow-marker-weight);
+    color: var(--marker);
+  }
+
+  .section-label::before {
+    content: "//:" / "";
+  }
+
+  .section-label__num {
+    color: var(--text);
+  }
+
+  .eyebrow::after,
+  .section-label::after {
+    content: "";
+    flex: 1 1 auto;
+    max-width: 220px;
+    min-width: 2rem;
+    height: 1px;
+    background: linear-gradient(90deg, var(--marker), transparent);
+  }
+
+  @media (max-width: 39.99rem) {
+    .eyebrow,
+    .section-label {
+      display: block;
+      letter-spacing: var(--eyebrow-tracking-narrow);
+    }
+
+    .eyebrow > b,
+    .section-label::before {
+      margin-inline-end: 0.7em;
+    }
+
+    .section-label__num {
+      margin-inline-end: 0.5em;
+    }
+
+    .eyebrow::after,
+    .section-label::after {
+      display: none;
+    }
+  }
+
+  /* Buttons */
+  .btn {
+    font-family: var(--btn-family);
+    font-size: var(--btn-size);
+    font-weight: var(--btn-weight);
+    letter-spacing: var(--btn-tracking);
+    text-transform: var(--btn-case);
+  }
+
+  .btn--small {
+    font-size: var(--nav-btn-size);
+  }
+
+  .btn--primary {
+    background: var(--btn-bg);
+    border-color: var(--btn-bg);
+    color: var(--btn-text);
+  }
+
+  .btn--primary:hover {
+    background: var(--btn-bg-hover);
+    border-color: var(--btn-bg-hover);
+    color: var(--btn-text);
+  }
+
+  /* Wordmark: the one place Orbitron appears */
+  .brand__word,
+  .brand__word span {
+    font-family: var(--font-wordmark);
+    font-weight: var(--wordmark-weight);
+    letter-spacing: var(--wordmark-tracking);
+  }
+
+  @media (max-width: 24.99rem) {
+    .brand__word,
+    .brand__word span {
+      letter-spacing: var(--wordmark-tracking-narrow);
+    }
+  }
+
+  /* Navigation: display face in caps; hover draws a 1px gradient underline that scales in */
+  .nav-link,
+  .nav-out {
+    font-family: var(--nav-family);
+    font-size: var(--nav-size);
+    font-weight: var(--nav-weight);
+    letter-spacing: var(--nav-tracking);
+    text-transform: uppercase;
+  }
+
+  .nav-link::after {
+    background: var(--v-gradient);
+  }
+
+  @media (max-width: 79.99rem) {
+    .site-nav .nav-link {
+      font-size: var(--nav-size-drawer);
+    }
+  }
+
+  /* Footer */
+  .site-footer__label {
+    font-family: var(--font-mono);
+    font-size: var(--footer-head-size);
+    letter-spacing: var(--footer-head-tracking);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .site-footer__tagline,
+  .site-footer li > a:not(.link-out) {
+    font-family: var(--font-body);
+    font-size: var(--footer-link-size);
+    color: var(--muted);
+  }
+
+  .site-footer li > a:not(.link-out) {
+    display: inline-block;
+    position: relative;
+    transition: color var(--dur-fast) ease, transform var(--dur-fast) var(--ease-out);
+  }
+
+  .site-footer li > a:not(.link-out)::before {
+    content: "" / "";
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 0.4em);
+    width: 0.45em;
+    height: 1px;
+    background: var(--marker);
+    opacity: 0;
+    transition: opacity var(--dur-fast) ease;
+  }
+
+  .site-footer li > a:not(.link-out):hover {
+    color: var(--text-strong);
+    transform: translateX(4px);
+  }
+
+  .site-footer li > a:not(.link-out):hover::before {
+    opacity: 1;
+  }
+
+  .site-footer__base {
+    font-family: var(--font-mono);
+    font-size: var(--footer-base-size);
+    letter-spacing: var(--footer-base-tracking);
+  }
+
+  /* Breadcrumbs: mono; the separator takes the chapter accent */
+  .breadcrumbs {
+    font-family: var(--font-mono);
+    font-size: var(--crumb-size);
+    letter-spacing: var(--crumb-tracking);
+  }
+
+  .breadcrumbs li + li::before {
+    color: var(--marker);
+  }
+
+  /* Stats (Home proof row) */
+  .stat__num {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--stat-size);
+    font-weight: var(--stat-weight);
+    line-height: var(--lh-none);
+    color: var(--text-strong);
+  }
+
+  .stat__label {
+    display: block;
+    margin: 0.5em 0 0;
+    font-size: var(--stat-label-size);
+    line-height: var(--stat-label-leading);
+    color: var(--muted);
+  }
+
+  /* CVE cards and chips */
+  .cve-card__kicker {
+    font-family: var(--font-mono);
+    font-size: var(--cve-kicker-size);
+    letter-spacing: var(--cve-kicker-tracking);
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .cve-card__title {
+    font-family: var(--font-display);
+    font-size: var(--cve-title-size);
+    font-weight: var(--cve-title-weight);
+    line-height: var(--lh-heading);
+  }
+
+  .chip,
+  .post-item__tags li {
+    font-family: var(--font-mono);
+    font-size: var(--chip-size);
+    letter-spacing: var(--chip-tracking);
+    text-transform: uppercase;
+  }
+
+  /* Card headings */
+  .card__title,
+  .card h3 {
+    font-size: var(--card-h3-size);
+    font-weight: var(--card-h3-weight);
+    line-height: var(--card-h3-leading);
+  }
+
+  /* Article prose and legal pages */
+  .prose {
+    font-size: var(--prose-size);
+    line-height: var(--prose-leading);
+  }
+
+  .prose > p,
+  .prose > ul,
+  .prose > ol {
+    max-width: var(--prose-measure);
+  }
+
+  .prose h2,
+  .prose h3 {
+    margin: var(--prose-heading-margin);
+  }
+
+  .prose--legal h2 {
+    font-size: var(--legal-h2-size);
+    font-weight: var(--fw-semibold);
+  }
+
+  .prose__num {
+    font-family: var(--font-mono);
+    font-weight: var(--fw-regular);
+  }
+
+  /* Founder pull quote */
+  .pull-quote {
+    margin: 0;
+    font-family: var(--quote-family);
+    font-weight: var(--quote-weight);
+    font-size: var(--h2-size);
+    line-height: var(--lh-heading);
+    color: var(--text-strong);
+  }
+
+  /* 404: the one place gradient text is allowed. The mark's direction in its text-safe tints (blue-text to red-text,
+     both above 9:1 on ink): the pure mark blue is 2.48:1 on ink, below the 3:1 large text needs. */
+  .not-found__code {
+    width: fit-content;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--code-404-size);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-none);
+    letter-spacing: var(--ls-none);
+    background: linear-gradient(90deg, var(--blue-text), var(--red-text));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  @media (forced-colors: active) {
+    .not-found__code {
+      background: none;
+      color: CanvasText;
+    }
+  }
+
+  /* Big decorative section numerals: very low opacity, hidden on phones */
+  .num-deco {
+    font-family: var(--font-display);
+    font-size: var(--deco-num-size);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-none);
+    color: var(--text-strong);
+    opacity: var(--deco-num-opacity);
+    user-select: none;
+  }
+
+  @media (max-width: 39.99rem) {
+    .num-deco {
+      display: none;
+    }
+  }
 }
 
 /* ========================================================================================================== */

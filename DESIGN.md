@@ -31,6 +31,48 @@ colors:
   paper-red-ui: "#c40f1d"
   paper-line-input: "#6b7486"
   white: "#ffffff"
+typography:
+  display:
+    fontFamily: "Chakra Petch, sans-serif"
+    fontSize: "clamp(2.2rem, 5.5vw, 4.2rem)"
+    fontWeight: 700
+    lineHeight: 1.15
+    letterSpacing: "0.01em"
+  hero:
+    fontFamily: "Chakra Petch, sans-serif"
+    fontSize: "clamp(1.9rem, 3.5vw, 3rem)"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "0.01em"
+  headline:
+    fontFamily: "Chakra Petch, sans-serif"
+    fontSize: "clamp(1.7rem, 3.4vw, 2.6rem)"
+    fontWeight: 600
+    lineHeight: 1.15
+  title:
+    fontFamily: "Chakra Petch, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 600
+    lineHeight: 1.15
+  body:
+    fontFamily: "IBM Plex Sans, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.7
+  label:
+    fontFamily: "IBM Plex Mono, monospace"
+    fontSize: "0.74rem"
+    fontWeight: 400
+    letterSpacing: "0.22em"
+  button:
+    fontFamily: "Chakra Petch, sans-serif"
+    fontSize: "0.92rem"
+    fontWeight: 600
+    letterSpacing: "0.08em"
+  wordmark:
+    fontFamily: "Orbitron, sans-serif"
+    fontWeight: 700
+    letterSpacing: "0.15em"
 rounded:
   ink: "0px"
   paper: "6px"
@@ -48,12 +90,14 @@ spacing:
   gutter: "clamp(1.25rem, 0.6rem + 3vw, 3.5rem)"
 components:
   button-primary-ink:
-    backgroundColor: "{colors.ink-text-strong}"
+    backgroundColor: "{colors.ink-text}"
     textColor: "{colors.ink}"
+    typography: "{typography.button}"
     rounded: "{rounded.ink}"
   button-primary-paper:
     backgroundColor: "{colors.mark-blue}"
     textColor: "{colors.white}"
+    typography: "{typography.button}"
     rounded: "{rounded.paper}"
 ---
 
@@ -83,6 +127,17 @@ Every component reads the semantic chapter tokens (`--ground`, `--raised`, `--ra
 - **Paper ground** `#e8ebf0`: cool drafting paper. Text `#1f2636` (12.65:1), headings `#0d1220` (15.63:1), muted `#4a5366` (6.46:1), links in pure mark blue `#0145c0` (6.72:1).
 - **Mark blue** `#0145c0` and **mark red** `#e60d1e`: the V's pure stroke colours. Mark red is 4.21:1 on ink, so it is never text; red text uses `--red-text`.
 - The blue to red gradient (`--v-gradient`) is the mark's own direction: progress bar, key rules, the 404 code. Nowhere else.
+
+## Typography
+
+The text styling follows vantixia.in (owner decision, 2026-12-11; spec in `docs/reference/vantixia-in-typography.md`).
+
+- **Chakra Petch** (500, 600, 700): every heading, buttons, nav, stat numerals, the founder pull quote. Hero h1 and inner-page h1 are set in capitals by CSS; the source text stays Title Case.
+- **IBM Plex Sans** (400, 500, 600): running text at 1rem, leading 1.7.
+- **IBM Plex Mono** (400, 500): eyebrows (`//: 01 CAPABILITIES` with a short gradient rule), labels, breadcrumbs, chips, CVE IDs, footer headings.
+- **Orbitron** 700: the wordmark only, tracked 0.15em.
+- Two-tone hero: the second sentence on its own line in `--blue-text`. Gradient text only on the 404 code. No glitch effects.
+- Every family, size, weight, tracking and leading is a custom property (`--font-*`, `--fw-*`, `--lh-*`, `--ls-*`, role tokens such as `--h1-size`, `--btn-size`, `--eyebrow-size`). Metric-matched Arial fallbacks per weight (and a caps-tuned one for uppercase roles) keep CLS at 0.
 
 ## Layout
 

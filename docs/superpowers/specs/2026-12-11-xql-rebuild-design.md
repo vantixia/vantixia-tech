@@ -71,6 +71,8 @@ Tokens (starting point; impeccable/ui-ux-pro-max verify contrast):
 | `--blue-text` / `--red-text` | lighter tints reaching 4.5:1 | Links and text accents |
 | `--muted` | tuned per ground | The grey second sentence of two-tone headings |
 
+> Superseded 2026-12-11: owner asked for vantixia.in text styling; see docs/reference/vantixia-in-typography.md
+
 Type (my call, keeps the existing self-hosted files, no new font downloads):
 - **Instrument Sans** becomes the display face, set large and light (weight 400 to 500), tight tracking, in two-tone headings: a white or ink first sentence, a muted second sentence. Each half is a full sentence (taste-skill `run-on` rule); never one accented word.
 - **Newsreader** (serif) only for the founder line, pull quotes and long-form Insights articles.
@@ -169,7 +171,7 @@ Exact breakpoints, easing curves, the diagram preset per service, ink/paper assi
 
 1. Stack stays static vanilla (option A), no GSAP.
 2. "Blueprint and Breach" chapter meaning; cool paper `#e8ebf0`, not warm cream.
-3. Instrument Sans becomes the display face; Newsreader demoted to quotes and articles.
+3. Instrument Sans becomes the display face; Newsreader demoted to quotes and articles. (Superseded 2026-12-11: type follows vantixia.in; see section 4.)
 4. Proof chapter uses only founder facts and CVEs; no results section.
 5. The 3D V docks into Built, Then Broken (new); no other WebGL anywhere.
 6. Lenis on desktop pointer devices only; native scroll on touch.

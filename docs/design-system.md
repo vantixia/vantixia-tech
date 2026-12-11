@@ -61,7 +61,7 @@ Measured with WCAG 2.x relative luminance (script, and again in the browser by `
 | `--red-ui` (3:1) | `#ff6670` | 7.01 | 6.49 | 6.00 |
 | `--line-input` (3:1) | `#7d8494` | 5.31 | 4.92 | 4.55 |
 
-Button: `--btn-text` `#07090d` on `--btn-bg` `#f4f6fa`, 18.42. `--marker` (eyebrow marker) is `--red-text`. `--radius` 0.
+Button: `--btn-text` `#07090d` on `--btn-bg` `#dfe4ec` (text), 15.60; on `--btn-bg-hover` `#f4f6fa`, 18.42. `--marker` (eyebrow marker) is `--red-text`. `--radius` 0.
 
 **Paper** (`[data-chapter="paper"]`)
 
@@ -80,18 +80,47 @@ Button: `--btn-text` `#07090d` on `--btn-bg` `#f4f6fa`, 18.42. `--marker` (eyebr
 | `--red-ui` (3:1) | `#c40f1d` | 5.12 | 5.70 | 4.66 |
 | `--line-input` (3:1) | `#6b7486` | 3.93 | 4.38 | 3.58 |
 
-Button: `--btn-text` white on `--btn-bg` mark blue, 8.03. `--marker` is mark blue. `--radius` 6px.
+Button: `--btn-text` white on `--btn-bg` mark blue, 8.03; on `--btn-bg-hover` mark blue deep `#02178a`, 14.07. `--marker` is mark blue. `--radius` 6px.
 
 Hairlines (`--line`, `--line-strong`: text colour at 14% and 30%) are decorative separators, not information carriers. Selection: mark red with white text on both grounds.
 
-### Type
+### Type (vantixia.in System, Task 1.2)
 
-Every family, size, weight, tracking and leading is a custom property in the `tokens` layer:
-- Families: `--font-display`, `--font-body`, `--font-mono`, `--font-wordmark`, `--font-quote`.
-- Scales: `--fw-*`, `--lh-*`, `--ls-*`, `--step--2` to `--step-5`, `--fs-*`.
-- Roles: `--body-*`, `--heading-*`, `--h1-*` to `--h4-*`, `--hero-size`, `--lead-*`.
+Owner decision 2026-12-11: the text styling follows vantixia.in. Full spec: `docs/reference/vantixia-in-typography.md` (source `cyberxield/css/cyber.css`). It supersedes the earlier Newsreader and Instrument Sans system and the "no ALL-CAPS eyebrow" rule.
 
-Base and legacy rules read only these. The role values are set by task 1.2 (vantixia.in typography); see the Typography section below once it lands.
+| Family | Token | Role | Weights shipped |
+|---|---|---|---|
+| Chakra Petch | `--font-display`, `--font-display-caps` | h1 to h5, buttons, nav, stat numerals, pull quote, 404 code | 500, 600, 700 |
+| IBM Plex Sans | `--font-body` | Body and UI text | 400, 500, 600 |
+| IBM Plex Mono | `--font-mono` | Eyebrows, labels, breadcrumbs, chips, CVE IDs, footer headings and base bar | 400, 500 |
+| Orbitron | `--font-wordmark` | `.brand__word` only | 700 |
+
+| Role | Tokens | Value |
+|---|---|---|
+| Body | `--body-*` | 1rem, 400, leading 1.7; p margin 0 0 1em; `text-wrap: pretty` |
+| h1 to h5 base | `--heading-*` | leading 1.15, `text-wrap: balance`, margin 0 0 0.6em |
+| h1 | `--h1-*` | clamp(2.2rem, 5.5vw, 4.2rem), 700, 0.01em |
+| Hero h1 | `--hero-*` | clamp(1.9rem, 3.5vw, 3rem), 700, leading 1.1, 0.01em, uppercase |
+| Inner page h1 | `--h1-*`, `--page-head-case` | h1 size, 700, uppercase |
+| h2 / h3 / h4 / h5 | `--h2-*` to `--h5-*` | clamp(1.7rem, 3.4vw, 2.6rem) 600 / 1.25rem 600 / 1.05rem 600 / 1rem 600 |
+| Card h3 | `--card-h3-*` | clamp(1.4rem, 3vw, 2.05rem), 600, leading 1.18 |
+| Lead / page sub | `--lead-*`, `--page-sub-*` | 1.08rem, leading 1.7, muted, 54ch / 1.05rem, 68ch |
+| Eyebrow | `--eyebrow-*` | Plex Mono 0.74rem, 0.22em, uppercase, muted; `//:` marker at 500 in `--marker` (red family on ink, mark blue on paper), then a 1px gradient rule up to 220px; under 40rem block, 0.16em, no rule |
+| Buttons | `--btn-*` | 0.92rem, 600, 0.08em, uppercase |
+| Nav / drawer / nav button | `--nav-*` | 0.88rem 500 0.12em uppercase / 1.05rem / 0.78rem |
+| Footer | `--footer-*` | headings Plex Mono 0.72rem 0.24em uppercase; links and tagline 0.92rem; base bar Plex Mono 0.72rem 0.1em |
+| Breadcrumb | `--crumb-*` | Plex Mono 0.74rem, 0.14em; separator in `--marker` |
+| Stats | `--stat-*` | numeral clamp(1.6rem, 2.6vw, 2.2rem) 700 leading 1; label 0.82rem leading 1.5 |
+| CVE card | `--cve-*`, `--chip-*` | kicker Plex Mono 0.78rem 0.14em uppercase; title 1.45rem 600; chips Plex Mono 0.75rem 0.04em uppercase |
+| Prose / legal | `--prose-*`, `--legal-h2-size` | 1.02rem, leading 1.7, 76ch; headings margin 1.8em 0 0.6em; legal h2 clamp(1.25rem, 2.3vw, 1.6rem) 600 with a mono numeral |
+| 404 code | `--code-404-size` | clamp(5rem, 18vw, 11rem), 700, gradient `--blue-text` to `--red-text` (the pure mark blue is 2.48:1 on ink) |
+| Decorative numerals | `--deco-num-*` | clamp(80px, 9vw, 130px), 700, opacity 0.06, hidden under 40rem |
+
+Components: `.h-two__rest` (two-tone heading, second sentence in `--blue-text` on its own line), `.eyebrow` (marker in `<b>`), `.stat__num`/`.stat__label`, `.cve-card__kicker`/`.cve-card__title`, `.chip`, `.pull-quote`, `.num-deco`. Legacy `.section-label` takes the eyebrow look with a CSS marker (`content: "//:" / ""`, silent to screen readers).
+
+Loading: `font-display: swap`; metric-matched Arial fallbacks per weight band, calibrated on the site's own headings and paragraphs, plus `Chakra Petch Caps Fallback` tuned on uppercase for the caps roles (`scripts/font-metrics.mjs`; `scripts/qa-font-swap.mjs` finds which font moves a block). Preloaded on every page: Chakra Petch 700, 600 and 500 and IBM Plex Sans 400 (about 51 KB), so every face above the fold is ready at first paint and CLS measures 0.0000 on Home, About and Web Apps, desktop and mobile.
+
+Rules: heading source text stays Title Case (uppercase only through CSS on the hero h1, inner page h1, nav, buttons, eyebrows and footer headings); British spelling; no em dashes. Specimen: `docs/qa/rebuild/type.html` (not published), checked by `scripts/qa-type-specimen.mjs`.
 
 ### Space, Layout, Shape, Motion
 

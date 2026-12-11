@@ -37,6 +37,7 @@ for (const chapter of ['ink', 'paper'] as const) {
           for (const t of UI) out.push({ token: t, surface: s, ratio: ratio(rgb(t), bg), need: 3 });
         }
         out.push({ token: '--btn-text', surface: '--btn-bg', ratio: ratio(rgb('--btn-text'), rgb('--btn-bg')), need: 4.5 });
+        out.push({ token: '--btn-text', surface: '--btn-bg-hover', ratio: ratio(rgb('--btn-text'), rgb('--btn-bg-hover')), need: 4.5 });
         host.remove();
         return out;
       },
@@ -44,7 +45,7 @@ for (const chapter of ['ink', 'paper'] as const) {
     );
     const low = rows.filter((r) => r.ratio < r.need).map((r) => `${r.token} on ${r.surface} ${r.ratio.toFixed(2)}`);
     expect(low, `tokens below their contrast floor on ${chapter}`).toEqual([]);
-    expect(rows.length).toBe(SURFACES.length * (TEXT.length + UI.length) + 1);
+    expect(rows.length).toBe(SURFACES.length * (TEXT.length + UI.length) + 2);
   });
 }
 

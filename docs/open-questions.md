@@ -31,3 +31,8 @@ These are the `TODO(rajnish)` notes in the source. They are stripped from the pu
 16. **GitHub org** for the repo (assumed `vantixia`, giving DNS `CNAME tech vantixia.github.io`).
 17. **Repo visibility**: if public, `docs/`, `content-drafts/` and `vantixia-info/` are browsable on GitHub (they are never on the website). Make the repo private, or exclude those folders.
 18. **Parent site link**: `docs/parent-site-link.diff` adds links from vantixia.in to this site. It is a proposal only; apply it to the cyberxield repo if you want it.
+
+## Scroll-Story Rebuild (Added 2026-12-11 by the Build Agent)
+
+19. **JS budget versus the diagram module.** The design-lab `diagram.js` is 30.3 KB gzip by itself, and the rebuild budget for added JS (excluding the logo) is 30 KB gzip; Lenis (9.9 KB) and the moments core come on top. Default: measure the budget per page, load `diagram.js` only on pages that draw a diagram, and trim the layouts we do not use (hub, ring and lanes are the ones needed) in Phase 5. Say if the budget is meant site-wide instead.
+20. **Home mobile performance is 79 before the rebuild** (Lighthouse 13.8.0, `docs/qa/rebuild/baseline.md`), below the 90 budget, because of the 3D logo's start-up cost. Default: fix it in Phase 4 by starting the logo after first idle or input, with the 2D mark painted first.

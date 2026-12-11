@@ -13,3 +13,18 @@ Every third-party file the public site ships, where it came from and under which
 ## Fonts
 
 See `fonts/LICENSES.md`. All families are SIL Open Font License 1.1 (`fonts/OFL.txt`), taken from the official Fontsource npm packages, latin subset only.
+
+## Owner's Own Code (Design Lab)
+
+Copied unmodified (file headers kept) from the owner's repo `F:\GIT FOLDERS\vantixia-design-lab\assets` on 2026-12-11. That folder is untracked in the lab's git (lab HEAD `f48733a`, 2026-11-13), so the origin is pinned by SHA-256 (first 16 hex digits) instead of a commit:
+
+| Here | From the lab | SHA-256 |
+|---|---|---|
+| `js/moments/lib.js` | `assets/moments/lib.js` | `3996d0c693f64684` |
+| `js/moments/moments.js` | `assets/moments/moments.js` | `00b103cab9c4906f` |
+| `js/moments/<id>/moment.js`, `moment.css`, `meta.json` for `word-highlight`, `marquee-row`, `pinned-chapters`, `counter-rolls`, `line-carries-colour`, `lines-rise`, `closing-lift` | `assets/moments/<id>/` | per file, see `git log` of this commit |
+| `js/diagrams/diagram.js` | `assets/diagrams/diagram.js` | `bee7d5e7e8c7ae38` |
+| `js/diagrams/diagram.css` | `assets/diagrams/diagram.css` | `4d97783a2cc9a222` |
+| `js/diagrams/presets.json` | `assets/diagrams/presets.json` | `3814d6548ffbe596` |
+
+Notes for later phases: `diagram.js` is 30.3 KB gzip on its own, which is the whole "added JS under 30 KB gzip" budget; it must load only on pages that draw a diagram, and the budget question is in `docs/open-questions.md`. `diagram.js` looks for icons in `js/icons/` (none copied yet); presets that name icons need `data-icon-base` or relabelled nodes without icons. The lab marks `lines-rise` and `closing-lift` as retired from its own deck; they are copied because the rebuild design doc section 8 names them. Not copied: `effects/`, `scenes/`, `js/mark-stage.js` (WebGL or three.js), the demo pages.

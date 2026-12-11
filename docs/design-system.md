@@ -180,7 +180,7 @@ Button labels are a verb plus an object: "Start a Project", "Book a Scoping Call
 
 ### Index list (signature element)
 
-Numbered contents-page list with hairline rules; used for services. Add `data-reveal="rule"` to draw the rules on scroll.
+Numbered contents-page list with hairline rules; used for services. Add `data-reveal="rule"` to draw the rules on scroll (the words never move).
 
 ```html
 <ol class="index-list" data-reveal="rule">
@@ -350,7 +350,7 @@ Error state: add `field--error` to `.field`, `aria-invalid="true"` to the contro
 - Focus: 2px `--blue-text` outline on `:focus-visible` everywhere; do not remove it.
 - `.visually-hidden`: text for screen readers only.
 - `.figure-line`: fine-line SVG figure set on the page with no box or fill (draw a "Fig." header rule and a closing rule inside the SVG) (ivory strokes via `currentColor`, `.fig-strong` for emphasis, secondary lines via `stroke-opacity` in markup). Give the `<svg>` `role="img"` and a `<title>`. Stroke width and label sizes are set in CSS in SVG user units: label `<text>` with `.fig-meta` (header line), `.fig-name` (stage name) or `.fig-sub` (one-line note); do not put `font-size` or `stroke-width` attributes in the markup.
-- Reveal on scroll: `data-reveal` (fade and rise), `data-reveal="rule"` (index list rules draw), `data-reveal="rows"`, `data-reveal="wipe"` or `data-reveal="draw"` (see Motion). Content is visible without JS and under reduced motion; only elements below the fold are ever hidden.
+- Reveal on scroll: `data-reveal="rule"` and `data-reveal="rows"` (index list hairlines draw) and `data-reveal="draw"` (the Home hero mark), see Motion. The fade and rise and the heading wipe are retired (Phase 2): no words are ever hidden to be revealed.
 - `[data-year]`: replaced with the current year by `site.js`.
 
 ### Contact, insights and legal helpers
@@ -429,43 +429,54 @@ The raster logo (`img/vantixia-mark.png`, `.webp`) is always used unmodified. Th
 
 ## Motion
 
-Files: `js/motion.js` (loaded on every page, `defer`, after `site.js`) and the "Brand motif and motion" section near the end of `css/site.css`. No libraries, no inline scripts or styles: JS only sets classes, attributes and CSS custom properties (`element.style.setProperty`), which the CSP allows.
+Files (Rebuild Phase 2, 2026-12-12): `js/scroll.js` (the page's one requestAnimationFrame loop, and Lenis on desktops), `js/motion.js` (a module on every page, after `site.js`), `js/moments/` (the design-lab moments, loaded only on pages that use one) and the "Brand motif and motion" section near the end of `css/site.css`. No CDN, no inline scripts or styles: JS only sets classes, attributes and CSS custom properties (`element.style.setProperty`), which the CSP allows.
+
+Scroll engine (`js/scroll.js`):
+- Lenis 1.3.30 (vendored, MIT) smooths the mouse wheel only on `(hover: hover) and (pointer: fine)` without reduced motion; it is imported on those devices only. Touch screens, pens and reduced motion keep native scroll. `<html data-scroll="smooth" | "native">` records the choice.
+- Lenis scrolls the window itself, so the keyboard, the scrollbar, anchor links, focus moves and find-in-page all stay native and Lenis follows them. A key press or a same-page link click stops a wheel glide first; the open mobile menu stops Lenis. Lenis's `anchors` option is off on purpose.
+- One loop: each frame advances Lenis first, then runs the scroll tasks (`addTask({ read, write })`), `onScroll(fn)` listeners and `frame(fn)` callbacks, so every reader sees this frame's position. `js/chapters.js`, `js/motion.js` and `scrub()` in `js/moments/lib.js` all run on it. The loop sleeps when nothing is due.
+
+Moments (`js/moments/`, from the design lab):
+- Put `data-moment="<id>"` (and optional `data-moment-opts='{...}'`) on the host; `motion.js` imports `js/moments/moments.js` only when the page has one. One or two moments a page; an id once.
+- Every moment shows its finished state without script, under reduced motion, on a phone (all but `word-highlight`) and when its module fails. A scrubbed moment that hides words near the screen (`line-carries-colour`, `closing-lift`) puts them back as written whenever it is far from the screen (`scrub(..., { rest })`), so a full-page capture or a print never shows a blank chapter.
+- Site changes to the lab copies (each marked `site:` in the file): `lib.js` scrub runs on the shared loop and has `rest`; `pinned-chapters` divides steps with a top hairline and draws the open step's hairline in the accent (no accent border down one side, impeccable side-tab); `marquee-row` also pauses while focus is inside it; the `.loop-pause` button is styled in `site.css` (layer moments).
 
 Rules:
-- Transform and opacity only. No layout properties, no scroll-jacking: the page always scrolls natively.
+- Transform and opacity only. No layout properties, no scroll-jacking: the page always scrolls natively (Lenis moves the native scroll position; it never transforms the content).
+- Nothing that carries words is hidden to be revealed: no fade-in on cards or sections, no heading wipe, no row rise, no text parallax. Strokes may draw (list hairlines, the timeline line and nodes, the V trace). The words that move are a moment's, and only one or two moments a page.
 - The single allowed exception: the `stroke-dashoffset` load draws of the V trace (the Home hero and the 404 trace; the Built, Then Broken figure steps with opacity and transform only). They are short (0.7s) and repaint only a few hairlines in a small SVG, so they stay; nothing else may animate a paint or layout property.
-- Scroll-driven parts use CSS `animation-timeline: scroll()` / `view()` where supported; `motion.js` provides the fallback (one IntersectionObserver for reveals, one rAF-throttled scroll and resize loop for everything else).
-- Content is complete and visible without JS. Under `prefers-reduced-motion: reduce` nothing animates: the progress bar stays as a static indicator (JS writes `--progress` on scroll, no animation), parallax offsets are zero, reveals are skipped, the sequence is not pinned and every element rests in its final state.
-- Scroll tasks in `motion.js` are `addTask({ read, write })`: every task reads its boxes first, then every task writes, so a frame never interleaves layout reads with style writes. Keep new tasks to that shape.
-- Scroll-driven (`view()`) animations keep their element on a composited layer for as long as they exist (Chromium, whatever the fill mode). Never put one on a block of body text that stays on screen: text on a composited layer renders soft. That is why `rows` is time-based.
-- One orchestrated moment per page at most (the hero trace on Home, the knocked stroke on 404). Reveals are for headings and lists, not every block.
+- Scroll-driven parts use CSS `animation-timeline: scroll()` / `view()` where supported; `motion.js` provides the fallback (one IntersectionObserver for the stroke reveals, tasks on the shared loop for everything else).
+- Content is complete and visible without JS. Under `prefers-reduced-motion: reduce` nothing animates: the progress bar stays as a static indicator (JS writes `--progress` on scroll, no animation), parallax offsets are zero, stroke reveals are skipped, the sequence is not pinned, moments show their finished state and every element rests in its final state.
+- Scroll tasks are `addTask({ read, write })` (from `js/scroll.js`): every task reads its boxes first, then every task writes, so a frame never interleaves layout reads with style writes. Keep new tasks to that shape.
+- Scroll-driven (`view()`) animations keep their element on a composited layer for as long as they exist (Chromium, whatever the fill mode). Never put one on a block of body text that stays on screen: text on a composited layer renders soft.
+- `tests/e2e/motion.spec.ts` checks that no text is hidden on load on any page (with motion, with reduced motion, with JS off) and that every moment mounts and rests visible; `tests/e2e/scroll.spec.ts` checks the scroll engine.
 
 ### API
 
 | Hook | Markup | What happens |
 |---|---|---|
 | Reading progress | `<div class="read-progress" aria-hidden="true" data-progress>` (in the header partial, every page) | A 2px `--blue-ui` bar at the top of the viewport scales with page scroll (CSS `scroll()`, else JS writes `--progress`). A red tip (`::after`, the last 8% of the bar) fades in over the last 10% of the page, so the bar ends in red only at the end of the read. Transform and opacity only. |
-| Fade and rise | `data-reveal` | As before: elements below the fold rise in once when scrolled to (IntersectionObserver). |
-| Rule draw | `data-reveal="rule"` on an `.index-list` or `.service-index` | Hairlines draw in turn (IntersectionObserver). |
-| Rows | `data-reveal="rows"` on a list whose `li` carry a `::before` rule (`.index-list`) | Rows below the fold rise in turn (staggered by `--stagger` using `--i`, set by JS) and their rules draw when the list enters (IntersectionObserver, time-based, fill backwards only). Deliberately not scroll-driven: a finished row must leave its composited layer so the text renders crisp. |
-| Heading wipe | `data-reveal="wipe"` on an `h2` | A cover in the band's colour shrinks away to the right, led by a blue hairline (CSS `view()`, else IntersectionObserver). On a raised band the cover colour is set automatically (`.section--raised`, `.cta-band`); elsewhere set `--wipe-bg`. The cover is a flat block in that colour, so the heading must sit on a solid `--ink` or `--ink-raised` background: never use the wipe over an image, a gradient, the motif or any other pattern, where the cover would show as a box. |
+| Moment | `data-moment="<id>"` on the host, markup as in the moment's file header | See Moments above. Seven are available: `word-highlight`, `marquee-row`, `pinned-chapters`, `counter-rolls`, `line-carries-colour`, `lines-rise`, `closing-lift`. |
+| Rule draw | `data-reveal="rule"` on an `.index-list` or `.service-index` | Hairlines draw in turn (IntersectionObserver). The rows' words never move. |
+| Rows | `data-reveal="rows"` on a list whose `li` carry a `::before` rule (`.index-list`) | The hairlines draw row by row (staggered by `--stagger` using `--i`, set by JS) when the list enters. Until Phase 2 the rows themselves rose in; that is retired. |
+| Heading wipe | retired (Phase 2) | It hid headings under a cover until a scroll-driven view timeline uncovered them, so a full-page capture showed blank headings below the fold. Headings now stand as written; a chapter that wants its heading to arrive uses the `lines-rise` moment. |
 | Parallax | `data-parallax` on the element whose `transform` reads `--parallax` (`hero` for the hero mark) | The diagonal strokes drift up to 2.5rem against the scroll (CSS `view()`, else JS writes `--parallax`, -1 to 1). |
 | Pinned sequence | `<section class="section sequence" data-sequence>` with `.sequence__stage`, `.sequence__steps > li[data-step]`, `.sequence__figure` (see the markup comment in `site.css`) | On screens at least 60rem wide and 50rem tall (where all five steps fit under the header), JS adds `.is-pinned`: the section grows by 35svh per step, the stage sticks under the header in a compact layout (top-aligned, the intro line visually hidden but still read), and `data-step` (1 to 5) plus `aria-current="step"` follow the native scroll. CSS changes the figure per step: sketch outlines, then the blue strokes (fills at 0.55), then the red stroke strikes in at Attack; at Release the ink outlines fade out and the fills reach full opacity, so the mark stands in its true colours. Otherwise it is a stacked list with the complete figure. |
 | Stroke accent | `data-parallax="stroke"` on a `.section--v` | The divider glyph slides into place along the mark's angle as the section rises to mid-viewport (CSS named view timeline `--stroke`, else JS writes `--parallax` from 1 to 0). |
 | Page hero | `class="page-hero page-hero--v" data-parallax="hero"` | The hero glyph fades in on load and drifts up as the hero exits (CSS view timeline `--page-hero`, else JS writes `--parallax` from 0 to 1 using the closest `.hero` or `.page-hero`). |
-| Process timeline | `data-timeline` on `ol.timeline`, `data-reveal="step"` on each `li.timeline__step` | A blue line (`.timeline::after`) grows over the grey rail with its tip at the middle of the viewport; each stage's node fills as the tip reaches it (red at `.timeline__step--secure`), and each stage's numeral then content rise in as it enters. CSS view timelines where supported (with `view-timeline-inset: 0`, since the default inset takes on the page's `scroll-padding-top` and pushed the tip about 88px past the middle; the range starts 0.6rem later to match the line's `top`); otherwise JS adds `.is-drawing`, writes `--draw` (0 to 1, measured from the line's own top) and toggles `.is-reached`, and the stages use the plain fade and rise. Without JS and under reduced motion the line and nodes are complete. |
+| Process timeline | `data-timeline` on `ol.timeline`, `data-reveal="step"` on each `li.timeline__step` | A blue line (`.timeline::after`) grows over the grey rail with its tip at the middle of the viewport; each stage's node fills as the tip reaches it (red at `.timeline__step--secure`). The stages' words stand as written (their rise-in is retired, Phase 2). CSS view timelines where supported (with `view-timeline-inset: 0`, since the default inset takes on the page's `scroll-padding-top` and pushed the tip about 88px past the middle; the range starts 0.6rem later to match the line's `top`); otherwise JS adds `.is-drawing`, writes `--draw` (0 to 1, measured from the line's own top) and toggles `.is-reached`. Without JS and under reduced motion the line and nodes are complete. |
 | Load draw | `.v-trace--hero` / `.v-trace--broken` | The trace draws itself once on load (stroke-dashoffset, 700ms, strokes staggered 60, 120 and 180ms), then its fill layer fades in (400ms from 500ms) and its guides (300ms from 600ms): about 0.9s in all. On Home the hero mark carries `data-reveal="draw"`: where it is not yet in view (phones, below the fold) the draw is held paused (`.is-pending`) and plays as it enters. Keep this the only load animation on a page: on Home, splitting it into composited layers took mobile Lighthouse total blocking time from about 600ms to under 100ms. |
 
 | 3D hero mark | `data-logo3d` on the Home `.hero__mark` | See "3D Logo (Home Hero)" below. |
 
 ### Using it on a page
 
-1. Make sure the page head has `<script src="/js/site.js" defer></script>` then `<script src="/js/motion.js" defer></script>` (the page template has both). The progress bar comes with the header partial.
-2. Pick at most one heading or list reveal per section: `data-reveal="wipe"` on the section `h2`, `data-reveal="rows"` on an index list. Inner page heroes take `page-hero--v` (plus `data-parallax="hero"` except on articles); never wipe the `h1`, it is the largest paint.
-   Articles: nothing in the article body moves (no wipes on body headings, asides or the CTA band); the hero glyph fade and the reading progress bar are the only motion. Legal pages: theme colours only (blue section numbers), no motif and no reveals.
+1. Make sure the page head has `<script src="/js/site.js" defer></script>` then `<script type="module" src="/js/motion.js"></script>` (the page template has both, plus the `/js/chapters.js` module). The progress bar comes with the header partial.
+2. Give a page one or two moments at most (`data-moment`), and at most one stroke reveal per section (`data-reveal="rows"` or `"rule"` on an index list). Inner page heroes take `page-hero--v` (plus `data-parallax="hero"` except on articles).
+   Articles: nothing in the article body moves; the hero glyph fade and the reading progress bar are the only motion. Legal pages: theme colours only (blue section numbers), no motif and no reveals.
 3. Use `.section--v` on at most two section boundaries per page.
 4. Check the page with reduced motion on (DevTools rendering panel) and with JS off: everything must read in full.
-5. Run `npm run sync`, `npm run lint`, then the Playwright suite (`tests/e2e/motion-404.spec.ts` covers reduced motion).
+5. Run `npm run sync`, `npm run lint`, `npm run typecheck`, then the Playwright suite (`tests/e2e/motion.spec.ts` sweeps every page for hidden text; `motion-404.spec.ts` covers the timeline).
 
 ## Changes From Brand and Motion Upgrade, Stage 1 (2026-12-11)
 

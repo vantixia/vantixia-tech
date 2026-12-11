@@ -14,10 +14,11 @@
   coarse()             true on a touch screen (no hover moments there)
   inCard(el)           true when el is, or sits in, a card, a plan, a result or a bento cell: nothing
                        on a card ever moves on scroll, so the loader leaves such a moment still
-  scrub(el, fn, opts)  calls fn(progress, rect) from a requestAnimationFrame while el is near the
+  scrub(el, fn, opts)  calls fn(progress, rect) once a frame (the page's loop, js/scroll.js) while el is near the
                        screen. mode 'hold' (default): 0 when el's top reaches the viewport top, 1 when
                        its bottom reaches the viewport bottom (a pinned stage's run). mode 'view': 0 when
                        el's top enters at the bottom edge, 1 when its bottom leaves at the top.
+                       opts.rest(): called whenever el goes far from the screen (site addition, see scrub).
                        Returns { destroy, update }. Nothing is captured: the page scrolls natively.
   once(el, fn, opts)   fn once: when `threshold` of el is on screen, or el covers that share of the screen (a
                        target taller than the screen can never show it), or part of it has stayed on screen
@@ -30,6 +31,8 @@
   fontsReady(ms)       resolves when the fonts are loaded, or after ms.
   clamp, lerp, ease    the maths.
 */
+import { frame, cancelFrame } from '../scroll.js';
+
 const rq = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
 export const reduced = () => !!(rq && rq.matches);
 const pq = typeof matchMedia === 'function' ? [matchMedia('(max-width: 639px)'), matchMedia('(pointer: coarse) and (max-height: 499px) and (max-width: 959px)')] : [];
@@ -48,9 +51,13 @@ export const ease = {
   smooth: (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); },
 };
 
-export function scrub(el, fn, { mode = 'hold', margin = '25% 0px' } = {}) {
+export function scrub(el, fn, { mode = 'hold', margin = '25% 0px', rest = null } = {}) {
   // on from the start, with the scroll listener: an observer that never reports (a dead stub, a page it cannot reach) leaves the
-  // moment following the scroll instead of frozen at its first state; the observer turns it off when the target is far away
+  // moment following the scroll instead of frozen at its first state; the observer turns it off when the target is far away.
+  // site: frames run on the page's one loop (js/scroll.js), after Lenis has moved the page, so a read sees this frame's scroll.
+  // site: rest() (optional) runs each time the target goes far from the screen: a moment whose scrubbed state at the screen's
+  // edge hides words (a cover, a band still to fade in) puts them back as written, so a full-page capture or a print never
+  // shows that state for a section nobody is looking at; the next frame near the screen scrubs it again.
   let on = true, raf = 0, last = -1;
   const tick = () => {
     raf = 0;
@@ -60,17 +67,18 @@ export function scrub(el, fn, { mode = 'hold', margin = '25% 0px' } = {}) {
     p = clamp(p);
     if (p !== last) { last = p; fn(p, r); }
   };
-  const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  const req = () => { if (!raf) raf = frame(tick); };
   const io = new IntersectionObserver(es => {
     on = es[es.length - 1].isIntersecting;
     removeEventListener('scroll', req); removeEventListener('resize', req);
     if (on) { addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); req(); }
+    else { if (raf) { cancelFrame(raf); raf = 0; } last = -1; if (rest) rest(); }
   }, { rootMargin: margin });
   io.observe(el);
   addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); req();
   return {
     update: () => { last = -1; req(); },
-    destroy() { io.disconnect(); removeEventListener('scroll', req); removeEventListener('resize', req); if (raf) cancelAnimationFrame(raf); },
+    destroy() { io.disconnect(); removeEventListener('scroll', req); removeEventListener('resize', req); if (raf) cancelFrame(raf); },
   };
 }
 

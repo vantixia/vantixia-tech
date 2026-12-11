@@ -4509,56 +4509,23 @@
     transform: none;
   }
 
-  /* ---------- Reveal on scroll ---------- */
+  /* ---------- Reveal on scroll (strokes only) ---------- */
   /*
-    Opt in with data-reveal:
-      (no value)  fade and rise           (any page)
+    Rebuild Phase 2: nothing that carries words is hidden to be revealed. The heading wipe, the fade and rise,
+    the row rise and the timeline stage rise are retired (rules: no fade-in on cards or sections; content must
+    read in a full-page capture and with reduced motion). What remains draws strokes, never text:
       "rule"      list hairlines draw     (any page)
-      "rows"      list rows rise in turn and their hairlines draw (Home services,
-                  Services ledger, Related Services)
-      "wipe"      heading revealed by a wipe with a blue leading edge (section headings);
-                  set --wipe-bg if the heading sits on a raised band
-      "step"      a process timeline stage rises in as it enters (see Process timeline)
+      "rows"      the same, staggered row by row (Home services, Services ledger, Related Services)
+      "step"      a process timeline stage: its node fills as the line reaches it (see Process timeline)
       "draw"      the Home hero mark: its load draw waits, paused, while it is below the
-                  fold (phones) and plays when it enters; no fade or rise of its own
-    "wipe" and "step" run on CSS view timelines where supported; otherwise, and for
-    every other kind, js/motion.js adds .is-pending to elements below the fold and
-    .is-revealed when they enter. Content is always visible without JS, and nothing
-    is hidden under reduced motion.
+                  fold (phones) and plays when it enters
+    js/motion.js adds .is-pending to a list below the fold and .is-revealed when it enters. A moment
+    (data-moment, js/moments) is the one place a chapter's words may move, and each shows its finished state
+    without script and under reduced motion.
   */
-  /* Clipped so the travelling edge never widens the page; the margin keeps descenders
-     and the cover's overhang inside the clip */
-  [data-reveal="wipe"] {
-    position: relative;
-    overflow: clip;
-    overflow-clip-margin: 0.25em;
-    --wipe-bg: var(--ground);
-  }
-
-  .section--raised [data-reveal="wipe"],
-  .cta-band [data-reveal="wipe"] {
-    --wipe-bg: var(--raised);
-  }
-
   @media screen and (prefers-reduced-motion: no-preference) {
-    .is-pending[data-reveal]:not([data-reveal="rule"], [data-reveal="rows"], [data-reveal="wipe"], [data-reveal="draw"]) {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-
     .is-pending:is([data-reveal="rule"], [data-reveal="rows"]) > li::before {
       transform: scaleX(0);
-    }
-
-    .is-pending[data-reveal="rows"] > li {
-      opacity: 0;
-      transform: translateY(1rem);
-    }
-
-    .is-revealed[data-reveal]:not([data-reveal="rule"], [data-reveal="rows"], [data-reveal="wipe"], [data-reveal="draw"]) {
-      opacity: 1;
-      transform: none;
-      transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
     }
 
     .is-revealed:is([data-reveal="rule"], [data-reveal="rows"]) > li::before {
@@ -4574,47 +4541,9 @@
     .is-revealed[data-reveal="rule"] > li:nth-child(7)::before { transition-delay: 360ms; }
     .is-revealed[data-reveal="rule"] > li:nth-child(8)::before { transition-delay: 420ms; }
 
-    /* Rows: --i (row index) is set by js/motion.js for the stagger. Fill backwards
-       only, so a finished row has no animation in effect and is not composited. */
-    .is-revealed[data-reveal="rows"] > li {
-      animation: row-in 700ms var(--ease-out) backwards;
-      animation-delay: calc(var(--i, 0) * var(--stagger));
-    }
-
+    /* Rows: --i (row index) is set by js/motion.js for the stagger of the hairlines */
     .is-revealed[data-reveal="rows"] > li::before {
       transition-delay: calc(var(--i, 0) * var(--stagger));
-    }
-
-    /* Wipe: a cover in the band's colour shrinks away to the right, led by a hairline */
-    [data-reveal="wipe"]::before,
-    [data-reveal="wipe"]::after {
-      content: "";
-      position: absolute;
-      inset: -0.08em -0.12em;
-      pointer-events: none;
-      opacity: 0;
-    }
-
-    [data-reveal="wipe"]::after {
-      background: var(--wipe-bg);
-      transform-origin: 100% 50%;
-    }
-
-    [data-reveal="wipe"]::before {
-      z-index: 1;
-      background: linear-gradient(90deg, var(--v-blue-light) 0 2px, transparent 2px);
-    }
-
-    .is-pending[data-reveal="wipe"]::after {
-      opacity: 1;
-    }
-
-    .is-revealed[data-reveal="wipe"]::after {
-      animation: wipe-cover 1000ms var(--ease-draw) both;
-    }
-
-    .is-revealed[data-reveal="wipe"]::before {
-      animation: wipe-edge 1000ms var(--ease-draw) both;
     }
 
     /* Load: the hero trace draws itself, then its fill and guides settle in, about
@@ -4696,25 +4625,6 @@
         animation-range: cover;
       }
 
-      /* Rows ("rows") are not scroll-driven: in Chromium a view-timeline animation keeps
-         its element on a composited layer for as long as it exists, whatever its fill,
-         and the ledger's text then renders soft. They use the time-based reveal above
-         (js/motion.js), whose animation finishes and fills backwards only, so each row
-         leaves its layer once it has risen in. */
-
-      [data-reveal="wipe"]::after {
-        opacity: 1;
-        animation: wipe-cover linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 100%;
-      }
-
-      [data-reveal="wipe"]::before {
-        animation: wipe-edge linear both;
-        animation-timeline: view();
-        animation-range: entry 0% entry 100%;
-      }
-
       .page-hero--v[data-parallax] {
         view-timeline: --page-hero block;
       }
@@ -4761,19 +4671,6 @@
         animation-timeline: --step;
         animation-range: cover 50vh cover calc(50vh + 2rem);
       }
-
-      /* Each stage rises in as it enters, the numeral just ahead of its content. It is
-         shown in one step as it crosses the bottom edge rather than faded, so its text
-         is never half-transparent (below its contrast ratio) at any scroll position. */
-      .timeline__step[data-reveal="step"] > * {
-        animation: rise-in linear backwards, step-show steps(1, jump-start) backwards;
-        animation-timeline: --step, --step;
-        animation-range: cover 0% cover 30vh, cover 0% cover 30vh;
-      }
-
-      .timeline__step[data-reveal="step"] > .timeline__content {
-        animation-range: cover 4vh cover 34vh, cover 4vh cover 34vh;
-      }
     }
   }
 
@@ -4795,42 +4692,8 @@
     }
   }
 
-  @keyframes row-in {
-    from {
-      opacity: 0;
-      transform: translateY(1rem);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
 
-  @keyframes wipe-cover {
-    from {
-      opacity: 1;
-      transform: scaleX(1);
-    }
-    to {
-      opacity: 1;
-      transform: scaleX(0);
-    }
-  }
 
-  @keyframes wipe-edge {
-    0% {
-      opacity: 0;
-      transform: translateX(0);
-    }
-    15%,
-    80% {
-      opacity: 1;
-    }
-    100% {
-      opacity: 0;
-      transform: translateX(100%);
-    }
-  }
 
   @keyframes read-progress {
     from {
@@ -4880,23 +4743,7 @@
     }
   }
 
-  @keyframes rise-in {
-    from {
-      transform: translateY(1.25rem);
-    }
-    to {
-      transform: none;
-    }
-  }
 
-  @keyframes step-show {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
-    }
-  }
 
   @keyframes timeline-draw {
     from {
@@ -5491,6 +5338,48 @@
     --r-md: var(--radius);
     --r-lg: var(--radius);
     --nav-h: var(--header-h);
+  }
+
+  /* The pause button a moment adds to anything that moves by itself for more than 5 s (WCAG 2.2.2; the
+     marquee-row moment). The lab draws it in its own system.css, which this site does not load: here it is a
+     32px square in the chapter's colours (sharp like the rest of an ink chapter, the chapter's radius on
+     paper), with a 44px hit area. Positioned by the moment's own CSS. */
+  .loop-pause {
+    position: absolute;
+    z-index: 6;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--ground);
+    color: var(--text-strong);
+    cursor: pointer;
+  }
+
+  .loop-pause::before {
+    content: "";
+    position: absolute;
+    inset: -0.375rem;
+  }
+
+  .loop-pause:hover {
+    border-color: var(--text);
+  }
+
+  .loop-pause svg {
+    width: 0.875rem;
+    height: 0.875rem;
+    fill: currentColor;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .loop-pause {
+      display: none;
+    }
   }
 }
 

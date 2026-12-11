@@ -14,7 +14,7 @@
   Rajnish Kumar is named; the parent brand is "Vantixia Cybersecurity"; British spelling; no em or
   en dashes anywhere; title-case headings (CSS sets the hero and nav in capitals, never the source).
   No inline style="" attributes and no inline <script> (the CSP forbids both). The only allowed
-  <script> elements are the JSON-LD data block, /js/site.js, /js/motion.js and the /js/chapters.js module.
+  <script> elements are the JSON-LD data block, /js/site.js (defer) and the /js/motion.js and /js/chapters.js modules.
 -->
 <html lang="en-GB">
 <head>
@@ -56,7 +56,7 @@
   <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
-  <script src="/js/motion.js" defer></script>
+  <script type="module" src="/js/motion.js"></script>
   <script type="module" src="/js/chapters.js"></script>
 
   <!-- EDIT: JSON-LD for this page. Always include BreadcrumbList on inner pages.

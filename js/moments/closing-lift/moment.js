@@ -35,7 +35,7 @@ export default function (root, opts, lib) {
     const k = lib.ease.smooth(0.3, 0.85, q);
     band.style.opacity = String(k);
     band.style.transform = `translateY(${((1 - k) * 24).toFixed(1)}px)`;
-  }, { mode: 'view', margin: '0px' });
+  }, { mode: 'view', margin: '0px', rest: () => { img.style.transform = ''; band.style.opacity = ''; band.style.transform = ''; } });   // site: off screen the band stands as written
   // a keyboard user who tabs to the action while the sheet still covers it: lift the sheet away so the band is shown.
   // keyboard focus only: a mouse press on a half-faded button must not scroll the page out from under the pointer
   const lift = e => { if (!e.target.matches(':focus-visible')) return; const r = sheet.getBoundingClientRect(); if (r.bottom > 0) scrollBy(0, r.bottom); };

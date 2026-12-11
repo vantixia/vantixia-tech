@@ -56,6 +56,6 @@ export default function (root, opts, lib) {
     // a block appears once the line is above the whole of it, then fades in over the next stretch of the climb
     const soft = Math.max(48, h * 0.12);
     bl.set(b => lib.ease.smooth(0, 1, ((b.t - gy) - cut) / soft));
-  }, { mode: 'view' });
+  }, { mode: 'view', rest: () => { open = true; root.classList.add('is-open'); bl.release(); } });   // site: far from the screen the section stands as written
   return { destroy() { s.destroy(); if (ro) ro.disconnect(); bl.release(); stage.remove(); root.classList.remove('is-live', 'is-open', `mo-lc--${from}`); } };
 }

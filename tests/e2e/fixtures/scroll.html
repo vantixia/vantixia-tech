@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture: Scroll Engine</title>
+  <!-- Test fixture only (tests/e2e/scroll.spec.ts serves it on the test origin through a route). -->
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="module" src="/js/scroll.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main">
+    <section class="chapter" style="--h: 1" data-chapter="ink" id="ch-top" aria-labelledby="h-top">
+      <div class="wrap">
+        <h1 id="h-top">Scroll Engine Fixture</h1>
+        <p><a id="to-far" href="#ch-far">Jump to the far chapter</a></p>
+        <p><a id="to-near" href="#ch-near">Jump to the near chapter</a></p>
+      </div>
+    </section>
+    <section class="chapter" style="--h: 1" data-chapter="paper" id="ch-near" aria-labelledby="h-near">
+      <div class="wrap"><h2 id="h-near">Near Chapter</h2><p>Filler text for height.</p></div>
+    </section>
+    <section class="chapter" style="--h: 1" data-chapter="ink" aria-label="Filler one"><div class="wrap"><p>Filler.</p></div></section>
+    <section class="chapter" style="--h: 1" data-chapter="paper" aria-label="Filler two"><div class="wrap"><p>Filler.</p></div></section>
+    <section class="chapter" style="--h: 1" data-chapter="ink" aria-label="Filler three"><div class="wrap"><p>Filler.</p></div></section>
+    <section class="chapter" style="--h: 1" data-chapter="paper" id="ch-far" aria-labelledby="h-far">
+      <div class="wrap">
+        <h2 id="h-far">Far Chapter</h2>
+        <p>The sentence with the zanzibar needle phrase sits here.</p>
+        <p><a id="far-link" href="#ch-top">Back to the top</a></p>
+      </div>
+    </section>
+    <section class="chapter" style="--h: 1" data-chapter="ink" aria-label="Filler four"><div class="wrap"><p>Filler.</p></div></section>
+  </main>
+</body>
+</html>

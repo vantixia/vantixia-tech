@@ -533,6 +533,26 @@
     }
   }
 
+  /* Lenis (js/scroll.js, desktop wheel only): the rules from its own lenis.css that apply to a window
+     instance, kept here so no second stylesheet loads. It scrolls the window with behavior "instant", so the
+     smooth scroll-behavior above still serves anchor links and the keyboard. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis:not(.lenis-autoToggle).lenis-stopped {
+    overflow: clip;
+  }
+
+  .lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
   body {
     margin: 0;
     background: var(--ground);

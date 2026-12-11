@@ -14,10 +14,13 @@
     hash and moves focus to the chapter's heading, so keyboard and screen reader users land where they asked.
     While the mobile menu is open (html.nav-open, set by js/site.js) the rail is inert like the rest of the page.
 
-  Reads layout on scroll and resize, at most once a frame; writes only attributes. Loaded as a module:
+  Runs as one task on the page's scroll loop (js/scroll.js): it reads layout at most once a frame, then writes only
+  attributes. Loaded as a module:
     <script type="module" src="/js/chapters.js"></script>
   <html data-chapters="ready"> once it has run (tests wait for it).
 */
+
+import { addTask } from './scroll.js';
 
 const html = document.documentElement;
 const header = /** @type {HTMLElement | null} */ (document.querySelector('[data-header]'));
@@ -57,20 +60,23 @@ const groundOf = (ch) => (ch && ch.dataset.chapter === 'paper' ? 'paper' : 'ink'
 /** @type {HTMLElement | null} */
 let current = null;
 
-function update() {
+/** @typedef {{ theme: string, compact: boolean | null, mid: HTMLElement | null }} ChapterState */
+
+/** Reads only: which chapter is under the header, whether the first is behind it, which is mid-screen. */
+function read() {
   const line = header ? header.getBoundingClientRect().bottom : 0;
-  const underHeader = chapterAt(line + 1);
-  const theme = groundOf(underHeader);
-  if (html.dataset.theme !== theme) html.dataset.theme = theme;
-
-  if (header && chapters.length) {
-    const compact = chapters[0].getBoundingClientRect().bottom <= line;
-    header.toggleAttribute('data-compact', compact);
-  }
-
+  const theme = groundOf(chapterAt(line + 1));
+  const compact = header && chapters.length ? chapters[0].getBoundingClientRect().bottom <= line : null;
   const mid = chapterAt(innerHeight / 2) || current;
-  if (mid !== current) {
-    current = mid;
+  return /** @type {ChapterState} */ ({ theme, compact, mid });
+}
+
+/** Writes only: attributes, never a layout read. @param {ChapterState} s */
+function write(s) {
+  if (html.dataset.theme !== s.theme) html.dataset.theme = s.theme;
+  if (header && s.compact !== null) header.toggleAttribute('data-compact', s.compact);
+  if (s.mid !== current) {
+    current = s.mid;
     for (const [ch, a] of railLinks) {
       if (ch === current) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
@@ -79,11 +85,6 @@ function update() {
   const railTheme = groundOf(current);
   if (html.dataset.railTheme !== railTheme) html.dataset.railTheme = railTheme;
 }
-
-let frame = 0;
-const schedule = () => {
-  if (!frame) frame = requestAnimationFrame(() => { frame = 0; update(); });
-};
 
 /**
  * The heading a rail link hands focus to: the chapter's first h1 to h3, made focusable by script only.
@@ -115,11 +116,11 @@ function syncRailInert() {
 }
 
 if (chapters.length) {
-  addEventListener('scroll', schedule, { passive: true });
-  addEventListener('resize', schedule);
+  // the first state now, so the header never shows the wrong ground; then on the page's one scroll loop
+  write(read());
+  addTask({ read, write });
   rail?.addEventListener('click', onRailClick);
   new MutationObserver(syncRailInert).observe(html, { attributes: true, attributeFilter: ['class'] });
   syncRailInert();
-  update();
 }
 html.dataset.chapters = 'ready';

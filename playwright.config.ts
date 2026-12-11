@@ -9,9 +9,9 @@ export default defineConfig({
   retries: 0,
   timeout: 60_000,
   expect: { timeout: 10_000 },
-  reporter: [['list'], ['json', { outputFile: 'docs/qa/e2e/results.json' }]],
+  reporter: [['list'], ['json', { outputFile: process.env.E2E_JSON || 'docs/qa/e2e/results.json' }]],
   use: {
-    baseURL: 'http://127.0.0.1:8080',
+    baseURL: process.env.E2E_ORIGIN || 'http://127.0.0.1:8080',
     trace: 'off',
     screenshot: 'off',
   },

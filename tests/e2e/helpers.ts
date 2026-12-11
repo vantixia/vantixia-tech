@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { expect, test, type Page, type TestInfo } from '@playwright/test';
 
-export const ORIGIN = 'http://127.0.0.1:8080';
+// The preview server under test; E2E_ORIGIN points the suite at another local port
+export const ORIGIN = process.env.E2E_ORIGIN || 'http://127.0.0.1:8080';
 
 export const SITEMAP_PATHS: string[] = [
   ...readFileSync(resolve(process.cwd(), 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g),

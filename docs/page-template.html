@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <!--
-  PAGE TEMPLATE for tech.vantixia.in
+  PAGE TEMPLATE for tech.vantixia.in (scroll-story rebuild: ink and paper chapters)
   How to use:
     1. Copy this file to <folder>/index.html (for example services/web-apps/index.html).
     2. Replace every value marked EDIT. Delete these instruction comments when done.
     3. Leave the header and footer marker pairs empty: run `npm run sync` and the shared
        header and footer are stamped in, with aria-current set on the matching nav link.
-    4. Read docs/design-system.md for components and class names.
+    4. Read docs/design-system.md (tokens, chapters, type, components) and DESIGN.md.
+  Page shape (rebuild design doc section 7): an ink hero (two-tone title, one sentence, one button),
+  then paper and ink chapters. Paper chapters are building (services, process, engagements, FAQ);
+  ink chapters are breaking (security, proof, the close). One or two moments a page, never more.
   Hard rules (BRIEF section 1): no invented clients, numbers, testimonials or people; only
-  Rajnish Kumar is named; British spelling; no em or en dashes anywhere; title-case headings.
-  No inline style="" attributes and no inline <script> (the CSP forbids both); the only allowed
-  <script> in the page body or head is the JSON-LD data block and /js/site.js.
+  Rajnish Kumar is named; the parent brand is "Vantixia Cybersecurity"; British spelling; no em or
+  en dashes anywhere; title-case headings (CSS sets the hero and nav in capitals, never the source).
+  No inline style="" attributes and no inline <script> (the CSP forbids both). The only allowed
+  <script> elements are the JSON-LD data block, /js/site.js, /js/motion.js and the /js/chapters.js module.
 -->
 <html lang="en-GB">
 <head>
@@ -28,7 +32,7 @@
   <link rel="canonical" href="https://tech.vantixia.in/EDIT-path/">
   <link rel="icon" href="/img/vantixia-mark.png" type="image/png">
   <link rel="apple-touch-icon" href="/img/vantixia-mark.png">
-  <meta name="theme-color" content="#0c0d10">
+  <meta name="theme-color" content="#07090d">
 
   <meta property="og:site_name" content="Vantixia Technologies">
   <meta property="og:locale" content="en_IN">
@@ -45,6 +49,7 @@
   <meta name="twitter:description" content="EDIT short description.">
   <meta name="twitter:image" content="https://tech.vantixia.in/img/og-default.png">
 
+  <!-- The four faces that paint above the fold (CLS 0; docs/design-system.md, Type) -->
   <link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/chakra-petch-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -52,6 +57,7 @@
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
   <script src="/js/motion.js" defer></script>
+  <script type="module" src="/js/chapters.js"></script>
 
   <!-- EDIT: JSON-LD for this page. Always include BreadcrumbList on inner pages.
        Service pages add a "Service" node with provider {"@id": "https://tech.vantixia.in/#organization"};
@@ -76,12 +82,22 @@
 <!-- header:start -->
 <!-- header:end -->
 
+<!-- Edge rail: one link per chapter, in page order, href = the chapter's id. Desktop only (64rem and up);
+     js/chapters.js marks the current one and moves focus to the chapter heading. Names in Title Case. -->
+<nav class="rail" aria-label="Page chapters" data-rail>
+  <ol class="rail__list">
+    <li><a class="rail__link" href="#ch-intro"><span class="rail__label">EDIT Page Name</span></a></li>
+    <li><a class="rail__link" href="#ch-1"><span class="rail__label">EDIT First Chapter</span></a></li>
+    <li><a class="rail__link" href="#ch-2"><span class="rail__label">EDIT Second Chapter</span></a></li>
+    <li><a class="rail__link" href="#ch-close"><span class="rail__label">Start a Project</span></a></li>
+  </ol>
+</nav>
+
 <main id="main">
 
-  <!-- Page hero: breadcrumbs, one h1 (title case), lede, optional actions.
-       page-hero--v adds the V motif; data-parallax="hero" lets it drift as the hero exits
-       (leave both off on legal pages, and data-parallax off on articles). -->
-  <section class="page-hero page-hero--v" data-parallax="hero">
+  <!-- Ink hero: breadcrumbs, one h1 in two full sentences (the second in the accent), one sentence, one button.
+       CSS sets the h1 in capitals; write it in Title Case. -->
+  <section class="chapter page-hero" data-chapter="ink" id="ch-intro" aria-labelledby="page-title">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
@@ -90,61 +106,50 @@
           <li><span aria-current="page">EDIT Page Name</span></li>
         </ol>
       </nav>
-      <h1 id="page-title">EDIT Page Heading in Title Case</h1>
-      <p class="lede">EDIT one or two sentences that say what this page gives the reader.</p>
+      <h1 id="page-title">EDIT First Sentence in Title Case. <span class="h-two__rest">EDIT Second Sentence in Title Case.</span></h1>
+      <p class="lede">EDIT one sentence that says what this page gives the reader.</p>
       <div class="btn-row">
         <a class="btn btn--primary" href="/contact/">Start a Project</a>
-        <!-- optional second action: <a class="btn btn--secondary" href="/process/">See How We Work</a> -->
       </div>
     </div>
   </section>
 
-  <!-- Standard section: numbered label, h2, optional intro, then content.
-       Number labels only where the page really is a sequence of parts; otherwise drop
-       .section-label__num and keep a plain label, or drop the label entirely. -->
-  <section class="section">
+  <!-- Paper chapter (building): eyebrow, h2, content. The eyebrow number is the chapter's place in the page;
+       its name is a short label (CSS sets it in capitals). -->
+  <section class="chapter" data-chapter="paper" id="ch-1" aria-labelledby="ch-1-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="section-label"><span class="section-label__num">01</span> EDIT label</p>
-        <h2 id="s1-title" data-reveal="wipe">EDIT Section Heading</h2>
-        <p class="section-intro">EDIT optional intro sentence.</p>
+        <p class="eyebrow"><b>//:</b> 01 EDIT Label</p>
+        <h2 id="ch-1-title">EDIT Chapter Heading in Title Case</h2>
+        <p class="lede">EDIT optional intro sentence.</p>
       </header>
-
-      <!-- EDIT: content. Pick components from docs/design-system.md:
-           .index-list, .card-grid + .card, .points, .process-line, .timeline, .faq,
-           .table-scroll + .compare, .form + .field, .prose, .split -->
-      <div class="rail-offset">
-        <p>EDIT content aligned with the heading column on wide screens.</p>
-      </div>
+      <!-- EDIT: content. Components: docs/design-system.md. Cards only for a set of peers; numbering only
+           for a real sequence. A moment, if this chapter has one: data-moment="<id>" on the section
+           (js/moments/; one or two a page). -->
+      <p>EDIT content.</p>
     </div>
   </section>
 
-  <!-- Alternate band: add section--raised to vary rhythm (at most every other section) -->
-  <section class="section section--raised">
+  <!-- Ink chapter (breaking): security, proof. The mark's red appears only in ink chapters. -->
+  <section class="chapter" data-chapter="ink" id="ch-2" aria-labelledby="ch-2-title">
     <div class="wrap">
       <header class="section-head">
-        <p class="section-label"><span class="section-label__num">02</span> EDIT label</p>
-        <h2 id="s2-title" data-reveal="wipe">EDIT Second Section Heading</h2>
+        <p class="eyebrow"><b>//:</b> 02 EDIT Label</p>
+        <h2 id="ch-2-title">EDIT Chapter Heading in Title Case</h2>
       </header>
-      <div class="rail-offset">
-        <p>EDIT content.</p>
-      </div>
+      <p>EDIT content.</p>
     </div>
   </section>
 
-  <!-- CTA band: end every page with it (except legal pages and 404) -->
-  <section class="cta-band">
-    <div class="wrap cta-band__inner">
-      <div class="cta-band__title">
-        <h2 id="cta-title" data-reveal="wipe">Tell Us What You Are Building</h2>
-      </div>
-      <div class="cta-band__body">
-        <p>Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="/contact/">Start a Project</a>
-          <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
-          <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
-        </div>
+  <!-- Close (ink): end every page with it, except legal pages and the 404 -->
+  <section class="chapter" data-chapter="ink" id="ch-close" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 id="cta-title">Tell Us What You Are Building</h2>
+      <p class="lede">Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contact/">Start a Project</a>
+        <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
+        <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
       </div>
     </div>
   </section>

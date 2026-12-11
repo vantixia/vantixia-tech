@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Secure Web App Development in India | Vantixia Technologies</title>
+  <meta name="description" content="Secure web application development from Delhi, India: reviewed increments, automated tests, a CI/CD pipeline and a pre-release pentest by security researchers.">
+  <link rel="canonical" href="https://tech.vantixia.in/services/web-apps/">
+  <link rel="icon" href="/img/vantixia-mark.png" type="image/png">
+  <link rel="apple-touch-icon" href="/img/vantixia-mark.png">
+  <meta name="theme-color" content="#0e0d0b">
+
+  <meta property="og:site_name" content="Vantixia Technologies">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tech.vantixia.in/services/web-apps/">
+  <meta property="og:title" content="Secure Web App Development in India | Vantixia Technologies">
+  <meta property="og:description" content="Secure web application development from Delhi, India: reviewed increments, automated tests, a CI/CD pipeline and a pre-release pentest by security researchers.">
+  <meta property="og:image" content="https://tech.vantixia.in/img/og-generic.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vantixia Technologies wordmark on a dark background, with the address tech.vantixia.in">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Secure Web App Development in India | Vantixia Technologies">
+  <meta name="twitter:description" content="Web apps and dashboards shipped in small, reviewed increments you can see working.">
+  <meta name="twitter:image" content="https://tech.vantixia.in/img/og-generic.png">
+
+  <link rel="preload" href="/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": [
+          "Organization",
+          "ProfessionalService"
+        ],
+        "@id": "https://tech.vantixia.in/#organization",
+        "name": "Vantixia Technologies",
+        "url": "https://tech.vantixia.in/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://tech.vantixia.in/services/web-apps/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://tech.vantixia.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Services",
+            "item": "https://tech.vantixia.in/services/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Web Application Development",
+            "item": "https://tech.vantixia.in/services/web-apps/"
+          }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://tech.vantixia.in/services/web-apps/#webpage",
+        "url": "https://tech.vantixia.in/services/web-apps/",
+        "name": "Secure Web App Development in India | Vantixia Technologies",
+        "about": {
+          "@id": "https://tech.vantixia.in/services/web-apps/#service"
+        },
+        "breadcrumb": {
+          "@id": "https://tech.vantixia.in/services/web-apps/#breadcrumb"
+        },
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://tech.vantixia.in/services/web-apps/#service",
+        "name": "Web Application Development",
+        "serviceType": "Web Application Development",
+        "description": "Secure web application development from Delhi, India: reviewed increments, automated tests, a CI/CD pipeline and a pre-release pentest by security researchers.",
+        "url": "https://tech.vantixia.in/services/web-apps/",
+        "provider": {
+          "@id": "https://tech.vantixia.in/#organization"
+        },
+        "areaServed": "IN"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://tech.vantixia.in/services/web-apps/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can You Take Over an Existing Web App?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. We start with a short review of the code, the deployment and the open issues, so you know what you have before new work begins. Often that review is a security-first audit of the codebase."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How Do We See Progress?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each merged increment lands on staging, where you can use it. We demo at every milestone in the written scope and you can read every pull request."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will You Work in the Web Framework We Already Use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually, yes. If the framework or its version is out of support, or the front end and API are tangled together, we put that in writing with the cost of each option before any new feature work, and you choose."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- header:start -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="site-header__inner wrap">
+    <a class="brand" href="/" aria-label="Vantixia Technologies home">
+      <img class="brand__mark" src="/img/vantixia-mark.webp" alt="" width="157" height="120">
+      <span class="brand__word">VANTIXIA <span>TECHNOLOGIES</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden data-nav-toggle>
+      <span>Menu</span><span class="nav-toggle__icon" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
+      <ul class="site-nav__list">
+        <li><a class="nav-link" href="/services/" aria-current="true">Services</a></li>
+        <li><a class="nav-link" href="/process/">How We Work</a></li>
+        <li><a class="nav-link" href="/engagements/">Engagements</a></li>
+        <li><a class="nav-link" href="/insights/">Insights</a></li>
+        <li><a class="nav-link" href="/about/">About</a></li>
+        <li><a class="nav-link" href="/faq/">FAQ</a></li>
+      </ul>
+      <div class="site-nav__actions">
+        <a class="nav-out link-out" href="https://vantixia.in/" rel="noopener noreferrer">Vantixia Security</a>
+        <a class="btn btn--primary btn--small" href="/contact/">Start a Project</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<!-- header:end -->
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap page-hero__layout">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><span aria-current="page">Web Application Development</span></li>
+        </ol>
+      </nav>
+      <h1 id="page-title">Secure Web Application Development</h1>
+      <div class="page-hero__copy">
+        <p class="lede">Secure web application development, shipped in small, reviewed increments you can see working. Customer-facing web apps, internal tools and dashboards, built in thin slices you can try on staging as they land. Every change is reviewed, tested and deployed by the pipeline.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact/">Start a Project</a>
+          <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
+          <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-label">Deliverables</p>
+        <h2 id="get-title">What You Get From Web Application Development</h2>
+        <p class="section-intro">Concrete outputs you can review, keep and hand to someone else.</p>
+      </header>
+      <div class="card-grid card-grid--3">
+        <article class="card">
+          <h3 class="card__title">Working Application in Your Repository</h3>
+          <p class="card__body">Source code, commit history and pull requests, kept in accounts you control from the first commit.</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Staging Environment</h3>
+          <p class="card__body">Every merged change deployed somewhere you can click through it, before it reaches production.</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Automated Tests</h3>
+          <p class="card__body">Unit and integration tests for the logic, plus end-to-end tests on the journeys that make you money.</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">CI/CD Pipeline</h3>
+          <p class="card__body">Build, test, dependency scan and deploy on every merge. Releases are run by the pipeline, never by hand.</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Accessibility and Performance Checks</h3>
+          <p class="card__body">WCAG 2.2 AA as the target, keyboard and screen reader passes, and Core Web Vitals measured on real pages.</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Handover Documentation</h3>
+          <p class="card__body">How to run, configure, deploy and extend the app, written for the next engineer who opens the repository.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--raised">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-label">Process</p>
+        <h2 id="runs-title">How a Web Application Project Runs</h2>
+      </header>
+      <ol class="points rail-offset" role="list">
+        <li>
+          <h3>Plan the Increment</h3>
+          <p>Work is cut into thin vertical slices: a screen, its API and its data, small enough to finish and review. Acceptance checks are agreed before the slice starts.</p>
+        </li>
+        <li>
+          <h3>Build and Review</h3>
+          <p>Each slice lands through a pull request with an engineering review. Anything touching authentication, payments or data access also gets a security reviewer. Then it goes to staging for you.</p>
+        </li>
+        <li>
+          <h3>Harden and Release</h3>
+          <p>Before launch, researchers from Vantixia Security attack the build. Findings are fixed in code, retested, and the pipeline ships the release.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <header>
+          <p class="section-label">Security</p>
+          <h2 id="security-title">Security Built Into Web Apps</h2>
+          <p class="section-intro">Web apps fail in a handful of well-known ways. We check for each of them as the code is written, not only at the end.</p>
+        </header>
+        <div class="prose">
+          <ul>
+            <li><strong>Access control on the server.</strong> Every route and API call checks who is asking: one user reading another user's records (IDOR) and ordinary users reaching admin functions are both tested.</li>
+            <li><strong>Sessions and CSRF.</strong> Secure, HttpOnly, SameSite cookies, session rotation on login, a logout that really ends the session, and CSRF protection on state-changing requests.</li>
+            <li><strong>Cross-site scripting.</strong> Context-aware output encoding, no raw HTML from users, and a strict Content Security Policy as a second line.</li>
+            <li><strong>Injection and uploads.</strong> Parameterised queries, input validated at the boundary, and uploads checked for type and size and stored outside the web root.</li>
+            <li><strong>Secrets and dependencies.</strong> No keys in the client bundle or the repository; known-vulnerable packages flagged by the pipeline.</li>
+            <li><strong>Abuse limits.</strong> Rate limits on login, signup and password reset, plus security headers and a deliberate CORS policy.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TODO(rajnish): confirm preferred stack -->
+  <section class="section section--raised">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-label">Stack</p>
+        <h2 id="stack-title">Typical Stack, Chosen per Project</h2>
+        <p class="section-intro">The tools we reach for most often. Where you already run a sound stack, we work in yours.</p>
+      </header>
+      <div class="rail-offset">
+        <dl class="facts">
+          <div><dt>Frontend</dt><dd>TypeScript with React or Next.js, or server-rendered HTML where a lighter page is the better answer.</dd></div>
+          <div><dt>Backend</dt><dd>Node.js (TypeScript), Python (Django or FastAPI) or Kotlin, to match your team.</dd></div>
+          <div><dt>Data</dt><dd>PostgreSQL as the default; Redis for caching and queues.</dd></div>
+          <div><dt>Testing</dt><dd>Vitest or Jest for units, Playwright for end-to-end journeys.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-label">Related</p>
+        <h2 id="related-title">Related Services</h2>
+      </header>
+      <ol class="index-list" role="list">
+        <li><a class="index-item" href="/services/apis-backends/">
+          <span class="index-item__num">04</span>
+          <span class="index-item__title">APIs and Backend Systems</span>
+          <span class="index-item__desc">APIs, services and integrations with access control designed in rather than added later.</span>
+        </a></li>
+        <li><a class="index-item" href="/services/qa-automation/">
+          <span class="index-item__num">07</span>
+          <span class="index-item__title">QA and Test Automation</span>
+          <span class="index-item__desc">Unit, integration and end-to-end suites that run on every merge.</span>
+        </a></li>
+        <li><a class="index-item" href="/services/cloud-devops/">
+          <span class="index-item__num">06</span>
+          <span class="index-item__title">Cloud and DevOps</span>
+          <span class="index-item__desc">Repeatable pipelines, infrastructure as code and systems you can watch.</span>
+        </a></li>
+      </ol>
+      <p class="section-foot"><a class="btn btn--text" href="/services/">See all eight services</a></p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-label">Insights</p>
+        <h2 id="reading-title">Further Reading</h2>
+      </header>
+      <ol class="index-list post-list" role="list">
+        <li>
+          <article class="index-item post-item" aria-labelledby="read-threat-modelling-new-web-app">
+            <p class="index-item__num post-item__date"><time datetime="2026-12-10">10 December 2026</time></p>
+            <h3 class="index-item__title post-item__title" id="read-threat-modelling-new-web-app"><a class="post-item__link" href="/insights/threat-modelling-new-web-app/">Threat Modelling a New Web App Before the First Commit</a></h3>
+            <div class="index-item__desc post-item__body">
+              <p>A lightweight threat modelling method for new web apps: assets, trust boundaries, data flows, STRIDE questions, abuse cases, tickets and tests.</p>
+              <p class="post-item__meta">8 min read</p>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <header>
+          <p class="section-label">Questions</p>
+          <h2 id="faq-title" class="faq-teaser__title">Common Questions</h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary class="faq__q">Can You Take Over an Existing Web App?</summary>
+            <div class="faq__answer">
+              <p>Yes. We start with a short review of the code, the deployment and the open issues, so you know what you have before new work begins. Often that review is a security-first audit of the codebase.</p>
+            </div>
+          </details>
+          <details>
+            <summary class="faq__q">How Do We See Progress?</summary>
+            <div class="faq__answer">
+              <p>Each merged increment lands on staging, where you can use it. We demo at every milestone in the written scope and you can read every pull request.</p>
+            </div>
+          </details>
+          <details>
+            <summary class="faq__q">Will You Work in the Web Framework We Already Use?</summary>
+            <div class="faq__answer">
+              <p>Usually, yes. If the framework or its version is out of support, or the front end and API are tangled together, we put that in writing with the cost of each option before any new feature work, and you choose.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-band__inner">
+      <div class="cta-band__title">
+        <h2 id="cta-title">Tell Us What You Are Building</h2>
+      </div>
+      <div class="cta-band__body">
+        <p>Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:info@vantixia.in?subject=Web%20Application%20Development%20enquiry%20(tech.vantixia.in)">Email info@vantixia.in</a>
+          <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
+          <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand" href="/" aria-label="Vantixia Technologies home">
+          <img class="brand__mark" src="/img/vantixia-mark.webp" alt="" width="157" height="120" loading="lazy">
+          <span class="brand__word">VANTIXIA <span>TECHNOLOGIES</span></span>
+        </a>
+        <p class="site-footer__tagline">Engineers build it. Security researchers break it. Then it ships.</p>
+        <p class="site-footer__parent"><a class="link-out" href="https://vantixia.in/" rel="noopener noreferrer">A Vantixia company</a></p>
+      </div>
+      <nav aria-labelledby="footer-services">
+        <p class="site-footer__label" id="footer-services">Services</p>
+        <ul>
+          <li><a href="/services/product-discovery/">Product Discovery and UX Design</a></li>
+          <li><a href="/services/web-apps/">Web Application Development</a></li>
+          <li><a href="/services/mobile-apps/">Mobile App Development</a></li>
+          <li><a href="/services/apis-backends/">APIs and Backend Systems</a></li>
+          <li><a href="/services/ai-llm-integration/">AI and LLM Integration</a></li>
+          <li><a href="/services/cloud-devops/">Cloud and DevOps</a></li>
+          <li><a href="/services/qa-automation/">QA and Test Automation</a></li>
+          <li><a href="/services/secure-code-review/">Secure Code Review and Pre-release Pentest</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-company">
+        <p class="site-footer__label" id="footer-company">Company</p>
+        <ul>
+          <li><a href="/process/">How We Work</a></li>
+          <li><a href="/engagements/">Engagements</a></li>
+          <li><a href="/insights/">Insights</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__contact" role="group" aria-labelledby="footer-contact">
+        <p class="site-footer__label" id="footer-contact">Contact</p>
+        <ul role="list">
+          <li><a href="mailto:info@vantixia.in">info@vantixia.in</a></li>
+          <!-- TODO(rajnish): this cal.com event is the security scoping call; confirm it suits software projects or supply a separate event link. -->
+          <li><a class="link-out" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a scoping call</a></li>
+          <li><a class="link-out" href="https://linkedin.com/company/vantixiasec" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a class="link-out" href="https://x.com/vantixiasec" rel="noopener noreferrer">X</a></li>
+          <li><a class="link-out" href="https://www.youtube.com/@VANTIXIASEC" rel="noopener noreferrer">YouTube</a></li>
+        </ul>
+        <p class="site-footer__where">Based in Delhi, India (IST, UTC+5:30). Overlaps Gulf business hours, AEST mornings and European mornings.</p>
+      </div>
+    </div>
+    <div class="site-footer__base">
+      <p>&copy; <span data-year>2026</span> Vantixia Technologies. All rights reserved.</p>
+      <ul class="site-footer__legal" role="list" aria-label="Legal">
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/security-policy/">Security Policy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>Vantixia Technologies Insights</title>
+    <link>https://tech.vantixia.in/insights/</link>
+    <atom:link href="https://tech.vantixia.in/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Practical writing on building software securely, from Vantixia Technologies.</description>
+    <language>en-gb</language>
+    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Threat Modelling a New Web App Before the First Commit</title>
+      <link>https://tech.vantixia.in/insights/threat-modelling-new-web-app/</link>
+      <guid isPermaLink="true">https://tech.vantixia.in/insights/threat-modelling-new-web-app/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Rajnish Kumar</dc:creator>
+      <description>A lightweight threat modelling method for new web apps: assets, trust boundaries, data flows, STRIDE questions, abuse cases, tickets and tests.</description>
+      <category>threat modelling</category>
+      <category>secure design</category>
+      <category>web applications</category>
+      <category>STRIDE</category>
+    </item>
+    <item>
+      <title>Shipping LLM Features Safely</title>
+      <link>https://tech.vantixia.in/insights/shipping-llm-features-safely/</link>
+      <guid isPermaLink="true">https://tech.vantixia.in/insights/shipping-llm-features-safely/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Rajnish Kumar</dc:creator>
+      <description>Prompt injection, data leakage, unsafe tool calls, output handling and denial-of-wallet: the tests to run before an LLM feature ships.</description>
+      <category>LLM security</category>
+      <category>prompt injection</category>
+      <category>AI engineering</category>
+      <category>OWASP</category>
+    </item>
+    <item>
+      <title>What a Pre-release Security Review Actually Checks</title>
+      <link>https://tech.vantixia.in/insights/pre-release-security-review/</link>
+      <guid isPermaLink="true">https://tech.vantixia.in/insights/pre-release-security-review/</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Rajnish Kumar</dc:creator>
+      <description>The checks we run between feature complete and live: auth, input handling, secrets, dependencies, configuration, logging and triage.</description>
+      <category>security review</category>
+      <category>release readiness</category>
+      <category>secure development</category>
+      <category>checklists</category>
+    </item>
+  </channel>
+</rss>

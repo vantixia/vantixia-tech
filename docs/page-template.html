@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!--
+  PAGE TEMPLATE for tech.vantixia.in
+  How to use:
+    1. Copy this file to <folder>/index.html (for example services/web-apps/index.html).
+    2. Replace every value marked EDIT. Delete these instruction comments when done.
+    3. Leave the header and footer marker pairs empty: run `npm run sync` and the shared
+       header and footer are stamped in, with aria-current set on the matching nav link.
+    4. Read docs/design-system.md for components and class names.
+  Hard rules (BRIEF section 1): no invented clients, numbers, testimonials or people; only
+  Rajnish Kumar is named; British spelling; no em or en dashes anywhere; title-case headings.
+  No inline style="" attributes and no inline <script> (the CSP forbids both); the only allowed
+  <script> in the page body or head is the JSON-LD data block and /js/site.js.
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Keep the CSP identical on every page. The contact page alone appends
+       https://api.emailjs.com to connect-src (plan section 4.8). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <!-- EDIT: unique title (about 50 to 60 characters) and description (about 140 to 160) -->
+  <title>EDIT Page Title | Vantixia Technologies</title>
+  <meta name="description" content="EDIT one or two plain sentences describing this page.">
+  <!-- EDIT: absolute canonical URL with trailing slash -->
+  <link rel="canonical" href="https://tech.vantixia.in/EDIT-path/">
+  <link rel="icon" href="/img/vantixia-mark.png" type="image/png">
+  <link rel="apple-touch-icon" href="/img/vantixia-mark.png">
+  <meta name="theme-color" content="#0e0d0b">
+
+  <meta property="og:site_name" content="Vantixia Technologies">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="website"><!-- use "article" on insight articles -->
+  <meta property="og:url" content="https://tech.vantixia.in/EDIT-path/">
+  <meta property="og:title" content="EDIT Page Title | Vantixia Technologies">
+  <meta property="og:description" content="EDIT same idea as the meta description.">
+  <meta property="og:image" content="https://tech.vantixia.in/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vantixia Technologies: software built by engineers and broken by security researchers before it ships">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="EDIT Page Title | Vantixia Technologies">
+  <meta name="twitter:description" content="EDIT short description.">
+  <meta name="twitter:image" content="https://tech.vantixia.in/img/og-default.png">
+
+  <link rel="preload" href="/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
+
+  <!-- EDIT: JSON-LD for this page. Always include BreadcrumbList on inner pages.
+       Service pages add a "Service" node with provider {"@id": "https://tech.vantixia.in/#organization"};
+       FAQ adds "FAQPage"; articles add "Article" with author Rajnish Kumar
+       ({"@id": "https://vantixia.in/about/#rajnish-kumar"}). -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://tech.vantixia.in/" },
+          { "@type": "ListItem", "position": 2, "name": "EDIT Page Name", "item": "https://tech.vantixia.in/EDIT-path/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- header:start -->
+<!-- header:end -->
+
+<main id="main">
+
+  <!-- Page hero: breadcrumbs, one h1 (title case), lede, optional actions -->
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <!-- add a level for nested pages, e.g. <li><a href="/services/">Services</a></li> -->
+          <li><span aria-current="page">EDIT Page Name</span></li>
+        </ol>
+      </nav>
+      <h1 id="page-title">EDIT Page Heading in Title Case</h1>
+      <p class="lede">EDIT one or two sentences that say what this page gives the reader.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contact/">Start a Project</a>
+        <!-- optional second action: <a class="btn btn--secondary" href="/process/">See How We Work</a> -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Standard section: numbered label, h2, optional intro, then content.
+       Number labels only where the page really is a sequence of parts; otherwise drop
+       .section-label__num and keep a plain label, or drop the label entirely. -->
+  <section class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-label"><span class="section-label__num">01</span> EDIT label</p>
+        <h2 id="s1-title">EDIT Section Heading</h2>
+        <p class="section-intro">EDIT optional intro sentence.</p>
+      </header>
+
+      <!-- EDIT: content. Pick components from docs/design-system.md:
+           .index-list, .card-grid + .card, .points, .process-line, .timeline, .faq,
+           .table-scroll + .compare, .form + .field, .prose, .split -->
+      <div class="rail-offset">
+        <p>EDIT content aligned with the heading column on wide screens.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alternate band: add section--raised to vary rhythm (at most every other section) -->
+  <section class="section section--raised">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-label"><span class="section-label__num">02</span> EDIT label</p>
+        <h2 id="s2-title">EDIT Second Section Heading</h2>
+      </header>
+      <div class="rail-offset">
+        <p>EDIT content.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA band: end every page with it (except legal pages and 404) -->
+  <section class="cta-band">
+    <div class="wrap cta-band__inner">
+      <div class="cta-band__title">
+        <h2 id="cta-title">Tell Us What You Are Building</h2>
+      </div>
+      <div class="cta-band__body">
+        <p>Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact/">Start a Project</a>
+          <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
+          <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- footer:start -->
+<!-- footer:end -->
+</body>
+</html>

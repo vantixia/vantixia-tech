@@ -1,0 +1,20 @@
+{
+  "name": "vantixia-tech",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Static site for tech.vantixia.in. Plain HTML, CSS and JS with no bundler; npm run build copies only the allow-listed public files (scripts/site-files.mjs) into _site/.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "sync": "node scripts/sync-partials.mjs",
+    "sync:check": "node scripts/sync-partials.mjs --check",
+    "lint": "node scripts/lint-site.mjs",
+    "serve": "node scripts/serve.mjs 5173",
+    "shoot": "node scripts/qa-shoot.mjs",
+    "og": "node scripts/og-image.mjs",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2"
+  }
+}

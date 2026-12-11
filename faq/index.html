@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Frequently Asked Questions | Vantixia Technologies</title>
+  <meta name="description" content="Answers on how projects start, timelines, code ownership, stack, security and working with Vantixia Technologies from Delhi across time zones.">
+  <link rel="canonical" href="https://tech.vantixia.in/faq/">
+  <link rel="icon" href="/img/vantixia-mark.png" type="image/png">
+  <link rel="apple-touch-icon" href="/img/vantixia-mark.png">
+  <meta name="theme-color" content="#0e0d0b">
+
+  <meta property="og:site_name" content="Vantixia Technologies">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tech.vantixia.in/faq/">
+  <meta property="og:title" content="Frequently Asked Questions | Vantixia Technologies">
+  <meta property="og:description" content="How projects start, how long they take, who owns the code, which stack we use and how security is handled.">
+  <meta property="og:image" content="https://tech.vantixia.in/img/og-generic.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vantixia Technologies wordmark on a dark background, with the address tech.vantixia.in">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Frequently Asked Questions | Vantixia Technologies">
+  <meta name="twitter:description" content="How projects start, timelines, ownership, stack, security and working together.">
+  <meta name="twitter:image" content="https://tech.vantixia.in/img/og-generic.png">
+
+  <link rel="preload" href="/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://tech.vantixia.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "FAQ",
+            "item": "https://tech.vantixia.in/faq/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://tech.vantixia.in/faq/#faq",
+        "url": "https://tech.vantixia.in/faq/",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How Do We Start?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Email info@vantixia.in with what you are building, or book a scoping call. You get a written scope with milestones and a quote to review before any work begins."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What Does a Scoping Call Cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "What you are building, who uses it, what it has to survive, what already exists and any dates that matter to you. Bring whatever you have: a paragraph, a deck, designs or a repository. We follow up with questions in writing rather than guessing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What Happens After We Agree the Scope?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The work moves through the stages on our How We Work page: design, build, test, secure, release and operate. You see working software at every milestone, and changes to the scope are agreed in writing before the work changes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How Long Does a Project Take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on scope. A focused feature or integration usually takes weeks; a new product or platform usually takes months. The written scope carries the real estimate and the milestones, before you commit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can You Work to a Fixed Launch Date?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tell us the date on the scoping call. We plan the scope around it and say in writing what fits before that date and what does not, so you can decide what to cut rather than find out late."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How Soon Can You Start?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on the scope and on work already in progress. The start date is agreed and written into the scope before you commit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who Owns the Code and IP?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ownership terms are set out in the contract for your engagement, and you can review them before you sign. Work lives in your repositories and accounts from the first commit, so you can see it at every stage."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What Happens to the Code If We Stop Working Together?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It stays where it already is: in your repositories, with its tests, pipeline and documentation. We walk your team through it and hand back any access you gave us."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Another Team Take Over from You?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Scopes, designs, threat models and code are written to be handed over, and nothing in them depends on us staying on the project."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Stack Do You Use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Where you already have a sound stack, we work in it. Where you are starting fresh, we recommend mainstream, well-supported tools your future hires will know, and explain the trade-offs in the scope."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will You Build in Our Existing Stack?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Where your stack is sound, yes. Where it is not, we say so in writing, explain the cost of staying and the cost of moving, and you decide."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should We Build Native or Cross-platform?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cross-platform suits most business apps and keeps one codebase. Native earns its cost when the app leans hard on device features, heavy graphics or platform-specific design. We set out the trade-off for your product in the scope."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How Is Security Handled?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "From the first sketch. We threat model during design, review security-sensitive code as it lands, scan dependencies in the pipeline and pentest the build before release, with help from the offensive security practice at Vantixia."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who Runs the Pre-release Pentest?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Researchers from Vantixia Security, the offensive security practice of Vantixia. Findings come back as reproducible issues, fixed in code and retested before sign-off. The scope states what the pentest covers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can You Review Code We Already Have?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. That is the security-first audit: we review the codebase and its deployment, attack it where it matters and hand back a written report with a prioritised fix plan. Our engineers can then fix what was found."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which Time Zone Do You Work In?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Based in Delhi, India (IST, UTC+5:30). Overlaps Gulf business hours, AEST mornings and European mornings. Demo and call times are agreed in the scope."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How Do We Communicate During a Project?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Through the written scope, demos at every milestone and your shared repository, where you can read every pull request. We agree one channel for day-to-day questions at the start, and decisions are written down there."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will You Sign an NDA?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Send it before the scoping call if you want to share details under it."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- header:start -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="site-header__inner wrap">
+    <a class="brand" href="/" aria-label="Vantixia Technologies home">
+      <img class="brand__mark" src="/img/vantixia-mark.webp" alt="" width="157" height="120">
+      <span class="brand__word">VANTIXIA <span>TECHNOLOGIES</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden data-nav-toggle>
+      <span>Menu</span><span class="nav-toggle__icon" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
+      <ul class="site-nav__list">
+        <li><a class="nav-link" href="/services/">Services</a></li>
+        <li><a class="nav-link" href="/process/">How We Work</a></li>
+        <li><a class="nav-link" href="/engagements/">Engagements</a></li>
+        <li><a class="nav-link" href="/insights/">Insights</a></li>
+        <li><a class="nav-link" href="/about/">About</a></li>
+        <li><a class="nav-link" href="/faq/" aria-current="page">FAQ</a></li>
+      </ul>
+      <div class="site-nav__actions">
+        <a class="nav-out link-out" href="https://vantixia.in/" rel="noopener noreferrer">Vantixia Security</a>
+        <a class="btn btn--primary btn--small" href="/contact/">Start a Project</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<!-- header:end -->
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap page-hero__layout">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><span aria-current="page">FAQ</span></li>
+        </ol>
+      </nav>
+      <h1 id="page-title">Frequently Asked Questions</h1>
+      <div class="page-hero__copy">
+        <p class="lede">What buyers ask before a project starts: how it begins, how long it takes, who owns the work, what we build with and how security fits in. If your question is not here, ask it on a scoping call.</p>
+        <nav class="btn-row" aria-label="Question groups">
+          <a class="btn btn--text" href="#process">Process</a>
+          <a class="btn btn--text" href="#timelines">Timelines</a>
+          <a class="btn btn--text" href="#ownership">Ownership</a>
+          <a class="btn btn--text" href="#stack">Stack</a>
+          <a class="btn btn--text" href="#security">Security</a>
+          <a class="btn btn--text" href="#working-together">Working Together</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="split faq-group">
+        <header>
+          <p class="section-label">Process</p>
+          <h2 id="process-title">Getting Started</h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary class="faq__q">How Do We Start?</summary>
+            <div class="faq__answer">
+              <p>Email <a href="mailto:info@vantixia.in">info@vantixia.in</a> with what you are building, or book a scoping call. You get a written scope with milestones and a quote to review before any work begins.</p>
+            </div>
+          </details>
+          <details>
+            <summary class="faq__q">What Does a Scoping Call Cover?</summary>
+            <div class="faq__answer">
+              <p>What you are building, who uses it, what it has to survive, what already exists and any dates that matter to you. Bring whatever you have: a paragraph, a deck, designs or a repository. We follow up with questions in writing rather than guessing.</p>
+            </div>
+          </details>
+          <details>
+            <summary class="faq__q">What Happens After We Agree the Scope?</summary>
+            <div class="faq__answer">
+              <p>The work moves through the stages on our <a href="/process/">How We Work</a> page: design, build, test, secure, release and operate. You see working software at every milestone, and changes to the scope are agreed in writing before the work changes.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="timelines" aria-labelledby="timelines-title">
+    <div class="wrap">
+      <div class="split faq-group">
+        <header>
+          <p class="section-label">Timelines</p>
+          <h2 id="timelines-title">How Long Things Take</h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary class="faq__q">How Long Does a Project Take?</summary>
+            <div class="faq__answer">
+              <p>It depends on scope. A focused feature or integration usually takes weeks; a new product or platform usually takes months. The written scope carries the real estimate and the milestones, before you commit.</p>
+            </div>
+          </details>
+          <details>
+            <summary class="faq__q">Can You Work to a Fixed Launch Date?</summary>
+            <div class="faq__answer">
+              <p>Tell us the date on the scoping call. We plan the scope around it and say in writing what fits before that date and what does not, so you can decide what to cut rather than find out late.</p>
+            </div>
+          </details>
+          <details>
+            <summary class="faq__q">How Soon Can You Start?</summary>
+            <div class="faq__answer">
+              <p>It depends on the scope and on work already in progress. The start date is agreed and written into the scope before you commit.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TODO(rajnish): confirm IP terms. The ownership answers below defer to the contract on purpose; replace them once your contract template is settled. -->
+  <section class="section section--tight" id="ownership" aria-labelledby="ownership-title">
+    <div class="wrap">
+      <div class="split faq-group">
+        <header>
+          <p class="section-label">Ownership</p>
+          <h2 id="ownership-title">Code, IP and Handover</h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary class="faq__q">Who Owns the Code and IP?</summary>
+            <div class="faq__answer">
+              <p>Ownership terms are set out in the contract for your engagement, and you can review them before you sign. Work lives in your repositories and accounts from the first commit, so you can see it at every stage.</p>
+            </div>
+          </details>
+          <details>
+            <summary class="faq__q">What Happens to the Code If We Stop Working Together?</summary>
+            <div class="faq__answer">
+              <p>It stays where it already is: in your repositories, with its tests, pipeline and documentation. We walk your team through it and hand back any access you gave us.</p>
+            </div>
+          </details>
+          <details>
+            <summary class="faq__q">Can Another Team Take Over from You?</summary>
+            <div class="faq__answer">
+              <p>Yes. Scopes, designs, threat models and code are written to be handed over, and nothing in them depends on us staying on the project.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TODO(rajnish): name your preferred languages and frameworks if you want them listed here. -->
+  <section class="section section--tight" id="stack" aria-labelledby="stack-title">
+    <div class="wrap">
+      <div class="split faq-group">
+        <header>
+          <p class="section-label">Stack</p>
+          <h2 id="stack-title">What We Build With</h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary class="faq__q">Which Stack Do You Use?</summary>
+            <div class="faq__answer">
+              <p>Where you already have a sound stack, we work in it. Where you are starting fresh, we recommend mainstream, well-supported tools your future hires will know, and explain the trade-offs in the scope.</p>
+            </div>
+          </details>
+          <details>
+            <summary class="faq__q">Will You Build in Our Existing Stack?</summary>
+            <div class="faq__answer">
+              <p>Where your stack is sound, yes. Where it is not, we say so in writing, explain the cost of staying and the cost of moving, and you decide.</p>
+            </div>
+          </details>
+          <details>
+            <summary class="faq__q">Should We Build Native or Cross-platform?</summary>
+            <div class="faq__answer">
+              <p>Cross-platform suits most business apps and keeps one codebase. Native earns its cost when the app leans hard on device features, heavy graphics or platform-specific design. We set out the trade-off for your product in the scope. See <a href="/services/mobile-apps/">Mobile App Development</a>.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="security" aria-labelledby="security-title">
+    <div class="wrap">
+      <div class="split faq-group">
+        <header>
+          <p class="section-label">Security</p>
+          <h2 id="security-title">How Security Fits In</h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary class="faq__q">How Is Security Handled?</summary>
+            <div class="faq__answer">
+              <p>From the first sketch. We threat model during design, review security-sensitive code as it lands, scan dependencies in the pipeline and pentest the build before release, with help from the offensive security practice at Vantixia.</p>
+            </div>
+          </details>
+          <details>
+            <summary class="faq__q">Who Runs the Pre-release Pentest?</summary>
+            <div class="faq__answer">
+              <p>Researchers from <a class="link-out" href="https://vantixia.in/" rel="noopener noreferrer">Vantixia Security</a>, the offensive security practice of Vantixia. Findings come back as reproducible issues, fixed in code and retested before sign-off. The scope states what the pentest covers.</p>
+            </div>
+          </details>
+          <details>
+            <summary class="faq__q">Can You Review Code We Already Have?</summary>
+            <div class="faq__answer">
+              <p>Yes. That is the <a href="/engagements/#security-first-audit">security-first audit</a>: we review the codebase and its deployment, attack it where it matters and hand back a written report with a prioritised fix plan. Our engineers can then fix what was found.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="working-together" aria-labelledby="working-title">
+    <div class="wrap">
+      <div class="split faq-group">
+        <header>
+          <p class="section-label">Working together</p>
+          <h2 id="working-title">Time Zones, Communication and NDAs</h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary class="faq__q">Which Time Zone Do You Work In?</summary>
+            <div class="faq__answer">
+              <p>Based in Delhi, India (IST, UTC+5:30). Overlaps Gulf business hours, AEST mornings and European mornings. Demo and call times are agreed in the scope.</p>
+            </div>
+          </details>
+          <details>
+            <summary class="faq__q">How Do We Communicate During a Project?</summary>
+            <div class="faq__answer">
+              <p>Through the written scope, demos at every milestone and your shared repository, where you can read every pull request. We agree one channel for day-to-day questions at the start, and decisions are written down there.</p>
+            </div>
+          </details>
+          <!-- TODO(rajnish): confirm you sign client NDAs before scoping calls. -->
+          <details>
+            <summary class="faq__q">Will You Sign an NDA?</summary>
+            <div class="faq__answer">
+              <p>Yes. Send it before the scoping call if you want to share details under it.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-band__inner">
+      <div class="cta-band__title">
+        <h2 id="cta-title">Ask Us Directly</h2>
+      </div>
+      <div class="cta-band__body">
+        <p>If your question is about your own project, the quickest answer is a short email or a scoping call.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:info@vantixia.in?subject=Question%20from%20tech.vantixia.in">Email info@vantixia.in</a>
+          <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
+          <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand" href="/" aria-label="Vantixia Technologies home">
+          <img class="brand__mark" src="/img/vantixia-mark.webp" alt="" width="157" height="120" loading="lazy">
+          <span class="brand__word">VANTIXIA <span>TECHNOLOGIES</span></span>
+        </a>
+        <p class="site-footer__tagline">Engineers build it. Security researchers break it. Then it ships.</p>
+        <p class="site-footer__parent"><a class="link-out" href="https://vantixia.in/" rel="noopener noreferrer">A Vantixia company</a></p>
+      </div>
+      <nav aria-labelledby="footer-services">
+        <p class="site-footer__label" id="footer-services">Services</p>
+        <ul>
+          <li><a href="/services/product-discovery/">Product Discovery and UX Design</a></li>
+          <li><a href="/services/web-apps/">Web Application Development</a></li>
+          <li><a href="/services/mobile-apps/">Mobile App Development</a></li>
+          <li><a href="/services/apis-backends/">APIs and Backend Systems</a></li>
+          <li><a href="/services/ai-llm-integration/">AI and LLM Integration</a></li>
+          <li><a href="/services/cloud-devops/">Cloud and DevOps</a></li>
+          <li><a href="/services/qa-automation/">QA and Test Automation</a></li>
+          <li><a href="/services/secure-code-review/">Secure Code Review and Pre-release Pentest</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-company">
+        <p class="site-footer__label" id="footer-company">Company</p>
+        <ul>
+          <li><a href="/process/">How We Work</a></li>
+          <li><a href="/engagements/">Engagements</a></li>
+          <li><a href="/insights/">Insights</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__contact" role="group" aria-labelledby="footer-contact">
+        <p class="site-footer__label" id="footer-contact">Contact</p>
+        <ul role="list">
+          <li><a href="mailto:info@vantixia.in">info@vantixia.in</a></li>
+          <!-- TODO(rajnish): this cal.com event is the security scoping call; confirm it suits software projects or supply a separate event link. -->
+          <li><a class="link-out" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a scoping call</a></li>
+          <li><a class="link-out" href="https://linkedin.com/company/vantixiasec" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a class="link-out" href="https://x.com/vantixiasec" rel="noopener noreferrer">X</a></li>
+          <li><a class="link-out" href="https://www.youtube.com/@VANTIXIASEC" rel="noopener noreferrer">YouTube</a></li>
+        </ul>
+        <p class="site-footer__where">Based in Delhi, India (IST, UTC+5:30). Overlaps Gulf business hours, AEST mornings and European mornings.</p>
+      </div>
+    </div>
+    <div class="site-footer__base">
+      <p>&copy; <span data-year>2026</span> Vantixia Technologies. All rights reserved.</p>
+      <ul class="site-footer__legal" role="list" aria-label="Legal">
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/security-policy/">Security Policy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

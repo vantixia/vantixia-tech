@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Insights: Building Software Securely | Vantixia Technologies</title>
+  <meta name="description" content="Practical writing on building software securely: threat modelling, shipping LLM features safely and what a pre-release security review checks.">
+  <link rel="canonical" href="https://tech.vantixia.in/insights/">
+  <link rel="icon" href="/img/vantixia-mark.png" type="image/png">
+  <link rel="apple-touch-icon" href="/img/vantixia-mark.png">
+  <meta name="theme-color" content="#0e0d0b">
+  <link rel="alternate" type="application/rss+xml" title="Vantixia Technologies Insights" href="https://tech.vantixia.in/feed.xml">
+
+  <meta property="og:site_name" content="Vantixia Technologies">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tech.vantixia.in/insights/">
+  <meta property="og:title" content="Insights: Building Software Securely | Vantixia Technologies">
+  <meta property="og:description" content="Practical writing on building software securely: threat modelling, shipping LLM features safely and what a pre-release security review checks.">
+  <meta property="og:image" content="https://tech.vantixia.in/img/og-generic.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vantixia Technologies wordmark on a dark background, with the address tech.vantixia.in">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Insights: Building Software Securely | Vantixia Technologies">
+  <meta name="twitter:description" content="Practical writing on building software securely: threat modelling, shipping LLM features safely and what a pre-release security review checks.">
+  <meta name="twitter:image" content="https://tech.vantixia.in/img/og-generic.png">
+
+  <link rel="preload" href="/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": [
+          "Organization",
+          "ProfessionalService"
+        ],
+        "@id": "https://tech.vantixia.in/#organization",
+        "name": "Vantixia Technologies",
+        "url": "https://tech.vantixia.in/"
+      },
+      {
+        "@type": "Blog",
+        "@id": "https://tech.vantixia.in/insights/#blog",
+        "url": "https://tech.vantixia.in/insights/",
+        "name": "Vantixia Technologies Insights",
+        "description": "Practical writing on building software securely: threat modelling, shipping LLM features safely and what a pre-release security review checks.",
+        "inLanguage": "en-GB",
+        "publisher": {
+          "@id": "https://tech.vantixia.in/#organization"
+        },
+        "blogPost": [
+          {
+            "@type": "BlogPosting",
+            "@id": "https://tech.vantixia.in/insights/threat-modelling-new-web-app/#article",
+            "headline": "Threat Modelling a New Web App Before the First Commit",
+            "url": "https://tech.vantixia.in/insights/threat-modelling-new-web-app/",
+            "datePublished": "2026-12-10",
+            "author": {
+              "@id": "https://vantixia.in/about/#rajnish-kumar",
+              "name": "Rajnish Kumar"
+            }
+          },
+          {
+            "@type": "BlogPosting",
+            "@id": "https://tech.vantixia.in/insights/shipping-llm-features-safely/#article",
+            "headline": "Shipping LLM Features Safely",
+            "url": "https://tech.vantixia.in/insights/shipping-llm-features-safely/",
+            "datePublished": "2026-12-10",
+            "author": {
+              "@id": "https://vantixia.in/about/#rajnish-kumar",
+              "name": "Rajnish Kumar"
+            }
+          },
+          {
+            "@type": "BlogPosting",
+            "@id": "https://tech.vantixia.in/insights/pre-release-security-review/#article",
+            "headline": "What a Pre-release Security Review Actually Checks",
+            "url": "https://tech.vantixia.in/insights/pre-release-security-review/",
+            "datePublished": "2026-12-10",
+            "author": {
+              "@id": "https://vantixia.in/about/#rajnish-kumar",
+              "name": "Rajnish Kumar"
+            }
+          }
+        ],
+        "breadcrumb": {
+          "@id": "https://tech.vantixia.in/insights/#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://tech.vantixia.in/insights/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://tech.vantixia.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Insights",
+            "item": "https://tech.vantixia.in/insights/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- header:start -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="site-header__inner wrap">
+    <a class="brand" href="/" aria-label="Vantixia Technologies home">
+      <img class="brand__mark" src="/img/vantixia-mark.webp" alt="" width="157" height="120">
+      <span class="brand__word">VANTIXIA <span>TECHNOLOGIES</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden data-nav-toggle>
+      <span>Menu</span><span class="nav-toggle__icon" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
+      <ul class="site-nav__list">
+        <li><a class="nav-link" href="/services/">Services</a></li>
+        <li><a class="nav-link" href="/process/">How We Work</a></li>
+        <li><a class="nav-link" href="/engagements/">Engagements</a></li>
+        <li><a class="nav-link" href="/insights/" aria-current="page">Insights</a></li>
+        <li><a class="nav-link" href="/about/">About</a></li>
+        <li><a class="nav-link" href="/faq/">FAQ</a></li>
+      </ul>
+      <div class="site-nav__actions">
+        <a class="nav-out link-out" href="https://vantixia.in/" rel="noopener noreferrer">Vantixia Security</a>
+        <a class="btn btn--primary btn--small" href="/contact/">Start a Project</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<!-- header:end -->
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><span aria-current="page">Insights</span></li>
+        </ol>
+      </nav>
+      <h1 id="page-title">Insights</h1>
+      <p class="lede">Working notes from building software next to a security practice. Each piece is a method you can use on your own project, written by Rajnish Kumar.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <ol class="index-list post-list" role="list" data-reveal="rule">
+        <li>
+          <article class="index-item post-item" aria-labelledby="post-threat-modelling-new-web-app">
+            <p class="index-item__num post-item__date"><time datetime="2026-12-10">10 December 2026</time></p>
+            <h2 class="index-item__title post-item__title" id="post-threat-modelling-new-web-app"><a class="post-item__link" href="/insights/threat-modelling-new-web-app/">Threat Modelling a New Web App Before the First Commit</a></h2>
+            <div class="index-item__desc post-item__body">
+              <p>A lightweight threat modelling method for new web apps: assets, trust boundaries, data flows, STRIDE questions, abuse cases, tickets and tests.</p>
+              <p class="post-item__meta">8 min read</p>
+              <ul class="post-item__tags" role="list" aria-label="Topics">
+                <li>threat modelling</li>
+                <li>secure design</li>
+                <li>web applications</li>
+                <li>STRIDE</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="index-item post-item" aria-labelledby="post-shipping-llm-features-safely">
+            <p class="index-item__num post-item__date"><time datetime="2026-12-10">10 December 2026</time></p>
+            <h2 class="index-item__title post-item__title" id="post-shipping-llm-features-safely"><a class="post-item__link" href="/insights/shipping-llm-features-safely/">Shipping LLM Features Safely</a></h2>
+            <div class="index-item__desc post-item__body">
+              <p>Prompt injection, data leakage, unsafe tool calls, output handling and denial-of-wallet: the tests to run before an LLM feature ships.</p>
+              <p class="post-item__meta">9 min read</p>
+              <ul class="post-item__tags" role="list" aria-label="Topics">
+                <li>LLM security</li>
+                <li>prompt injection</li>
+                <li>AI engineering</li>
+                <li>OWASP</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="index-item post-item" aria-labelledby="post-pre-release-security-review">
+            <p class="index-item__num post-item__date"><time datetime="2026-12-10">10 December 2026</time></p>
+            <h2 class="index-item__title post-item__title" id="post-pre-release-security-review"><a class="post-item__link" href="/insights/pre-release-security-review/">What a Pre-release Security Review Actually Checks</a></h2>
+            <div class="index-item__desc post-item__body">
+              <p>The checks we run between feature complete and live: auth, input handling, secrets, dependencies, configuration, logging and triage.</p>
+              <p class="post-item__meta">8 min read</p>
+              <ul class="post-item__tags" role="list" aria-label="Topics">
+                <li>security review</li>
+                <li>release readiness</li>
+                <li>secure development</li>
+                <li>checklists</li>
+              </ul>
+            </div>
+          </article>
+        </li>
+      </ol>
+      <p class="section-foot"><a class="link-out post-feed" href="/feed.xml">Subscribe with RSS</a></p>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-band__inner">
+      <div class="cta-band__title">
+        <h2 id="cta-title">Tell Us What You Are Building</h2>
+      </div>
+      <div class="cta-band__body">
+        <p>Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact/">Start a Project</a>
+          <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
+          <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand" href="/" aria-label="Vantixia Technologies home">
+          <img class="brand__mark" src="/img/vantixia-mark.webp" alt="" width="157" height="120" loading="lazy">
+          <span class="brand__word">VANTIXIA <span>TECHNOLOGIES</span></span>
+        </a>
+        <p class="site-footer__tagline">Engineers build it. Security researchers break it. Then it ships.</p>
+        <p class="site-footer__parent"><a class="link-out" href="https://vantixia.in/" rel="noopener noreferrer">A Vantixia company</a></p>
+      </div>
+      <nav aria-labelledby="footer-services">
+        <p class="site-footer__label" id="footer-services">Services</p>
+        <ul>
+          <li><a href="/services/product-discovery/">Product Discovery and UX Design</a></li>
+          <li><a href="/services/web-apps/">Web Application Development</a></li>
+          <li><a href="/services/mobile-apps/">Mobile App Development</a></li>
+          <li><a href="/services/apis-backends/">APIs and Backend Systems</a></li>
+          <li><a href="/services/ai-llm-integration/">AI and LLM Integration</a></li>
+          <li><a href="/services/cloud-devops/">Cloud and DevOps</a></li>
+          <li><a href="/services/qa-automation/">QA and Test Automation</a></li>
+          <li><a href="/services/secure-code-review/">Secure Code Review and Pre-release Pentest</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-company">
+        <p class="site-footer__label" id="footer-company">Company</p>
+        <ul>
+          <li><a href="/process/">How We Work</a></li>
+          <li><a href="/engagements/">Engagements</a></li>
+          <li><a href="/insights/">Insights</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__contact" role="group" aria-labelledby="footer-contact">
+        <p class="site-footer__label" id="footer-contact">Contact</p>
+        <ul role="list">
+          <li><a href="mailto:info@vantixia.in">info@vantixia.in</a></li>
+          <!-- TODO(rajnish): this cal.com event is the security scoping call; confirm it suits software projects or supply a separate event link. -->
+          <li><a class="link-out" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a scoping call</a></li>
+          <li><a class="link-out" href="https://linkedin.com/company/vantixiasec" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a class="link-out" href="https://x.com/vantixiasec" rel="noopener noreferrer">X</a></li>
+          <li><a class="link-out" href="https://www.youtube.com/@VANTIXIASEC" rel="noopener noreferrer">YouTube</a></li>
+        </ul>
+        <p class="site-footer__where">Based in Delhi, India (IST, UTC+5:30). Overlaps Gulf business hours, AEST mornings and European mornings.</p>
+      </div>
+    </div>
+    <div class="site-footer__base">
+      <p>&copy; <span data-year>2026</span> Vantixia Technologies. All rights reserved.</p>
+      <ul class="site-footer__legal" role="list" aria-label="Legal">
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/security-policy/">Security Policy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

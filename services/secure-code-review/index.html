@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Pre-release Penetration Testing | Vantixia Technologies</title>
+  <meta name="description" content="Pre-release penetration testing and manual code review before launch: reproducible findings, a prioritised fix plan and a retest, with engineers on hand to fix.">
+  <link rel="canonical" href="https://tech.vantixia.in/services/secure-code-review/">
+  <link rel="icon" href="/img/vantixia-mark.png" type="image/png">
+  <link rel="apple-touch-icon" href="/img/vantixia-mark.png">
+  <meta name="theme-color" content="#0e0d0b">
+
+  <meta property="og:site_name" content="Vantixia Technologies">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tech.vantixia.in/services/secure-code-review/">
+  <meta property="og:title" content="Pre-release Penetration Testing | Vantixia Technologies">
+  <meta property="og:description" content="Pre-release penetration testing and manual code review before launch: reproducible findings, a prioritised fix plan and a retest, with engineers on hand to fix.">
+  <meta property="og:image" content="https://tech.vantixia.in/img/og-generic.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vantixia Technologies wordmark on a dark background, with the address tech.vantixia.in">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pre-release Penetration Testing | Vantixia Technologies">
+  <meta name="twitter:description" content="Your existing code reviewed and attacked before it goes live, with a written fix plan.">
+  <meta name="twitter:image" content="https://tech.vantixia.in/img/og-generic.png">
+
+  <link rel="preload" href="/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": [
+          "Organization",
+          "ProfessionalService"
+        ],
+        "@id": "https://tech.vantixia.in/#organization",
+        "name": "Vantixia Technologies",
+        "url": "https://tech.vantixia.in/"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://tech.vantixia.in/services/secure-code-review/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://tech.vantixia.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Services",
+            "item": "https://tech.vantixia.in/services/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Secure Code Review and Pre-release Pentest",
+            "item": "https://tech.vantixia.in/services/secure-code-review/"
+          }
+        ]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://tech.vantixia.in/services/secure-code-review/#webpage",
+        "url": "https://tech.vantixia.in/services/secure-code-review/",
+        "name": "Pre-release Penetration Testing | Vantixia Technologies",
+        "about": {
+          "@id": "https://tech.vantixia.in/services/secure-code-review/#service"
+        },
+        "breadcrumb": {
+          "@id": "https://tech.vantixia.in/services/secure-code-review/#breadcrumb"
+        },
+        "inLanguage": "en-GB"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://tech.vantixia.in/services/secure-code-review/#service",
+        "name": "Secure Code Review and Pre-release Pentest",
+        "serviceType": "Pre-release Penetration Testing",
+        "description": "Pre-release penetration testing and manual code review before launch: reproducible findings, a prioritised fix plan and a retest, with engineers on hand to fix.",
+        "url": "https://tech.vantixia.in/services/secure-code-review/",
+        "provider": {
+          "@id": "https://tech.vantixia.in/#organization"
+        },
+        "areaServed": "IN"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://tech.vantixia.in/services/secure-code-review/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How Does This Differ from Vantixia Security's Services?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is the same practice applied to software we build, or software you are about to ship, with engineers on hand to fix what is found. For standalone security testing without development work, Vantixia Security's own services pages go deeper."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do We Have to Share Our Source Code?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For code review, yes: read-only access to the repositories in scope. A pentest can run without source code, but reviewing the code alongside the running build finds more in the same time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can You Fix What You Find?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Our engineers can make the fixes in your repository through pull requests, and each fix is retested before the finding is closed."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- header:start -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="site-header__inner wrap">
+    <a class="brand" href="/" aria-label="Vantixia Technologies home">
+      <img class="brand__mark" src="/img/vantixia-mark.webp" alt="" width="157" height="120">
+      <span class="brand__word">VANTIXIA <span>TECHNOLOGIES</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden data-nav-toggle>
+      <span>Menu</span><span class="nav-toggle__icon" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
+      <ul class="site-nav__list">
+        <li><a class="nav-link" href="/services/" aria-current="true">Services</a></li>
+        <li><a class="nav-link" href="/process/">How We Work</a></li>
+        <li><a class="nav-link" href="/engagements/">Engagements</a></li>
+        <li><a class="nav-link" href="/insights/">Insights</a></li>
+        <li><a class="nav-link" href="/about/">About</a></li>
+        <li><a class="nav-link" href="/faq/">FAQ</a></li>
+      </ul>
+      <div class="site-nav__actions">
+        <a class="nav-out link-out" href="https://vantixia.in/" rel="noopener noreferrer">Vantixia Security</a>
+        <a class="btn btn--primary btn--small" href="/contact/">Start a Project</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<!-- header:end -->
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap page-hero__layout">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><span aria-current="page">Secure Code Review and Pre-release Pentest</span></li>
+        </ol>
+      </nav>
+      <h1 id="page-title">Secure Code Review and Pre-release Pentest</h1>
+      <div class="page-hero__copy">
+        <p class="lede">Your existing code reviewed and attacked before it goes live, with a written fix plan. Manual review of the code paths attackers care about, plus a penetration test of the running build, before release. Every finding comes with reproduction steps, the affected code and a fix, and our engineers can make the fix with you.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact/">Start a Project</a>
+          <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
+          <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-label">Before Launch</p>
+        <h2 id="pentest-title">Pre-release Penetration Testing for Software You Are About to Ship</h2>
+        <p class="section-intro">The weeks between feature complete and launch are the cheapest time to find what an attacker would. We review the code, attack the running build and stay to help fix what turns up, so launch day brings a retested report rather than an open list.</p>
+      </header>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-label">Deliverables</p>
+        <h2 id="get-title">What You Get From a Pre-release Pentest</h2>
+        <p class="section-intro">Concrete outputs you can review, keep and hand to someone else.</p>
+      </header>
+      <div class="card-grid card-grid--3">
+        <article class="card">
+          <h3 class="card__title">Scoping Note</h3>
+          <p class="card__body">Components in scope, environments, test accounts and rules of engagement, agreed before testing starts.</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Manual Code Review</h3>
+          <p class="card__body">Authentication, authorisation, payments, file handling and data access read line by line, beyond what scanners report.</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Pre-release Pentest</h3>
+          <p class="card__body">The running build attacked as scoped: web, API, mobile or LLM features.</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Written Report</h3>
+          <p class="card__body">Each finding with severity, reproduction steps, the affected code and a recommended fix.</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Prioritised Fix Plan</h3>
+          <p class="card__body">What to fix before release, what can wait, and why. Our engineers can make the fixes with you.</p>
+        </article>
+        <article class="card">
+          <h3 class="card__title">Retest</h3>
+          <p class="card__body">Fixes are tested again and the status of each finding is recorded in the report.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--raised">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-label">Process</p>
+        <h2 id="runs-title">How a Pre-release Pentest Runs</h2>
+      </header>
+      <ol class="points rail-offset" role="list">
+        <li>
+          <h3>Scope</h3>
+          <p>We agree what is in scope, read the architecture and sketch a threat model, so testing time goes where the risk is.</p>
+        </li>
+        <li>
+          <h3>Review and Attack</h3>
+          <p>Code review and live testing run side by side: a suspicious line in the code becomes a test against the build. Critical issues are reported as soon as they are confirmed, not held for the report.</p>
+        </li>
+        <li>
+          <h3>Report, Fix, Retest</h3>
+          <p>You get the written report and fix plan. Fixes are made, by your team or ours, then retested before sign-off.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <header>
+          <p class="section-label">Delivery</p>
+          <h2 id="security-title">From Finding to Fixed Before Release</h2>
+          <p class="section-intro">A report only helps once its findings are closed. This is how each one travels from the report to a retested release, with engineers on the same team as the testers.</p>
+          <p class="section-foot-link"><a class="link-out" href="https://vantixia.in/research/" rel="noopener noreferrer">Read the CVE write-ups on vantixia.in</a></p>
+        </header>
+        <div class="prose">
+          <ul>
+            <li><strong>Scoped to the release.</strong> Testing covers the components, environments and accounts that change in this release, written into the scoping note before anyone starts.</li>
+            <li><strong>Fixed in a pull request.</strong> Each finding is fixed in your repository through a pull request that names it, made by your engineers or ours, so every change can be traced back to its finding.</li>
+            <li><strong>Retested before sign-off.</strong> A fix counts once it has been tried again against the build. The report records where each finding stands.</li>
+            <li><strong>Handed over in writing.</strong> The report, the fix plan and the retest results stay with you for the next release and for anyone who later asks how the software was tested.</li>
+            <li><strong>Bug classes in scope.</strong> Authentication, authorisation, injection, file handling, business logic, secrets and configuration: the same classes behind the founder's seven published CVEs. <a href="https://vantixia.in/services/secure-code-review/" rel="noopener noreferrer">Vantixia Security's secure code review page</a> sets out the method in depth.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="split">
+        <header>
+          <p class="section-label">Vantixia Security</p>
+          <h2 id="deeper-title">Need Deeper Security Testing?</h2>
+        </header>
+        <div>
+          <p class="lede">For security work on its own, without development attached, Vantixia Security runs dedicated engagements with their own scoping and reporting.</p>
+          <p class="section-foot-link"><a class="link-out" href="https://vantixia.in/services/secure-code-review/" rel="noopener noreferrer">Secure code review at Vantixia Security</a></p>
+          <p class="section-foot-link"><a class="link-out" href="https://vantixia.in/services/web-app-pentest/" rel="noopener noreferrer">Web application and API pentest at Vantixia Security</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TODO(rajnish): confirm preferred stack -->
+  <section class="section section--raised">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-label">Stack</p>
+        <h2 id="stack-title">Typical Stack, Chosen per Project</h2>
+        <p class="section-intro">The tools we reach for most often. Where you already run a sound stack, we work in yours.</p>
+      </header>
+      <div class="rail-offset">
+        <dl class="facts">
+          <div><dt>Languages reviewed</dt><dd>JavaScript and TypeScript, Python, Java and Kotlin, PHP and Go.</dd></div>
+          <div><dt>Static analysis</dt><dd>Semgrep and CodeQL as a starting point for manual review, never a substitute for it.</dd></div>
+          <div><dt>Dynamic testing</dt><dd>Burp Suite and OWASP ZAP, plus purpose-written scripts for logic and race conditions.</dd></div>
+          <div><dt>Supply chain</dt><dd>OSV-Scanner or Trivy for dependencies; gitleaks for secrets in history.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-label">Related</p>
+        <h2 id="related-title">Related Services</h2>
+      </header>
+      <ol class="index-list" role="list">
+        <li><a class="index-item" href="/services/web-apps/">
+          <span class="index-item__num">02</span>
+          <span class="index-item__title">Web Application Development</span>
+          <span class="index-item__desc">Web apps and dashboards shipped in small, reviewed increments you can see working.</span>
+        </a></li>
+        <li><a class="index-item" href="/services/apis-backends/">
+          <span class="index-item__num">04</span>
+          <span class="index-item__title">APIs and Backend Systems</span>
+          <span class="index-item__desc">APIs, services and integrations with access control designed in rather than added later.</span>
+        </a></li>
+        <li><a class="index-item" href="/services/ai-llm-integration/">
+          <span class="index-item__num">05</span>
+          <span class="index-item__title">AI and LLM Integration</span>
+          <span class="index-item__desc">LLM features with guardrails, tested for prompt injection and data leakage before release.</span>
+        </a></li>
+      </ol>
+      <p class="section-foot"><a class="btn btn--text" href="/services/">See all eight services</a></p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-label">Insights</p>
+        <h2 id="reading-title">Further Reading</h2>
+      </header>
+      <ol class="index-list post-list" role="list">
+        <li>
+          <article class="index-item post-item" aria-labelledby="read-pre-release-security-review">
+            <p class="index-item__num post-item__date"><time datetime="2026-12-10">10 December 2026</time></p>
+            <h3 class="index-item__title post-item__title" id="read-pre-release-security-review"><a class="post-item__link" href="/insights/pre-release-security-review/">What a Pre-release Security Review Actually Checks</a></h3>
+            <div class="index-item__desc post-item__body">
+              <p>The checks we run between feature complete and live: auth, input handling, secrets, dependencies, configuration, logging and triage.</p>
+              <p class="post-item__meta">8 min read</p>
+            </div>
+          </article>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="split">
+        <header>
+          <p class="section-label">Questions</p>
+          <h2 id="faq-title" class="faq-teaser__title">Common Questions</h2>
+        </header>
+        <div class="faq">
+          <details>
+            <summary class="faq__q">How Does This Differ from Vantixia Security's Services?</summary>
+            <div class="faq__answer">
+              <p>It is the same practice applied to software we build, or software you are about to ship, with engineers on hand to fix what is found. For standalone security testing without development work, Vantixia Security's own services pages go deeper.</p>
+            </div>
+          </details>
+          <details>
+            <summary class="faq__q">Do We Have to Share Our Source Code?</summary>
+            <div class="faq__answer">
+              <p>For code review, yes: read-only access to the repositories in scope. A pentest can run without source code, but reviewing the code alongside the running build finds more in the same time.</p>
+            </div>
+          </details>
+          <details>
+            <summary class="faq__q">Can You Fix What You Find?</summary>
+            <div class="faq__answer">
+              <p>Yes. Our engineers can make the fixes in your repository through pull requests, and each fix is retested before the finding is closed.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap cta-band__inner">
+      <div class="cta-band__title">
+        <h2 id="cta-title">Tell Us What You Are Building</h2>
+      </div>
+      <div class="cta-band__body">
+        <p>Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="mailto:info@vantixia.in?subject=Secure%20Code%20Review%20and%20Pre-release%20Pentest%20enquiry%20(tech.vantixia.in)">Email info@vantixia.in</a>
+          <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
+          <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand" href="/" aria-label="Vantixia Technologies home">
+          <img class="brand__mark" src="/img/vantixia-mark.webp" alt="" width="157" height="120" loading="lazy">
+          <span class="brand__word">VANTIXIA <span>TECHNOLOGIES</span></span>
+        </a>
+        <p class="site-footer__tagline">Engineers build it. Security researchers break it. Then it ships.</p>
+        <p class="site-footer__parent"><a class="link-out" href="https://vantixia.in/" rel="noopener noreferrer">A Vantixia company</a></p>
+      </div>
+      <nav aria-labelledby="footer-services">
+        <p class="site-footer__label" id="footer-services">Services</p>
+        <ul>
+          <li><a href="/services/product-discovery/">Product Discovery and UX Design</a></li>
+          <li><a href="/services/web-apps/">Web Application Development</a></li>
+          <li><a href="/services/mobile-apps/">Mobile App Development</a></li>
+          <li><a href="/services/apis-backends/">APIs and Backend Systems</a></li>
+          <li><a href="/services/ai-llm-integration/">AI and LLM Integration</a></li>
+          <li><a href="/services/cloud-devops/">Cloud and DevOps</a></li>
+          <li><a href="/services/qa-automation/">QA and Test Automation</a></li>
+          <li><a href="/services/secure-code-review/">Secure Code Review and Pre-release Pentest</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-company">
+        <p class="site-footer__label" id="footer-company">Company</p>
+        <ul>
+          <li><a href="/process/">How We Work</a></li>
+          <li><a href="/engagements/">Engagements</a></li>
+          <li><a href="/insights/">Insights</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__contact" role="group" aria-labelledby="footer-contact">
+        <p class="site-footer__label" id="footer-contact">Contact</p>
+        <ul role="list">
+          <li><a href="mailto:info@vantixia.in">info@vantixia.in</a></li>
+          <!-- TODO(rajnish): this cal.com event is the security scoping call; confirm it suits software projects or supply a separate event link. -->
+          <li><a class="link-out" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a scoping call</a></li>
+          <li><a class="link-out" href="https://linkedin.com/company/vantixiasec" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a class="link-out" href="https://x.com/vantixiasec" rel="noopener noreferrer">X</a></li>
+          <li><a class="link-out" href="https://www.youtube.com/@VANTIXIASEC" rel="noopener noreferrer">YouTube</a></li>
+        </ul>
+        <p class="site-footer__where">Based in Delhi, India (IST, UTC+5:30). Overlaps Gulf business hours, AEST mornings and European mornings.</p>
+      </div>
+    </div>
+    <div class="site-footer__base">
+      <p>&copy; <span data-year>2026</span> Vantixia Technologies. All rights reserved.</p>
+      <ul class="site-footer__legal" role="list" aria-label="Legal">
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/security-policy/">Security Policy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

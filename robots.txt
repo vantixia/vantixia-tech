@@ -1,0 +1,5 @@
+# Vantixia Technologies: https://tech.vantixia.in
+User-agent: *
+Allow: /
+
+Sitemap: https://tech.vantixia.in/sitemap.xml

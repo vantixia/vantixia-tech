@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Threat Modelling a New Web App | Vantixia Technologies</title>
+  <meta name="description" content="A lightweight threat modelling method for new web apps: assets, trust boundaries, data flows, STRIDE questions, abuse cases, tickets and tests.">
+  <link rel="canonical" href="https://tech.vantixia.in/insights/threat-modelling-new-web-app/">
+  <link rel="icon" href="/img/vantixia-mark.png" type="image/png">
+  <link rel="apple-touch-icon" href="/img/vantixia-mark.png">
+  <meta name="theme-color" content="#0e0d0b">
+  <link rel="alternate" type="application/rss+xml" title="Vantixia Technologies Insights" href="https://tech.vantixia.in/feed.xml">
+  <meta property="article:published_time" content="2026-12-10">
+  <meta property="article:modified_time" content="2026-12-10">
+  <meta property="article:author" content="https://vantixia.in/about/">
+  <meta property="article:section" content="Secure Software Development">
+  <meta property="article:tag" content="threat modelling">
+  <meta property="article:tag" content="secure design">
+  <meta property="article:tag" content="web applications">
+  <meta property="article:tag" content="STRIDE">
+
+  <meta property="og:site_name" content="Vantixia Technologies">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://tech.vantixia.in/insights/threat-modelling-new-web-app/">
+  <meta property="og:title" content="Threat Modelling a New Web App | Vantixia Technologies">
+  <meta property="og:description" content="A lightweight threat modelling method for new web apps: assets, trust boundaries, data flows, STRIDE questions, abuse cases, tickets and tests.">
+  <meta property="og:image" content="https://tech.vantixia.in/img/og-threat-modelling-new-web-app.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Threat Modelling a New Web App Before the First Commit, an article by Rajnish Kumar on Vantixia Technologies Insights">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Threat Modelling a New Web App | Vantixia Technologies">
+  <meta name="twitter:description" content="A lightweight threat modelling method for new web apps: assets, trust boundaries, data flows, STRIDE questions, abuse cases, tickets and tests.">
+  <meta name="twitter:image" content="https://tech.vantixia.in/img/og-threat-modelling-new-web-app.png">
+
+  <link rel="preload" href="/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://tech.vantixia.in/insights/threat-modelling-new-web-app/#article",
+        "headline": "Threat Modelling a New Web App Before the First Commit",
+        "description": "A lightweight threat modelling method for new web apps: assets, trust boundaries, data flows, STRIDE questions, abuse cases, tickets and tests.",
+        "url": "https://tech.vantixia.in/insights/threat-modelling-new-web-app/",
+        "mainEntityOfPage": "https://tech.vantixia.in/insights/threat-modelling-new-web-app/",
+        "datePublished": "2026-12-10",
+        "dateModified": "2026-12-10",
+        "inLanguage": "en-GB",
+        "keywords": [
+          "threat modelling",
+          "secure design",
+          "web applications",
+          "STRIDE"
+        ],
+        "image": "https://tech.vantixia.in/img/og-threat-modelling-new-web-app.png",
+        "author": {
+          "@type": "Person",
+          "@id": "https://vantixia.in/about/#rajnish-kumar",
+          "name": "Rajnish Kumar",
+          "jobTitle": "Founder and Lead Security Consultant",
+          "url": "https://vantixia.in/about/"
+        },
+        "publisher": {
+          "@type": [
+            "Organization",
+            "ProfessionalService"
+          ],
+          "@id": "https://tech.vantixia.in/#organization",
+          "name": "Vantixia Technologies",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://tech.vantixia.in/img/vantixia-mark.png",
+            "width": 157,
+            "height": 120
+          }
+        },
+        "isPartOf": {
+          "@id": "https://tech.vantixia.in/insights/#blog"
+        },
+        "breadcrumb": {
+          "@id": "https://tech.vantixia.in/insights/threat-modelling-new-web-app/#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://tech.vantixia.in/insights/threat-modelling-new-web-app/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://tech.vantixia.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Insights",
+            "item": "https://tech.vantixia.in/insights/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Threat Modelling a New Web App Before the First Commit",
+            "item": "https://tech.vantixia.in/insights/threat-modelling-new-web-app/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- header:start -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="site-header__inner wrap">
+    <a class="brand" href="/" aria-label="Vantixia Technologies home">
+      <img class="brand__mark" src="/img/vantixia-mark.webp" alt="" width="157" height="120">
+      <span class="brand__word">VANTIXIA <span>TECHNOLOGIES</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden data-nav-toggle>
+      <span>Menu</span><span class="nav-toggle__icon" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
+      <ul class="site-nav__list">
+        <li><a class="nav-link" href="/services/">Services</a></li>
+        <li><a class="nav-link" href="/process/">How We Work</a></li>
+        <li><a class="nav-link" href="/engagements/">Engagements</a></li>
+        <li><a class="nav-link" href="/insights/" aria-current="true">Insights</a></li>
+        <li><a class="nav-link" href="/about/">About</a></li>
+        <li><a class="nav-link" href="/faq/">FAQ</a></li>
+      </ul>
+      <div class="site-nav__actions">
+        <a class="nav-out link-out" href="https://vantixia.in/" rel="noopener noreferrer">Vantixia Security</a>
+        <a class="btn btn--primary btn--small" href="/contact/">Start a Project</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<!-- header:end -->
+
+<main id="main">
+
+  <section class="page-hero page-hero--article">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/insights/">Insights</a></li>
+          <li><span aria-current="page">Threat Modelling a New Web App Before the First Commit</span></li>
+        </ol>
+      </nav>
+      <h1 id="page-title">Threat Modelling a New Web App Before the First Commit</h1>
+      <p class="lede">A lightweight threat modelling method for new web apps: assets, trust boundaries, data flows, STRIDE questions, abuse cases, tickets and tests.</p>
+      <p class="article-meta">
+        <span>By Rajnish Kumar, Founder and Lead Security Consultant<span class="visually-hidden">, </span></span>
+        <span><time datetime="2026-12-10">10 December 2026</time><span class="visually-hidden">, </span></span>
+        <span>8 min read</span>
+      </p>
+      <!-- TODO(rajnish): approve the article topic, wording and byline before launch. -->
+    </div>
+  </section>
+
+  <div class="wrap article-layout">
+      <div class="article-layout__toc">
+        <nav class="toc" aria-labelledby="toc-title">
+          <p class="toc__title" id="toc-title">On this page</p>
+          <ol>
+            <li><a href="#who-should-be-in-the-room">Who Should Be in the Room</a></li>
+            <li><a href="#step-1-list-your-assets">Step 1: List Your Assets</a></li>
+            <li><a href="#step-2-draw-trust-boundaries-and-data-flows">Step 2: Draw Trust Boundaries and Data Flows</a></li>
+            <li><a href="#step-3-ask-stride-questions-at-each-boundary">Step 3: Ask STRIDE Questions at Each Boundary</a></li>
+            <li><a href="#step-4-write-abuse-cases-next-to-user-stories">Step 4: Write Abuse Cases Next to User Stories</a></li>
+            <li><a href="#step-5-turn-findings-into-tickets-and-tests">Step 5: Turn Findings Into Tickets and Tests</a></li>
+            <li><a href="#a-worked-example-a-booking-app">A Worked Example: A Booking App</a></li>
+            <li><a href="#keeping-the-model-alive">Keeping the Model Alive</a></li>
+            <li><a href="#where-to-start">Where to Start</a></li>
+          </ol>
+        </nav>
+      </div>
+    <article class="article-layout__body" aria-labelledby="page-title">
+      <div class="prose">
+        <p>Many security problems in a new product are decided before anyone writes vulnerable code: when someone sketches the architecture, picks an authentication approach, or agrees that "admins can see everything". By the time a penetration test finds the problem, fixing it means reworking a data model or API contract that other features now depend on.</p>
+
+        <p>Threat modelling catches those decisions while they are still cheap to change. It does not need a week of workshops or a specialist tool. For a new web app, a focused session of a couple of hours with the people who will build it is usually enough to produce a short list of real risks.</p>
+
+        <p>This article walks through the method we use at the start of a build. It has five steps:</p>
+
+        <ol>
+        <li>List what you are protecting (assets).</li>
+        <li>Draw where trust changes (boundaries and data flows).</li>
+        <li>Ask structured questions at each boundary (STRIDE).</li>
+        <li>Write abuse cases alongside your user stories.</li>
+        <li>Turn every finding into a ticket, a test, or an accepted risk.</li>
+        </ol>
+
+        <p>At the end there is a small worked example.</p>
+
+        <h2 id="who-should-be-in-the-room">Who Should Be in the Room</h2>
+
+        <p>Keep it small. You want the person who owns the product decisions, the engineer who will own the backend, someone who understands the hosting and deployment setup, and one person whose job in the session is to ask awkward questions. If you are a founder commissioning the build, you should be there: half of the useful answers are business decisions ("should a cancelled user still be able to export their data?"), not technical ones.</p>
+
+        <p>Bring whatever exists: a rough architecture sketch, the main user journeys, and a list of third-party services you plan to use.</p>
+
+        <h2 id="step-1-list-your-assets">Step 1: List Your Assets</h2>
+
+        <p>An asset is anything an attacker would want, or anything whose loss would hurt you. Be concrete. "User data" is too vague to act on. Break it down:</p>
+
+        <ul>
+        <li><strong>Data:</strong> personal details, payment references, uploaded files, messages, internal notes, audit logs.</li>
+        <li><strong>Capabilities:</strong> the ability to issue refunds, change another user's role, send email from your domain, trigger a payout.</li>
+        <li><strong>Secrets:</strong> API keys for payment and email providers, database credentials, signing keys for sessions or tokens.</li>
+        <li><strong>Availability:</strong> the booking flow during peak hours, the admin panel your support staff rely on.</li>
+        <li><strong>Reputation and compliance:</strong> anything that would trigger a breach notification or a regulator's interest.</li>
+        </ul>
+
+        <p>For each asset, note who should be able to read it, who should be able to change it, and what happens if it leaks. Capabilities are the ones teams most often forget. An attacker rarely needs your database if they can call your refund endpoint.</p>
+
+        <h2 id="step-2-draw-trust-boundaries-and-data-flows">Step 2: Draw Trust Boundaries and Data Flows</h2>
+
+        <p>Draw a simple diagram. Boxes for components (browser, mobile app, API, database, object storage, background workers, third-party services), arrows for data moving between them. Then draw dashed lines wherever the level of trust changes. Those dashed lines are trust boundaries, and they are where most of your risks will be.</p>
+
+        <p>Typical boundaries in a web app:</p>
+
+        <ul>
+        <li>Between the user's browser and your API (everything from the browser is attacker-controlled).</li>
+        <li>Between your API and third-party services (webhooks arriving from a payment provider, for example).</li>
+        <li>Between ordinary users and administrators.</li>
+        <li>Between one tenant's data and another's, if the product serves multiple organisations.</li>
+        <li>Between your application and the background jobs that process uploads or send email.</li>
+        </ul>
+
+        <p>You do not need a formal notation. A whiteboard photo is fine. What matters is that every arrow crossing a dashed line gets examined in the next step.</p>
+
+        <h2 id="step-3-ask-stride-questions-at-each-boundary">Step 3: Ask STRIDE Questions at Each Boundary</h2>
+
+        <p>STRIDE is a mnemonic originally developed at Microsoft. It gives you six categories of threat, which you turn into questions for each data flow that crosses a boundary.</p>
+
+        <div class="table-scroll" role="region" aria-label="Step 3: Ask STRIDE Questions at Each Boundary" tabindex="0">
+        <table>
+        <thead><tr><th scope="col">Category</th><th scope="col">Question to ask</th></tr></thead>
+        <tbody>
+        <tr><th scope="row"><strong>S</strong>poofing</th><td>Can someone pretend to be another user, another service, or a webhook sender?</td></tr>
+        <tr><th scope="row"><strong>T</strong>ampering</th><td>Can someone change data in transit or at rest that they should not, such as a price, a user ID, or a file?</td></tr>
+        <tr><th scope="row"><strong>R</strong>epudiation</th><td>If someone does something harmful, could we prove who did it and when?</td></tr>
+        <tr><th scope="row"><strong>I</strong>nformation disclosure</th><td>Can someone read data they should not, through the API, error messages, logs or storage URLs?</td></tr>
+        <tr><th scope="row"><strong>D</strong>enial of service</th><td>Can someone exhaust a resource, such as slots, emails, storage or compute, cheaply?</td></tr>
+        <tr><th scope="row"><strong>E</strong>levation of privilege</th><td>Can an ordinary user reach admin functions, or one tenant reach another's data?</td></tr>
+        </tbody>
+        </table>
+        </div>
+
+        <p>Work through the arrows one at a time. Write down every plausible answer, even if you think it is already handled, so it becomes something you verify rather than assume. Capture first, rank later.</p>
+
+        <h2 id="step-4-write-abuse-cases-next-to-user-stories">Step 4: Write Abuse Cases Next to User Stories</h2>
+
+        <p>User stories describe what a legitimate user wants. Abuse cases describe what a malicious or careless user will try. Writing them in the same format makes them easy to drop into the backlog.</p>
+
+        <ul>
+        <li>"As a customer, I want to cancel my booking" becomes, as an abuse case, "As an attacker, I want to cancel someone else's booking by changing the booking ID in the request."</li>
+        <li>"As a business owner, I want to invite staff by email" becomes "As an attacker, I want to use the invite feature to send phishing emails from your domain."</li>
+        </ul>
+
+        <p>Good abuse cases are specific about the mechanism. "Hacker breaks in" is not useful. "User replays a discount code after it has been marked as used" is.</p>
+
+        <h2 id="step-5-turn-findings-into-tickets-and-tests">Step 5: Turn Findings Into Tickets and Tests</h2>
+
+        <p>A threat model that ends as a document nobody opens has failed. Every finding should leave the session as one of three things:</p>
+
+        <ol>
+        <li><strong>A design change</strong>, captured as a ticket before the related feature is built.</li>
+        <li><strong>A test</strong>, ideally an automated one that fails if the control is removed later.</li>
+        <li><strong>An accepted risk</strong>, with a named owner and a short reason, recorded where the team will see it again.</li>
+        </ol>
+
+        <p>Rank findings by a simple question: how bad would this be, and how easy is it to do? A three-level scale (high, medium, low) is enough. Precise risk scores add little at this stage.</p>
+
+        <p>Security tests written from abuse cases are ordinary integration tests. For example, an authorisation check might look like this:</p>
+
+        <pre tabindex="0" role="region" aria-label="TypeScript example"><code class="language-ts">it("rejects cancelling another customer's booking", async () =&gt; {
+          const alice = await createCustomer();
+          const bob = await createCustomer();
+          const booking = await createBooking({ owner: alice });
+
+          const res = await api
+            .as(bob)
+            .post("/bookings/cancel")
+            .send({ bookingId: booking.id });
+
+          expect(res.status).toBe(404);
+          expect(await getBooking(booking.id)).toMatchObject({ status: "confirmed" });
+        });</code></pre>
+
+        <p>The second assertion matters: prove the state did not change, not just that an error came back.</p>
+
+        <h2 id="a-worked-example-a-booking-app">A Worked Example: A Booking App</h2>
+
+        <p class="prose__note"><em>This example is illustrative. It describes a fictional, generic product, not a client or a real system.</em></p>
+
+        <p>Imagine a small booking app. Businesses (a salon, a physiotherapy clinic) sign up, publish their services and opening hours, and customers book and pay a deposit online. Business staff manage bookings in a dashboard. Reminders go out by email.</p>
+
+        <h3 id="assets">Assets</h3>
+
+        <ul>
+        <li>Customer contact details and booking history.</li>
+        <li>Business staff accounts, including the owner role that can add staff and issue refunds.</li>
+        <li>The refund capability via the payment provider.</li>
+        <li>Payment provider API keys and the webhook signing secret.</li>
+        <li>Appointment availability (a slot taken by a fake booking is a slot lost).</li>
+        <li>The ability to send email from the app's domain.</li>
+        </ul>
+
+        <h3 id="trust-boundaries">Trust Boundaries</h3>
+
+        <ul>
+        <li>Browser to API (customers and staff).</li>
+        <li>Staff role to owner role within a business.</li>
+        <li>Business A's data to Business B's data (multi-tenant).</li>
+        <li>Payment provider webhooks to API.</li>
+        <li>API to the email-sending worker.</li>
+        </ul>
+
+        <h3 id="selected-stride-findings">Selected STRIDE Findings</h3>
+
+        <div class="table-scroll" role="region" aria-label="Selected STRIDE Findings" tabindex="0">
+        <table>
+        <thead><tr><th scope="col">Boundary</th><th scope="col">Category</th><th scope="col">Finding</th><th scope="col">Outcome</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Browser to API</th><td>Elevation of privilege</td><td>Booking endpoints accept a <code>businessId</code> from the request body, so a staff member of one business could query another's bookings.</td><td>Design change: derive tenant from the authenticated session, never from the request. Add cross-tenant tests.</td></tr>
+        <tr><th scope="row">Webhooks to API</th><td>Spoofing</td><td>Anyone who finds the webhook URL could post a fake "payment succeeded" event.</td><td>Ticket: verify the provider's signature and reject unsigned or stale events.</td></tr>
+        <tr><th scope="row">Browser to API</th><td>Denial of service</td><td>Unauthenticated customers can hold slots without paying, so a script could block a whole day.</td><td>Ticket: short hold expiry, rate limit per IP and per email, deposit required to confirm.</td></tr>
+        <tr><th scope="row">Staff to owner</th><td>Repudiation</td><td>Refunds are not logged with the acting user.</td><td>Ticket: audit log for refunds and role changes, including actor, time and amount.</td></tr>
+        <tr><th scope="row">API to email worker</th><td>Tampering</td><td>Customer-supplied "notes" are inserted into reminder emails as HTML.</td><td>Ticket: escape output in templates; plain-text notes only.</td></tr>
+        <tr><th scope="row">Browser to API</th><td>Information disclosure</td><td>Error responses include stack traces in staging, and staging uses a copy of real data.</td><td>Ticket: staging uses synthetic data only, and stack traces are disabled outside local development.</td></tr>
+        </tbody>
+        </table>
+        </div>
+
+        <h3 id="abuse-cases-added-to-the-backlog">Abuse Cases Added to the Backlog</h3>
+
+        <ul>
+        <li>As an attacker, I book every slot for a competitor's salon using throwaway email addresses.</li>
+        <li>As a departing staff member, I export the customer list before my access is removed.</li>
+        <li>As an attacker, I sign up as a business and use the "invite customer" feature to send phishing emails.</li>
+        </ul>
+
+        <p>Each of these became a ticket with acceptance criteria. Two became automated tests before the related features were built.</p>
+
+        <h2 id="keeping-the-model-alive">Keeping the Model Alive</h2>
+
+        <p>A threat model is a snapshot. Revisit it when:</p>
+
+        <ul>
+        <li>You add a new trust boundary (a new third-party integration, a public API, a mobile app).</li>
+        <li>You add a new privileged capability (refunds, impersonation, bulk export).</li>
+        <li>You change how authentication or tenancy works.</li>
+        </ul>
+
+        <p>A lightweight habit: add two prompts to your feature template. What new asset or capability does this feature add? Which boundary does it cross? If both answers are "none", move on. If not, spend twenty minutes on steps 3 to 5 for that feature.</p>
+
+        <h2 id="where-to-start">Where to Start</h2>
+
+        <p>If you are about to commission or begin a new build, block two hours, gather the people above, and work through the five steps with a whiteboard. You will come out with a backlog of security work that is specific to your product, and a set of tests that keep it honest as the code grows. If you would like an outside facilitator for that session, or a review of a model you have already drawn up, that is part of how we start projects, in <a href="/services/product-discovery/">product discovery and UX design</a> and at the start of <a href="/services/web-apps/">secure web application development</a>.</p>
+      </div>
+
+      <aside class="aside-box article-related" aria-labelledby="related-title">
+        <h2 id="related-title">Related Services</h2>
+        <ul role="list">
+            <li><a href="/services/product-discovery/">Product Discovery and UX Design</a></li>
+            <li><a href="/services/web-apps/">Web Application Development</a></li>
+            <li><a href="/services/apis-backends/">APIs and Backend Systems</a></li>
+            <li><a href="/services/secure-code-review/">Secure Code Review and Pre-release Pentest</a></li>
+        </ul>
+      </aside>
+
+      <aside class="aside-box article-next" aria-labelledby="next-title">
+        <h2 id="next-title">Next Article</h2>
+        <p class="article-next__title"><a href="/insights/pre-release-security-review/">What a Pre-release Security Review Actually Checks</a></p>
+        <p class="article-next__desc">The checks we run between feature complete and live: auth, input handling, secrets, dependencies, configuration, logging and triage.</p>
+      </aside>
+
+      <p class="section-foot"><a class="btn btn--text" href="/insights/">All insights</a></p>
+    </article>
+  </div>
+
+  <section class="cta-band">
+    <div class="wrap cta-band__inner">
+      <div class="cta-band__title">
+        <h2 id="cta-title">Tell Us What You Are Building</h2>
+      </div>
+      <div class="cta-band__body">
+        <p>Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/contact/">Start a Project</a>
+          <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
+          <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand" href="/" aria-label="Vantixia Technologies home">
+          <img class="brand__mark" src="/img/vantixia-mark.webp" alt="" width="157" height="120" loading="lazy">
+          <span class="brand__word">VANTIXIA <span>TECHNOLOGIES</span></span>
+        </a>
+        <p class="site-footer__tagline">Engineers build it. Security researchers break it. Then it ships.</p>
+        <p class="site-footer__parent"><a class="link-out" href="https://vantixia.in/" rel="noopener noreferrer">A Vantixia company</a></p>
+      </div>
+      <nav aria-labelledby="footer-services">
+        <p class="site-footer__label" id="footer-services">Services</p>
+        <ul>
+          <li><a href="/services/product-discovery/">Product Discovery and UX Design</a></li>
+          <li><a href="/services/web-apps/">Web Application Development</a></li>
+          <li><a href="/services/mobile-apps/">Mobile App Development</a></li>
+          <li><a href="/services/apis-backends/">APIs and Backend Systems</a></li>
+          <li><a href="/services/ai-llm-integration/">AI and LLM Integration</a></li>
+          <li><a href="/services/cloud-devops/">Cloud and DevOps</a></li>
+          <li><a href="/services/qa-automation/">QA and Test Automation</a></li>
+          <li><a href="/services/secure-code-review/">Secure Code Review and Pre-release Pentest</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-company">
+        <p class="site-footer__label" id="footer-company">Company</p>
+        <ul>
+          <li><a href="/process/">How We Work</a></li>
+          <li><a href="/engagements/">Engagements</a></li>
+          <li><a href="/insights/">Insights</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__contact" role="group" aria-labelledby="footer-contact">
+        <p class="site-footer__label" id="footer-contact">Contact</p>
+        <ul role="list">
+          <li><a href="mailto:info@vantixia.in">info@vantixia.in</a></li>
+          <!-- TODO(rajnish): this cal.com event is the security scoping call; confirm it suits software projects or supply a separate event link. -->
+          <li><a class="link-out" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a scoping call</a></li>
+          <li><a class="link-out" href="https://linkedin.com/company/vantixiasec" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a class="link-out" href="https://x.com/vantixiasec" rel="noopener noreferrer">X</a></li>
+          <li><a class="link-out" href="https://www.youtube.com/@VANTIXIASEC" rel="noopener noreferrer">YouTube</a></li>
+        </ul>
+        <p class="site-footer__where">Based in Delhi, India (IST, UTC+5:30). Overlaps Gulf business hours, AEST mornings and European mornings.</p>
+      </div>
+    </div>
+    <div class="site-footer__base">
+      <p>&copy; <span data-year>2026</span> Vantixia Technologies. All rights reserved.</p>
+      <ul class="site-footer__legal" role="list" aria-label="Legal">
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/security-policy/">Security Policy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

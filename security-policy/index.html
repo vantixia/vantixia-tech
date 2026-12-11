@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Report a Vulnerability | Vantixia Technologies</title>
+  <meta name="description" content="How to report a vulnerability in tech.vantixia.in: what is in scope, how to send a report, the rules for testing and what happens after you do.">
+  <link rel="canonical" href="https://tech.vantixia.in/security-policy/">
+  <link rel="icon" href="/img/vantixia-mark.png" type="image/png">
+  <link rel="apple-touch-icon" href="/img/vantixia-mark.png">
+  <meta name="theme-color" content="#0e0d0b">
+
+  <meta property="og:site_name" content="Vantixia Technologies">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tech.vantixia.in/security-policy/">
+  <meta property="og:title" content="Report a Vulnerability | Vantixia Technologies">
+  <meta property="og:description" content="How to report a vulnerability in tech.vantixia.in: what is in scope, how to send a report, the rules for testing and what happens after you do.">
+  <meta property="og:image" content="https://tech.vantixia.in/img/og-generic.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vantixia Technologies wordmark on a dark background, with the address tech.vantixia.in">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Report a Vulnerability | Vantixia Technologies">
+  <meta name="twitter:description" content="How to report a vulnerability in tech.vantixia.in: what is in scope, how to send a report, the rules for testing and what happens after you do.">
+  <meta name="twitter:image" content="https://tech.vantixia.in/img/og-generic.png">
+
+  <link rel="preload" href="/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": [
+          "Organization",
+          "ProfessionalService"
+        ],
+        "@id": "https://tech.vantixia.in/#organization",
+        "name": "Vantixia Technologies",
+        "url": "https://tech.vantixia.in/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://tech.vantixia.in/security-policy/#page",
+        "url": "https://tech.vantixia.in/security-policy/",
+        "name": "Security Policy",
+        "description": "How to report a vulnerability in tech.vantixia.in: what is in scope, how to send a report, the rules for testing and what happens after you do.",
+        "inLanguage": "en-GB",
+        "publisher": {
+          "@id": "https://tech.vantixia.in/#organization"
+        },
+        "breadcrumb": {
+          "@id": "https://tech.vantixia.in/security-policy/#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://tech.vantixia.in/security-policy/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://tech.vantixia.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Security Policy",
+            "item": "https://tech.vantixia.in/security-policy/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- header:start -->
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" data-header>
+  <div class="site-header__inner wrap">
+    <a class="brand" href="/" aria-label="Vantixia Technologies home">
+      <img class="brand__mark" src="/img/vantixia-mark.webp" alt="" width="157" height="120">
+      <span class="brand__word">VANTIXIA <span>TECHNOLOGIES</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden data-nav-toggle>
+      <span>Menu</span><span class="nav-toggle__icon" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main" data-nav>
+      <ul class="site-nav__list">
+        <li><a class="nav-link" href="/services/">Services</a></li>
+        <li><a class="nav-link" href="/process/">How We Work</a></li>
+        <li><a class="nav-link" href="/engagements/">Engagements</a></li>
+        <li><a class="nav-link" href="/insights/">Insights</a></li>
+        <li><a class="nav-link" href="/about/">About</a></li>
+        <li><a class="nav-link" href="/faq/">FAQ</a></li>
+      </ul>
+      <div class="site-nav__actions">
+        <a class="nav-out link-out" href="https://vantixia.in/" rel="noopener noreferrer">Vantixia Security</a>
+        <a class="btn btn--primary btn--small" href="/contact/">Start a Project</a>
+      </div>
+    </nav>
+  </div>
+</header>
+<!-- header:end -->
+
+<main id="main">
+
+  <section class="page-hero page-hero--legal">
+    <div class="wrap">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><span aria-current="page">Security Policy</span></li>
+        </ol>
+      </nav>
+      <h1 id="page-title">Security Policy</h1>
+      <p class="lede">How to report a vulnerability in our website, and what happens after you do.</p>
+      <!-- TODO(rajnish): set the effective date on publication. Draft adapted from vantixia.in policies; review the wording (ideally with a lawyer) before publishing. -->
+      <p class="article-meta"><span>Effective date: to be confirmed</span></p>
+    </div>
+  </section>
+
+  <div class="wrap article-layout legal-layout">
+      <div class="article-layout__toc">
+        <nav class="toc" aria-labelledby="toc-title">
+          <p class="toc__title" id="toc-title">Sections</p>
+          <ol>
+            <li><a href="#no-bug-bounty">No Bug Bounty</a></li>
+            <li><a href="#scope">Scope</a></li>
+            <li><a href="#how-to-report">How to Report</a></li>
+            <li><a href="#rules-for-testing">Rules for Testing</a></li>
+            <li><a href="#what-to-expect">What to Expect</a></li>
+            <li><a href="#safe-harbour">Safe Harbour</a></li>
+          </ol>
+        </nav>
+      </div>
+    <article class="article-layout__body" aria-labelledby="page-title">
+      <div class="prose prose--legal">
+        <!-- Draft adapted from vantixia.in policies; owner must review before publishing. -->
+
+        <p>Vantixia Technologies welcomes reports from security researchers who find a vulnerability in this website. This page explains what is in scope, how to report it, and what you can expect from us. It is referenced from our security.txt file at <code>https://tech.vantixia.in/.well-known/security.txt</code>.</p>
+
+        <!-- TODO(rajnish): confirm the security.txt `Policy:` field should point to `https://tech.vantixia.in/security-policy/` (the brand notes currently suggest reusing the vantixia.in policy URL). -->
+
+        <h2 id="no-bug-bounty"><span class="prose__num" aria-hidden="true">01</span> No Bug Bounty</h2>
+
+        <p>Vantixia Technologies does not run a bug bounty programme and does not pay for reports. We still read every report, and we are grateful for the time researchers put into helping us stay secure.</p>
+
+        <h2 id="scope"><span class="prose__num" aria-hidden="true">02</span> Scope</h2>
+
+        <p>In scope:</p>
+
+        <ul>
+        <li>The website at tech.vantixia.in and the pages and files it serves.</li>
+        </ul>
+
+        <p>Out of scope:</p>
+
+        <ul>
+        <li>vantixia.in, which has its own <a href="https://vantixia.in/security-policy/" rel="noopener noreferrer">security policy</a>. Report issues there under that policy.</li>
+        <li>Third-party services the website uses, such as EmailJS (contact form delivery), cal.com (scheduling), and our email and hosting providers. Please report those issues to the provider directly.</li>
+        <li>Software we build for clients, and any client systems. Never test a client system on the basis of this policy; contact the client directly.</li>
+        <li>Our social media and code hosting accounts.</li>
+        <li>Denial-of-service, spam (including automated submissions to the contact form), social engineering of any person, and physical attacks.</li>
+        <li>Reports without a demonstrated security impact, such as unvalidated scanner output, missing best-practice headers on their own, or self-XSS.</li>
+        </ul>
+
+        <!-- TODO(rajnish): confirm the hosting provider to name here (planned: GitHub Pages). -->
+
+        <h2 id="how-to-report"><span class="prose__num" aria-hidden="true">03</span> How to Report</h2>
+
+        <p>Email <a href="mailto:info@vantixia.in">info@vantixia.in</a> with "Security report" in the subject line. Please include:</p>
+
+        <ul>
+        <li>The affected URL or component.</li>
+        <li>A description of the vulnerability and its impact.</li>
+        <li>Step-by-step instructions to reproduce it, with a proof of concept where possible.</li>
+        <li>How we can contact you for follow-up questions.</li>
+        </ul>
+
+        <p>Please do not submit vulnerability details through the website's contact form.</p>
+
+        <h2 id="rules-for-testing"><span class="prose__num" aria-hidden="true">04</span> Rules for Testing</h2>
+
+        <ul>
+        <li>Use only the minimum access needed to demonstrate the issue. Do not view, change or delete data that is not yours.</li>
+        <li>If you encounter personal data, stop, and include that fact in your report.</li>
+        <li>Do not run high-volume automated scans or anything that degrades the service for other visitors.</li>
+        <li>Give us a reasonable time to fix the issue before you disclose it publicly, and coordinate the disclosure with us.</li>
+        </ul>
+
+        <h2 id="what-to-expect"><span class="prose__num" aria-hidden="true">05</span> What to Expect</h2>
+
+        <ul>
+        <li>We will acknowledge your report within 2 business days.</li>
+        <li>We will tell you whether we can reproduce the issue and keep you informed while we fix it.</li>
+        <li>We will let you know when the issue is resolved so disclosure can be coordinated.</li>
+        </ul>
+
+        <!-- TODO(rajnish): confirm the 2 business day acknowledgement commitment also applies to this Site. -->
+
+        <h2 id="safe-harbour"><span class="prose__num" aria-hidden="true">06</span> Safe Harbour</h2>
+
+        <p>If you make a good-faith effort to follow this policy, we will consider your research authorised, we will not pursue or support legal action against you for it, and if a third party takes action against you for activity that followed this policy, we will make it known that you acted in compliance with it.</p>
+
+        <!-- TODO(rajnish): confirm the safe harbour wording is acceptable for the entity operating this Site. -->
+
+        <p>If you are unsure whether something is allowed, ask us first at <a href="mailto:info@vantixia.in">info@vantixia.in</a>.</p>
+      </div>
+    </article>
+  </div>
+
+</main>
+
+<!-- footer:start -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <a class="brand" href="/" aria-label="Vantixia Technologies home">
+          <img class="brand__mark" src="/img/vantixia-mark.webp" alt="" width="157" height="120" loading="lazy">
+          <span class="brand__word">VANTIXIA <span>TECHNOLOGIES</span></span>
+        </a>
+        <p class="site-footer__tagline">Engineers build it. Security researchers break it. Then it ships.</p>
+        <p class="site-footer__parent"><a class="link-out" href="https://vantixia.in/" rel="noopener noreferrer">A Vantixia company</a></p>
+      </div>
+      <nav aria-labelledby="footer-services">
+        <p class="site-footer__label" id="footer-services">Services</p>
+        <ul>
+          <li><a href="/services/product-discovery/">Product Discovery and UX Design</a></li>
+          <li><a href="/services/web-apps/">Web Application Development</a></li>
+          <li><a href="/services/mobile-apps/">Mobile App Development</a></li>
+          <li><a href="/services/apis-backends/">APIs and Backend Systems</a></li>
+          <li><a href="/services/ai-llm-integration/">AI and LLM Integration</a></li>
+          <li><a href="/services/cloud-devops/">Cloud and DevOps</a></li>
+          <li><a href="/services/qa-automation/">QA and Test Automation</a></li>
+          <li><a href="/services/secure-code-review/">Secure Code Review and Pre-release Pentest</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-company">
+        <p class="site-footer__label" id="footer-company">Company</p>
+        <ul>
+          <li><a href="/process/">How We Work</a></li>
+          <li><a href="/engagements/">Engagements</a></li>
+          <li><a href="/insights/">Insights</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="site-footer__contact" role="group" aria-labelledby="footer-contact">
+        <p class="site-footer__label" id="footer-contact">Contact</p>
+        <ul role="list">
+          <li><a href="mailto:info@vantixia.in">info@vantixia.in</a></li>
+          <!-- TODO(rajnish): this cal.com event is the security scoping call; confirm it suits software projects or supply a separate event link. -->
+          <li><a class="link-out" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a scoping call</a></li>
+          <li><a class="link-out" href="https://linkedin.com/company/vantixiasec" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a class="link-out" href="https://x.com/vantixiasec" rel="noopener noreferrer">X</a></li>
+          <li><a class="link-out" href="https://www.youtube.com/@VANTIXIASEC" rel="noopener noreferrer">YouTube</a></li>
+        </ul>
+        <p class="site-footer__where">Based in Delhi, India (IST, UTC+5:30). Overlaps Gulf business hours, AEST mornings and European mornings.</p>
+      </div>
+    </div>
+    <div class="site-footer__base">
+      <p>&copy; <span data-year>2026</span> Vantixia Technologies. All rights reserved.</p>
+      <ul class="site-footer__legal" role="list" aria-label="Legal">
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/security-policy/">Security Policy</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<!-- footer:end -->
+</body>
+</html>

@@ -1,0 +1,988 @@
+Proposed patch for the parent site (F:\GIT FOLDERS\cyberxield, vantixia.in). NOT APPLIED: the parent repo is read-only from this project.
+Apply from the parent repo root with: git apply -p1 parent-site-link.diff  (or patch -p1 < parent-site-link.diff)
+Adds: a footer link to tech.vantixia.in on all 86 pages with the shared footer; a paragraph naming the practice on /about/;
+links on /services/secure-code-review/ and /services/web-app-pentest/; subOrganization in the Organization JSON-LD on Home.
+
+diff -ruN a/402.html b/402.html
+--- a/402.html	2026-12-11 11:28:32.052917100 +0530
++++ b/402.html	2026-12-11 11:30:32.696090000 +0530
+@@ -83,6 +83,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/404.html b/404.html
+--- a/404.html	2026-12-11 11:28:32.572924200 +0530
++++ b/404.html	2026-12-11 11:30:32.696090000 +0530
+@@ -83,6 +83,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/about/index.html b/about/index.html
+--- a/about/index.html	2026-12-11 11:28:33.122675200 +0530
++++ b/about/index.html	2026-12-11 11:30:32.791717100 +0530
+@@ -463,6 +463,7 @@
+                     <p class="eyebrow"><b>//: 07</b> MISSION</p>
+                     <h2>Why Vantixia exists</h2>
+                     <p>Make rigorous, real-world offensive testing accessible to startups and growing companies shipping AI, not only the largest enterprises.</p>
++                    <p>Vantixia also runs an engineering practice, <a href="https://tech.vantixia.in/">Vantixia Technologies</a>, which designs and builds web apps, mobile apps, APIs, AI features and cloud platforms, then has each build tested by this security practice before release.</p>
+                 </div>
+             </div>
+         </section>
+@@ -506,6 +507,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blog.html b/blog.html
+--- a/blog.html	2026-12-11 11:28:33.646710400 +0530
++++ b/blog.html	2026-12-11 11:30:32.696090000 +0530
+@@ -1605,6 +1605,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/adversarial-examples-fooling-vision/index.html b/blogs/adversarial-examples-fooling-vision/index.html
+--- a/blogs/adversarial-examples-fooling-vision/index.html	2026-12-11 11:28:34.230756700 +0530
++++ b/blogs/adversarial-examples-fooling-vision/index.html	2026-12-11 11:30:32.701939300 +0530
+@@ -232,6 +232,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/ai-assistant-for-blue-teams/index.html b/blogs/ai-assistant-for-blue-teams/index.html
+--- a/blogs/ai-assistant-for-blue-teams/index.html	2026-12-11 11:28:34.798919400 +0530
++++ b/blogs/ai-assistant-for-blue-teams/index.html	2026-12-11 11:30:32.701939300 +0530
+@@ -235,6 +235,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/ai-assisted-code-review/index.html b/blogs/ai-assisted-code-review/index.html
+--- a/blogs/ai-assisted-code-review/index.html	2026-12-11 11:28:35.363551500 +0530
++++ b/blogs/ai-assisted-code-review/index.html	2026-12-11 11:30:32.701939300 +0530
+@@ -233,6 +233,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/ai-driven-deception-honeypots/index.html b/blogs/ai-driven-deception-honeypots/index.html
+--- a/blogs/ai-driven-deception-honeypots/index.html	2026-12-11 11:28:35.941842800 +0530
++++ b/blogs/ai-driven-deception-honeypots/index.html	2026-12-11 11:30:32.701939300 +0530
+@@ -234,6 +234,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/ai-for-log-analysis/index.html b/blogs/ai-for-log-analysis/index.html
+--- a/blogs/ai-for-log-analysis/index.html	2026-12-11 11:28:36.535029800 +0530
++++ b/blogs/ai-for-log-analysis/index.html	2026-12-11 11:30:32.706375500 +0530
+@@ -233,6 +233,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/ai-governance-threat-modeling-ml/index.html b/blogs/ai-governance-threat-modeling-ml/index.html
+--- a/blogs/ai-governance-threat-modeling-ml/index.html	2026-12-11 11:28:37.094640300 +0530
++++ b/blogs/ai-governance-threat-modeling-ml/index.html	2026-12-11 11:30:32.706375500 +0530
+@@ -235,6 +235,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/ai-powered-phishing-detection/index.html b/blogs/ai-powered-phishing-detection/index.html
+--- a/blogs/ai-powered-phishing-detection/index.html	2026-12-11 11:28:37.630886500 +0530
++++ b/blogs/ai-powered-phishing-detection/index.html	2026-12-11 11:30:32.706375500 +0530
+@@ -234,6 +234,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/ai-red-teaming-101/index.html b/blogs/ai-red-teaming-101/index.html
+--- a/blogs/ai-red-teaming-101/index.html	2026-12-11 11:28:38.169208500 +0530
++++ b/blogs/ai-red-teaming-101/index.html	2026-12-11 11:30:32.706375500 +0530
+@@ -239,6 +239,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/ai-supply-chain-model-hubs/index.html b/blogs/ai-supply-chain-model-hubs/index.html
+--- a/blogs/ai-supply-chain-model-hubs/index.html	2026-12-11 11:28:38.690702200 +0530
++++ b/blogs/ai-supply-chain-model-hubs/index.html	2026-12-11 11:30:32.706375500 +0530
+@@ -240,6 +240,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/anatomy-of-a-ransomware-attack/index.html b/blogs/anatomy-of-a-ransomware-attack/index.html
+--- a/blogs/anatomy-of-a-ransomware-attack/index.html	2026-12-11 11:28:39.240633100 +0530
++++ b/blogs/anatomy-of-a-ransomware-attack/index.html	2026-12-11 11:30:32.712105800 +0530
+@@ -240,6 +240,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/api-security-forgotten-attack-surface/index.html b/blogs/api-security-forgotten-attack-surface/index.html
+--- a/blogs/api-security-forgotten-attack-surface/index.html	2026-12-11 11:28:39.767932600 +0530
++++ b/blogs/api-security-forgotten-attack-surface/index.html	2026-12-11 11:30:32.712105800 +0530
+@@ -235,6 +235,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/automating-reconnaissance-with-ai/index.html b/blogs/automating-reconnaissance-with-ai/index.html
+--- a/blogs/automating-reconnaissance-with-ai/index.html	2026-12-11 11:28:40.309131900 +0530
++++ b/blogs/automating-reconnaissance-with-ai/index.html	2026-12-11 11:30:32.712105800 +0530
+@@ -237,6 +237,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/benchmarking-llm-security-garak-pyrit/index.html b/blogs/benchmarking-llm-security-garak-pyrit/index.html
+--- a/blogs/benchmarking-llm-security-garak-pyrit/index.html	2026-12-11 11:28:40.856185900 +0530
++++ b/blogs/benchmarking-llm-security-garak-pyrit/index.html	2026-12-11 11:30:32.715257600 +0530
+@@ -239,6 +239,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/bias-fairness-testing-security/index.html b/blogs/bias-fairness-testing-security/index.html
+--- a/blogs/bias-fairness-testing-security/index.html	2026-12-11 11:28:41.390657400 +0530
++++ b/blogs/bias-fairness-testing-security/index.html	2026-12-11 11:30:32.715257600 +0530
+@@ -233,6 +233,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/cloud-misconfigurations/index.html b/blogs/cloud-misconfigurations/index.html
+--- a/blogs/cloud-misconfigurations/index.html	2026-12-11 11:28:41.924254700 +0530
++++ b/blogs/cloud-misconfigurations/index.html	2026-12-11 11:30:32.717334500 +0530
+@@ -239,6 +239,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/copilots-for-pentesters/index.html b/blogs/copilots-for-pentesters/index.html
+--- a/blogs/copilots-for-pentesters/index.html	2026-12-11 11:28:42.450608300 +0530
++++ b/blogs/copilots-for-pentesters/index.html	2026-12-11 11:30:32.717334500 +0530
+@@ -226,6 +226,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/data-poisoning-defend-training-set/index.html b/blogs/data-poisoning-defend-training-set/index.html
+--- a/blogs/data-poisoning-defend-training-set/index.html	2026-12-11 11:28:42.991971900 +0530
++++ b/blogs/data-poisoning-defend-training-set/index.html	2026-12-11 11:30:32.719344700 +0530
+@@ -236,6 +236,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/deepfakes-synthetic-media-fraud/index.html b/blogs/deepfakes-synthetic-media-fraud/index.html
+--- a/blogs/deepfakes-synthetic-media-fraud/index.html	2026-12-11 11:28:43.565695400 +0530
++++ b/blogs/deepfakes-synthetic-media-fraud/index.html	2026-12-11 11:30:32.719344700 +0530
+@@ -228,6 +228,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/defense-in-depth/index.html b/blogs/defense-in-depth/index.html
+--- a/blogs/defense-in-depth/index.html	2026-12-11 11:28:44.112806900 +0530
++++ b/blogs/defense-in-depth/index.html	2026-12-11 11:30:32.722140500 +0530
+@@ -239,6 +239,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/denial-of-wallet-llm-apps/index.html b/blogs/denial-of-wallet-llm-apps/index.html
+--- a/blogs/denial-of-wallet-llm-apps/index.html	2026-12-11 11:28:44.644379600 +0530
++++ b/blogs/denial-of-wallet-llm-apps/index.html	2026-12-11 11:30:32.722140500 +0530
+@@ -238,6 +238,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/detecting-malware-with-ml/index.html b/blogs/detecting-malware-with-ml/index.html
+--- a/blogs/detecting-malware-with-ml/index.html	2026-12-11 11:28:45.186940800 +0530
++++ b/blogs/detecting-malware-with-ml/index.html	2026-12-11 11:30:32.724938900 +0530
+@@ -228,6 +228,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/evaluating-chatbot-guardrails/index.html b/blogs/evaluating-chatbot-guardrails/index.html
+--- a/blogs/evaluating-chatbot-guardrails/index.html	2026-12-11 11:28:45.715768100 +0530
++++ b/blogs/evaluating-chatbot-guardrails/index.html	2026-12-11 11:30:32.724938900 +0530
+@@ -234,6 +234,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/fuzzing-machine-learning-models/index.html b/blogs/fuzzing-machine-learning-models/index.html
+--- a/blogs/fuzzing-machine-learning-models/index.html	2026-12-11 11:28:46.270763800 +0530
++++ b/blogs/fuzzing-machine-learning-models/index.html	2026-12-11 11:30:32.726945600 +0530
+@@ -239,6 +239,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/generating-test-cases-for-fuzzing/index.html b/blogs/generating-test-cases-for-fuzzing/index.html
+--- a/blogs/generating-test-cases-for-fuzzing/index.html	2026-12-11 11:28:46.800821700 +0530
++++ b/blogs/generating-test-cases-for-fuzzing/index.html	2026-12-11 11:30:32.726945600 +0530
+@@ -234,6 +234,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/guardrails-designing-safe-llm-output/index.html b/blogs/guardrails-designing-safe-llm-output/index.html
+--- a/blogs/guardrails-designing-safe-llm-output/index.html	2026-12-11 11:28:47.358626000 +0530
++++ b/blogs/guardrails-designing-safe-llm-output/index.html	2026-12-11 11:30:32.728954900 +0530
+@@ -228,6 +228,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/incident-response-first-60-minutes/index.html b/blogs/incident-response-first-60-minutes/index.html
+--- a/blogs/incident-response-first-60-minutes/index.html	2026-12-11 11:28:47.901342700 +0530
++++ b/blogs/incident-response-first-60-minutes/index.html	2026-12-11 11:30:32.728954900 +0530
+@@ -238,6 +238,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/jailbreaks-explained/index.html b/blogs/jailbreaks-explained/index.html
+--- a/blogs/jailbreaks-explained/index.html	2026-12-11 11:28:48.425838800 +0530
++++ b/blogs/jailbreaks-explained/index.html	2026-12-11 11:30:32.730966900 +0530
+@@ -237,6 +237,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/llm-penetration-testing-methodology/index.html b/blogs/llm-penetration-testing-methodology/index.html
+--- a/blogs/llm-penetration-testing-methodology/index.html	2026-12-11 11:28:48.968618100 +0530
++++ b/blogs/llm-penetration-testing-methodology/index.html	2026-12-11 11:30:32.731974000 +0530
+@@ -241,6 +241,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/llms-accelerate-vulnerability-triage/index.html b/blogs/llms-accelerate-vulnerability-triage/index.html
+--- a/blogs/llms-accelerate-vulnerability-triage/index.html	2026-12-11 11:28:49.490818000 +0530
++++ b/blogs/llms-accelerate-vulnerability-triage/index.html	2026-12-11 11:30:32.731974000 +0530
+@@ -239,6 +239,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/llms-in-the-soc/index.html b/blogs/llms-in-the-soc/index.html
+--- a/blogs/llms-in-the-soc/index.html	2026-12-11 11:28:50.060718000 +0530
++++ b/blogs/llms-in-the-soc/index.html	2026-12-11 11:30:32.733995700 +0530
+@@ -238,6 +238,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/measuring-hallucination-test-design/index.html b/blogs/measuring-hallucination-test-design/index.html
+--- a/blogs/measuring-hallucination-test-design/index.html	2026-12-11 11:28:50.585875900 +0530
++++ b/blogs/measuring-hallucination-test-design/index.html	2026-12-11 11:30:32.735003700 +0530
+@@ -241,6 +241,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/mfa-not-optional/index.html b/blogs/mfa-not-optional/index.html
+--- a/blogs/mfa-not-optional/index.html	2026-12-11 11:28:51.130758800 +0530
++++ b/blogs/mfa-not-optional/index.html	2026-12-11 11:30:32.735003700 +0530
+@@ -232,6 +232,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/ml-anomaly-detection-network-traffic/index.html b/blogs/ml-anomaly-detection-network-traffic/index.html
+--- a/blogs/ml-anomaly-detection-network-traffic/index.html	2026-12-11 11:28:51.793781400 +0530
++++ b/blogs/ml-anomaly-detection-network-traffic/index.html	2026-12-11 11:30:32.737023700 +0530
+@@ -239,6 +239,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/model-inversion-membership-inference/index.html b/blogs/model-inversion-membership-inference/index.html
+--- a/blogs/model-inversion-membership-inference/index.html	2026-12-11 11:28:52.398918600 +0530
++++ b/blogs/model-inversion-membership-inference/index.html	2026-12-11 11:30:32.738839400 +0530
+@@ -228,6 +228,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/natural-language-to-detection-rules/index.html b/blogs/natural-language-to-detection-rules/index.html
+--- a/blogs/natural-language-to-detection-rules/index.html	2026-12-11 11:28:52.983937000 +0530
++++ b/blogs/natural-language-to-detection-rules/index.html	2026-12-11 11:30:32.738839400 +0530
+@@ -234,6 +234,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/owasp-top-10-for-llm-applications/index.html b/blogs/owasp-top-10-for-llm-applications/index.html
+--- a/blogs/owasp-top-10-for-llm-applications/index.html	2026-12-11 11:28:53.511549900 +0530
++++ b/blogs/owasp-top-10-for-llm-applications/index.html	2026-12-11 11:30:32.738839400 +0530
+@@ -237,6 +237,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/password-hygiene-passkeys/index.html b/blogs/password-hygiene-passkeys/index.html
+--- a/blogs/password-hygiene-passkeys/index.html	2026-12-11 11:28:54.043441100 +0530
++++ b/blogs/password-hygiene-passkeys/index.html	2026-12-11 11:30:32.741906700 +0530
+@@ -240,6 +240,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/prompt-injection-new-sql-injection/index.html b/blogs/prompt-injection-new-sql-injection/index.html
+--- a/blogs/prompt-injection-new-sql-injection/index.html	2026-12-11 11:28:54.581503600 +0530
++++ b/blogs/prompt-injection-new-sql-injection/index.html	2026-12-11 11:30:32.741906700 +0530
+@@ -236,6 +236,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/protecting-vector-databases/index.html b/blogs/protecting-vector-databases/index.html
+--- a/blogs/protecting-vector-databases/index.html	2026-12-11 11:28:55.121712800 +0530
++++ b/blogs/protecting-vector-databases/index.html	2026-12-11 11:30:32.741906700 +0530
+@@ -234,6 +234,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/red-teaming-multimodal-models/index.html b/blogs/red-teaming-multimodal-models/index.html
+--- a/blogs/red-teaming-multimodal-models/index.html	2026-12-11 11:28:55.651502400 +0530
++++ b/blogs/red-teaming-multimodal-models/index.html	2026-12-11 11:30:32.741906700 +0530
+@@ -239,6 +239,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/regression-testing-guardrails-model-updates/index.html b/blogs/regression-testing-guardrails-model-updates/index.html
+--- a/blogs/regression-testing-guardrails-model-updates/index.html	2026-12-11 11:28:56.194594700 +0530
++++ b/blogs/regression-testing-guardrails-model-updates/index.html	2026-12-11 11:30:32.741906700 +0530
+@@ -240,6 +240,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/secrets-management-for-ai-apps/index.html b/blogs/secrets-management-for-ai-apps/index.html
+--- a/blogs/secrets-management-for-ai-apps/index.html	2026-12-11 11:28:56.735041400 +0530
++++ b/blogs/secrets-management-for-ai-apps/index.html	2026-12-11 11:30:32.746761700 +0530
+@@ -238,6 +238,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/securing-ai-agents-that-take-actions/index.html b/blogs/securing-ai-agents-that-take-actions/index.html
+--- a/blogs/securing-ai-agents-that-take-actions/index.html	2026-12-11 11:28:57.274158900 +0530
++++ b/blogs/securing-ai-agents-that-take-actions/index.html	2026-12-11 11:30:32.746761700 +0530
+@@ -234,6 +234,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/securing-software-supply-chain/index.html b/blogs/securing-software-supply-chain/index.html
+--- a/blogs/securing-software-supply-chain/index.html	2026-12-11 11:28:57.801919700 +0530
++++ b/blogs/securing-software-supply-chain/index.html	2026-12-11 11:30:32.746761700 +0530
+@@ -230,6 +230,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/securing-the-rag-pipeline/index.html b/blogs/securing-the-rag-pipeline/index.html
+--- a/blogs/securing-the-rag-pipeline/index.html	2026-12-11 11:28:58.332763100 +0530
++++ b/blogs/securing-the-rag-pipeline/index.html	2026-12-11 11:30:32.746761700 +0530
+@@ -230,6 +230,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/security-first-culture/index.html b/blogs/security-first-culture/index.html
+--- a/blogs/security-first-culture/index.html	2026-12-11 11:28:58.891753500 +0530
++++ b/blogs/security-first-culture/index.html	2026-12-11 11:30:32.746761700 +0530
+@@ -234,6 +234,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/shadow-ai-unsanctioned-tools/index.html b/blogs/shadow-ai-unsanctioned-tools/index.html
+--- a/blogs/shadow-ai-unsanctioned-tools/index.html	2026-12-11 11:28:59.433739400 +0530
++++ b/blogs/shadow-ai-unsanctioned-tools/index.html	2026-12-11 11:30:32.751816400 +0530
+@@ -229,6 +229,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/social-engineering-human-firewall/index.html b/blogs/social-engineering-human-firewall/index.html
+--- a/blogs/social-engineering-human-firewall/index.html	2026-12-11 11:28:59.961708100 +0530
++++ b/blogs/social-engineering-human-firewall/index.html	2026-12-11 11:30:32.751816400 +0530
+@@ -238,6 +238,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/testing-ai-agents-tool-abuse/index.html b/blogs/testing-ai-agents-tool-abuse/index.html
+--- a/blogs/testing-ai-agents-tool-abuse/index.html	2026-12-11 11:29:00.505071700 +0530
++++ b/blogs/testing-ai-agents-tool-abuse/index.html	2026-12-11 11:30:32.751816400 +0530
+@@ -240,6 +240,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/testing-for-prompt-leakage/index.html b/blogs/testing-for-prompt-leakage/index.html
+--- a/blogs/testing-for-prompt-leakage/index.html	2026-12-11 11:29:01.046429200 +0530
++++ b/blogs/testing-for-prompt-leakage/index.html	2026-12-11 11:30:32.753990300 +0530
+@@ -233,6 +233,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/testing-rag-indirect-prompt-injection/index.html b/blogs/testing-rag-indirect-prompt-injection/index.html
+--- a/blogs/testing-rag-indirect-prompt-injection/index.html	2026-12-11 11:29:01.585240200 +0530
++++ b/blogs/testing-rag-indirect-prompt-injection/index.html	2026-12-11 11:30:32.753990300 +0530
+@@ -241,6 +241,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/threat-intelligence-at-scale-ai/index.html b/blogs/threat-intelligence-at-scale-ai/index.html
+--- a/blogs/threat-intelligence-at-scale-ai/index.html	2026-12-11 11:29:02.126014300 +0530
++++ b/blogs/threat-intelligence-at-scale-ai/index.html	2026-12-11 11:30:32.753990300 +0530
+@@ -234,6 +234,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/threat-led-ai-penetration-testing/index.html b/blogs/threat-led-ai-penetration-testing/index.html
+--- a/blogs/threat-led-ai-penetration-testing/index.html	2026-12-11 11:29:02.651496200 +0530
++++ b/blogs/threat-led-ai-penetration-testing/index.html	2026-12-11 11:30:32.753990300 +0530
+@@ -240,6 +240,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/understanding-mitre-attack/index.html b/blogs/understanding-mitre-attack/index.html
+--- a/blogs/understanding-mitre-attack/index.html	2026-12-11 11:29:03.201709000 +0530
++++ b/blogs/understanding-mitre-attack/index.html	2026-12-11 11:30:32.753990300 +0530
+@@ -238,6 +238,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/vulnerability-to-patch-remediation/index.html b/blogs/vulnerability-to-patch-remediation/index.html
+--- a/blogs/vulnerability-to-patch-remediation/index.html	2026-12-11 11:29:03.719221800 +0530
++++ b/blogs/vulnerability-to-patch-remediation/index.html	2026-12-11 11:30:32.753990300 +0530
+@@ -235,6 +235,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/blogs/zero-trust-explained/index.html b/blogs/zero-trust-explained/index.html
+--- a/blogs/zero-trust-explained/index.html	2026-12-11 11:29:04.251626100 +0530
++++ b/blogs/zero-trust-explained/index.html	2026-12-11 11:30:32.753990300 +0530
+@@ -241,6 +241,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/contact/index.html b/contact/index.html
+--- a/contact/index.html	2026-12-11 11:29:04.784917900 +0530
++++ b/contact/index.html	2026-12-11 11:30:32.753990300 +0530
+@@ -386,6 +386,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/continuous-ai-assurance/index.html b/continuous-ai-assurance/index.html
+--- a/continuous-ai-assurance/index.html	2026-12-11 11:29:05.331595500 +0530
++++ b/continuous-ai-assurance/index.html	2026-12-11 11:30:32.762046400 +0530
+@@ -276,6 +276,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/eu-ai-act-testing/index.html b/eu-ai-act-testing/index.html
+--- a/eu-ai-act-testing/index.html	2026-12-11 11:29:05.861538500 +0530
++++ b/eu-ai-act-testing/index.html	2026-12-11 11:30:32.762046400 +0530
+@@ -455,6 +455,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/index.html b/index.html
+--- a/index.html	2026-12-11 11:29:06.403868100 +0530
++++ b/index.html	2026-12-11 11:30:32.791717100 +0530
+@@ -784,6 +784,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+@@ -838,6 +839,12 @@
+             "@id": "https://vantixia.in/#organization",
+             "name": "Vantixia",
+             "legalName": "Vantixia Cybersecurity",
++            "subOrganization": {
++                "@id": "https://tech.vantixia.in/#organization",
++                "@type": "Organization",
++                "name": "Vantixia Technologies",
++                "url": "https://tech.vantixia.in/"
++            },
+             "url": "https://vantixia.in/",
+             "logo": {
+                 "@type": "ImageObject",
+diff -ruN a/iso-42001-penetration-testing/index.html b/iso-42001-penetration-testing/index.html
+--- a/iso-42001-penetration-testing/index.html	2026-12-11 11:29:06.942963400 +0530
++++ b/iso-42001-penetration-testing/index.html	2026-12-11 11:30:32.762046400 +0530
+@@ -369,6 +369,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/privacy/index.html b/privacy/index.html
+--- a/privacy/index.html	2026-12-11 11:29:07.495292000 +0530
++++ b/privacy/index.html	2026-12-11 11:30:32.762046400 +0530
+@@ -157,6 +157,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/research/cve-2026-100682-budibase-arbitrary-file-write-rce/index.html b/research/cve-2026-100682-budibase-arbitrary-file-write-rce/index.html
+--- a/research/cve-2026-100682-budibase-arbitrary-file-write-rce/index.html	2026-12-11 11:29:08.022065700 +0530
++++ b/research/cve-2026-100682-budibase-arbitrary-file-write-rce/index.html	2026-12-11 11:30:32.762046400 +0530
+@@ -550,6 +550,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/research/cve-2026-109962-froxlor-reseller-missing-authorization/index.html b/research/cve-2026-109962-froxlor-reseller-missing-authorization/index.html
+--- a/research/cve-2026-109962-froxlor-reseller-missing-authorization/index.html	2026-12-11 11:29:08.601947200 +0530
++++ b/research/cve-2026-109962-froxlor-reseller-missing-authorization/index.html	2026-12-11 11:30:32.762046400 +0530
+@@ -520,6 +520,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/research/cve-2026-124428-craft-cms-icon-svg-arbitrary-file-read/index.html b/research/cve-2026-124428-craft-cms-icon-svg-arbitrary-file-read/index.html
+--- a/research/cve-2026-124428-craft-cms-icon-svg-arbitrary-file-read/index.html	2026-12-11 11:29:09.233733500 +0530
++++ b/research/cve-2026-124428-craft-cms-icon-svg-arbitrary-file-read/index.html	2026-12-11 11:30:32.770095800 +0530
+@@ -517,6 +517,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/research/cve-2026-137522-tooljet-unauthenticated-draft-query-execution/index.html b/research/cve-2026-137522-tooljet-unauthenticated-draft-query-execution/index.html
+--- a/research/cve-2026-137522-tooljet-unauthenticated-draft-query-execution/index.html	2026-12-11 11:29:09.771815900 +0530
++++ b/research/cve-2026-137522-tooljet-unauthenticated-draft-query-execution/index.html	2026-12-11 11:30:32.770095800 +0530
+@@ -440,6 +440,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/research/cve-2026-137961-budibase-filesystem-oracle-directory-deletion/index.html b/research/cve-2026-137961-budibase-filesystem-oracle-directory-deletion/index.html
+--- a/research/cve-2026-137961-budibase-filesystem-oracle-directory-deletion/index.html	2026-12-11 11:29:10.311825000 +0530
++++ b/research/cve-2026-137961-budibase-filesystem-oracle-directory-deletion/index.html	2026-12-11 11:30:32.771646900 +0530
+@@ -433,6 +433,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/research/cve-2026-137963-tooljet-helm-hardcoded-jwt-encryption-keys/index.html b/research/cve-2026-137963-tooljet-helm-hardcoded-jwt-encryption-keys/index.html
+--- a/research/cve-2026-137963-tooljet-helm-hardcoded-jwt-encryption-keys/index.html	2026-12-11 11:29:10.851940900 +0530
++++ b/research/cve-2026-137963-tooljet-helm-hardcoded-jwt-encryption-keys/index.html	2026-12-11 11:30:32.771646900 +0530
+@@ -404,6 +404,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/research/cve-2026-137964-tooljet-release-workflow-command-injection/index.html b/research/cve-2026-137964-tooljet-release-workflow-command-injection/index.html
+--- a/research/cve-2026-137964-tooljet-release-workflow-command-injection/index.html	2026-12-11 11:29:11.391802300 +0530
++++ b/research/cve-2026-137964-tooljet-release-workflow-command-injection/index.html	2026-12-11 11:30:32.774718700 +0530
+@@ -420,6 +420,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/research/index.html b/research/index.html
+--- a/research/index.html	2026-12-11 11:29:11.922098700 +0530
++++ b/research/index.html	2026-12-11 11:30:32.774718700 +0530
+@@ -427,6 +427,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/sample-report/index.html b/sample-report/index.html
+--- a/sample-report/index.html	2026-12-11 11:29:12.451864600 +0530
++++ b/sample-report/index.html	2026-12-11 11:30:32.774718700 +0530
+@@ -295,6 +295,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/security-policy/index.html b/security-policy/index.html
+--- a/security-policy/index.html	2026-12-11 11:29:13.011957900 +0530
++++ b/security-policy/index.html	2026-12-11 11:30:32.774718700 +0530
+@@ -157,6 +157,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/services/cloud-config-audit/index.html b/services/cloud-config-audit/index.html
+--- a/services/cloud-config-audit/index.html	2026-12-11 11:29:13.581690800 +0530
++++ b/services/cloud-config-audit/index.html	2026-12-11 11:30:32.774718700 +0530
+@@ -297,6 +297,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/services/corporate-security-training/index.html b/services/corporate-security-training/index.html
+--- a/services/corporate-security-training/index.html	2026-12-11 11:29:14.122096600 +0530
++++ b/services/corporate-security-training/index.html	2026-12-11 11:30:32.774718700 +0530
+@@ -258,6 +258,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/services/genai-llm-pentest/index.html b/services/genai-llm-pentest/index.html
+--- a/services/genai-llm-pentest/index.html	2026-12-11 11:29:14.661947700 +0530
++++ b/services/genai-llm-pentest/index.html	2026-12-11 11:30:32.774718700 +0530
+@@ -777,6 +777,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/services/index.html b/services/index.html
+--- a/services/index.html	2026-12-11 11:29:15.191845100 +0530
++++ b/services/index.html	2026-12-11 11:30:32.781896000 +0530
+@@ -606,6 +606,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/services/infrastructure-pentest/index.html b/services/infrastructure-pentest/index.html
+--- a/services/infrastructure-pentest/index.html	2026-12-11 11:29:15.722039000 +0530
++++ b/services/infrastructure-pentest/index.html	2026-12-11 11:30:32.782926700 +0530
+@@ -300,6 +300,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/services/mobile-app-pentest/index.html b/services/mobile-app-pentest/index.html
+--- a/services/mobile-app-pentest/index.html	2026-12-11 11:29:16.278797500 +0530
++++ b/services/mobile-app-pentest/index.html	2026-12-11 11:30:32.783560600 +0530
+@@ -300,6 +300,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/services/secure-code-review/index.html b/services/secure-code-review/index.html
+--- a/services/secure-code-review/index.html	2026-12-11 11:29:16.801891500 +0530
++++ b/services/secure-code-review/index.html	2026-12-11 11:30:32.791717100 +0530
+@@ -259,6 +259,7 @@
+                     </article>
+                 </div>
+                 <p class="follow-cta">Related research: <a href="/research/cve-2026-100682-budibase-arbitrary-file-write-rce/">CVE-2026-100682: Budibase ZIP symlink to root</a>, <a href="/research/cve-2026-124428-craft-cms-icon-svg-arbitrary-file-read/">CVE-2026-124428: Craft CMS file read</a>, <a href="/blogs/securing-software-supply-chain/">software supply chain security</a></p>
++                <p class="follow-cta">Need the fixes built as well? <a href="https://tech.vantixia.in/services/secure-code-review/">Vantixia Technologies</a>, our engineering practice, runs pre-release penetration testing with engineers on hand to fix what is found.</p>
+             </div>
+         </section>
+ 
+@@ -299,6 +300,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/services/social-engineering-pentest/index.html b/services/social-engineering-pentest/index.html
+--- a/services/social-engineering-pentest/index.html	2026-12-11 11:29:17.361793600 +0530
++++ b/services/social-engineering-pentest/index.html	2026-12-11 11:30:32.786116500 +0530
+@@ -330,6 +330,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/services/web-app-pentest/index.html b/services/web-app-pentest/index.html
+--- a/services/web-app-pentest/index.html	2026-12-11 11:29:17.898040200 +0530
++++ b/services/web-app-pentest/index.html	2026-12-11 11:30:32.791717100 +0530
+@@ -269,6 +269,7 @@
+                     </article>
+                 </div>
+                 <p class="follow-cta">Related research: <a href="/research/cve-2026-124428-craft-cms-icon-svg-arbitrary-file-read/">CVE-2026-124428 in Craft CMS</a>, <a href="/research/cve-2026-109962-froxlor-reseller-missing-authorization/">CVE-2026-109962 in Froxlor</a>, <a href="/research/cve-2026-100682-budibase-arbitrary-file-write-rce/">CVE-2026-100682 in Budibase</a></p>
++                <p class="follow-cta">Building a new web app? <a href="https://tech.vantixia.in/services/web-apps/">Vantixia Technologies</a>, our engineering practice, builds secure web applications and has them tested here before release.</p>
+             </div>
+         </section>
+ 
+@@ -309,6 +310,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>
+diff -ruN a/terms/index.html b/terms/index.html
+--- a/terms/index.html	2026-12-11 11:29:18.491638400 +0530
++++ b/terms/index.html	2026-12-11 11:30:32.786116500 +0530
+@@ -149,6 +149,7 @@
+                         <a href="/about/">About us</a>
+                         <a href="/blog.html">Blog</a>
+                         <a href="/contact/">Contact</a>
++                        <a href="https://tech.vantixia.in/">Vantixia Technologies (software engineering)</a>
+                     </div>
+                 </div>
+                 <div>

@@ -33,29 +33,29 @@ colors:
   white: "#ffffff"
 typography:
   display:
-    fontFamily: "Chakra Petch, sans-serif"
+    fontFamily: "Chakra Petch, Chakra Petch Fallback, sans-serif"
     fontSize: "clamp(2.2rem, 5.5vw, 4.2rem)"
     fontWeight: 700
     lineHeight: 1.15
     letterSpacing: "0.01em"
   hero:
-    fontFamily: "Chakra Petch, sans-serif"
+    fontFamily: "Chakra Petch, Chakra Petch Fallback, sans-serif"
     fontSize: "clamp(1.9rem, 3.5vw, 3rem)"
     fontWeight: 700
     lineHeight: 1.1
     letterSpacing: "0.01em"
   headline:
-    fontFamily: "Chakra Petch, sans-serif"
+    fontFamily: "Chakra Petch, Chakra Petch Fallback, sans-serif"
     fontSize: "clamp(1.7rem, 3.4vw, 2.6rem)"
     fontWeight: 600
     lineHeight: 1.15
   title:
-    fontFamily: "Chakra Petch, sans-serif"
+    fontFamily: "Chakra Petch, Chakra Petch Fallback, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 600
     lineHeight: 1.15
   body:
-    fontFamily: "IBM Plex Sans, sans-serif"
+    fontFamily: "IBM Plex Sans, IBM Plex Sans Fallback, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.7
@@ -65,12 +65,12 @@ typography:
     fontWeight: 400
     letterSpacing: "0.22em"
   button:
-    fontFamily: "Chakra Petch, sans-serif"
+    fontFamily: "Chakra Petch, Chakra Petch Caps Fallback, sans-serif"
     fontSize: "0.92rem"
     fontWeight: 600
     letterSpacing: "0.08em"
   wordmark:
-    fontFamily: "Orbitron, sans-serif"
+    fontFamily: "Orbitron, Orbitron Fallback, sans-serif"
     fontWeight: 700
     letterSpacing: "0.15em"
 rounded:
@@ -138,6 +138,7 @@ The text styling follows vantixia.in (owner decision, 2026-12-11; spec in `docs/
 - **Orbitron** 700: the wordmark only, tracked 0.15em.
 - Two-tone hero: the second sentence on its own line in `--blue-text`. Gradient text only on the 404 code. No glitch effects.
 - Every family, size, weight, tracking and leading is a custom property (`--font-*`, `--fw-*`, `--lh-*`, `--ls-*`, role tokens such as `--h1-size`, `--btn-size`, `--eyebrow-size`). Metric-matched Arial fallbacks per weight (and a caps-tuned one for uppercase roles) keep CLS at 0.
+- **Fallback faces** (local Arial with `size-adjust` and ascent/descent overrides, declared in `css/site.css` layer tokens; never a different design, only the stand-in while a web font loads): **Chakra Petch Fallback** (one per weight 500, 600, 700, tuned on mixed-case text), **Chakra Petch Caps Fallback** (500, 600, 700, tuned on capitals for the uppercase roles), **IBM Plex Sans Fallback** (400, 500, 600) and **Orbitron Fallback** (700). Each sits second in its family's stack, straight after the web font.
 
 ## Layout
 

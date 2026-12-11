@@ -332,6 +332,9 @@ The mark's strokes lean 33.2 degrees off vertical (measured from the PNG: 0.655 
 | `.section--v` | Add to a `.section`: the glyph stands on the section's top rule at the content edge. | Home: Built, Then Broken and The Difference. At most two per page. |
 | footer rule | The same glyph on the footer's top rule (automatic, every page). | Shared footer. |
 | `.cta-band--v` | The glyph at poster scale, cropped by the band's lower right edge, with parallax. | Home CTA band only (other pages keep the plain band for now). |
+| `.page-hero--v` | The same poster-scale glyph standing on the inner page hero's bottom rule at the right edge, its lower half cropped by the rule, at 15% opacity (text over it stays above 6.9 : 1). Fades in once on load; with `data-parallax="hero"` on the section it drifts up 3rem as the hero scrolls away. | Every inner page hero except the legal pages. Articles have it without `data-parallax` (fade only). |
+| `.section--v[data-parallax="stroke"]` | The divider glyph slides down its own stroke angle into its place on the rule as the section's top rises to mid-viewport (scroll-linked, not timed). At rest without JS and under reduced motion. | Services: the security-first audit band. Each service page: the "Security Built Into" section. |
+| `.timeline__step--secure` | The Secure stage's node fills red instead of blue on the process timeline. | Process page. |
 | `.v-trace` | An SVG line trace of the mark in its own 157 by 120 coordinates: per stroke, a `.v-trace__fill` (light fill) and a `.v-trace__line` (hairline, `pathLength="1"`). Piece colour from `.v-trace__piece--blue` / `--red`; `.v-trace__d1` to `__d3` stagger the draw. In the hero the trace is three stacked SVGs in one box (`.v-trace__layer--guides`, `.v-trace__layer--fills`, then the hairlines), so the fades and parallax run as composited opacity and transform and only the hairlines repaint while drawing; the guides are long hairlines that continue the stroke edges. | Hero (`.v-trace--hero`), 404 (`.v-trace--broken`, the red stroke dashed and knocked out of place), Home sequence (`.v-trace--seq`). |
 | `.sequence__step::before` | The glyph as a list marker beside the active step's number. | Home sequence, pinned mode. |
 
@@ -358,12 +361,16 @@ Rules:
 | Heading wipe | `data-reveal="wipe"` on an `h2` | A cover in the band's colour shrinks away to the right, led by a blue hairline (CSS `view()`, else IntersectionObserver). On a raised band the cover colour is set automatically (`.section--raised`, `.cta-band`); elsewhere set `--wipe-bg`. |
 | Parallax | `data-parallax` on the element whose `transform` reads `--parallax` (`hero` for the hero mark) | The diagonal strokes drift up to 2.5rem against the scroll (CSS `view()`, else JS writes `--parallax`, -1 to 1). |
 | Pinned sequence | `<section class="section sequence" data-sequence>` with `.sequence__stage`, `.sequence__steps > li[data-step]`, `.sequence__figure` (see the markup comment in `site.css`) | On screens at least 60rem wide and 40rem tall, JS adds `.is-pinned`: the section becomes tall, the stage sticks under the header, and `data-step` (1 to 5) plus `aria-current="step"` follow the native scroll. CSS changes the figure per step: sketch outlines, then the blue strokes, then the red stroke strikes in at Attack, complete at Release. Otherwise it is a stacked list with the complete figure. |
+| Stroke accent | `data-parallax="stroke"` on a `.section--v` | The divider glyph slides into place along the mark's angle as the section rises to mid-viewport (CSS named view timeline `--stroke`, else JS writes `--parallax` from 1 to 0). |
+| Page hero | `class="page-hero page-hero--v" data-parallax="hero"` | The hero glyph fades in on load and drifts up as the hero exits (CSS view timeline `--page-hero`, else JS writes `--parallax` from 0 to 1 using the closest `.hero` or `.page-hero`). |
+| Process timeline | `data-timeline` on `ol.timeline`, `data-reveal="step"` on each `li.timeline__step` | A blue line (`.timeline::after`) grows over the grey rail with its tip at the middle of the viewport; each stage's node fills as the tip reaches it (red at `.timeline__step--secure`), and each stage's numeral then content rise in as it enters. CSS view timelines where supported; otherwise JS adds `.is-drawing`, writes `--draw` (0 to 1) and toggles `.is-reached`, and the stages use the plain fade and rise. Without JS and under reduced motion the line and nodes are complete. |
 | Load draw | `.v-trace--hero` / `.v-trace--broken` | The trace draws itself once on load (stroke-dashoffset, 1.2s, staggered), then its fill and guide layers fade in. Keep this the only load animation on a page: on Home, splitting it into composited layers took mobile Lighthouse total blocking time from about 600ms to under 100ms. |
 
 ### Using it on a page
 
 1. Make sure the page head has `<script src="/js/site.js" defer></script>` then `<script src="/js/motion.js" defer></script>` (the page template has both). The progress bar comes with the header partial.
-2. Pick at most one heading or list reveal per section: `data-reveal="wipe"` on the section `h2`, `data-reveal="rows"` on an index list.
+2. Pick at most one heading or list reveal per section: `data-reveal="wipe"` on the section `h2`, `data-reveal="rows"` on an index list. Inner page heroes take `page-hero--v` (plus `data-parallax="hero"` except on articles); never wipe the `h1`, it is the largest paint.
+   Articles: nothing in the article body moves (no wipes on body headings, asides or the CTA band); the hero glyph fade and the reading progress bar are the only motion. Legal pages: theme colours only (blue section numbers), no motif and no reveals.
 3. Use `.section--v` on at most two section boundaries per page.
 4. Check the page with reduced motion on (DevTools rendering panel) and with JS off: everything must read in full.
 5. Run `npm run sync`, `npm run lint`, then the Playwright suite (`tests/e2e/motion-404.spec.ts` covers reduced motion).
@@ -380,3 +387,17 @@ Home, header, footer and 404 only; other pages pick up the token changes but kee
 - **Home reveals:** headings use the wipe; the services list uses rows.
 - **404:** the V trace with its red stroke dashed and knocked out of place.
 - **Reveal code** moved from `js/site.js` to `js/motion.js` (one observer per page).
+
+## Changes From Brand and Motion Upgrade, Stage 2 (2026-12-11)
+
+The U1 primitives carried to the inner pages; no new system, one new fallback task in `js/motion.js` (`initTimeline`).
+
+- **Inner page heroes:** `.page-hero--v` on Services, the eight service pages, Process, Engagements, About, FAQ, Contact, Insights and the three articles; `data-parallax="hero"` on all but the articles. The JS parallax fallback now finds `.page-hero` as well as `.hero`.
+- **Heading wipes:** `data-reveal="wipe"` on every plain section `h2` (and the CTA band `h2`) on those pages except the articles. Card titles, the founder name, the contact aside title and post titles stay still.
+- **Services:** the ledger uses `data-reveal="rows"` (was `rule`); the audit band is a `.section--v` with the scroll-tied stroke. **Service pages:** the security section is a `.section--v` with the scroll-tied stroke; Related Services uses `rows`.
+- **Process:** the timeline draws with the scroll (`data-timeline`, `data-reveal="step"`, `.timeline__step--secure`).
+- **Legal pages:** section numbers (`.prose__num`) in `--blue-text` (8.42 : 1); no motif, no reveals.
+- **Rows and stages never sit half-transparent:** on CSS view timelines, `rows` (Home too) and `step` now rise across their range but are shown in one step (`steps(1, jump-start)`) as they cross the viewport's bottom edge. A partly faded row measured 1.2 : 1 in Lighthouse (axe checks off-screen text too), so a scroll-linked fade on text is not allowed.
+- **Font fallback for weight 500:** a second `Instrument Sans Fallback` face (Arial at 104.7%) for 500 and 600. Arial has no medium weight, so buttons rendered narrower before the swap and a hero button pair rewrapped at about 1350px wide (CLS 0.08 on Process). Now 0.0001.
+- **New reveal kind:** `data-reveal="step"`, handled by CSS view timelines where supported and by the plain fade and rise elsewhere.
+- **Tests:** `tests/e2e/motion-404.spec.ts` checks reduced motion on Services, Process and an article too, and that the process line draws with the scroll and ends complete.

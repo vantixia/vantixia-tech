@@ -9,7 +9,12 @@
   - Reading progress bar ([data-progress], in the header partial): CSS scroll()
     timeline where supported, otherwise --progress is written here.
   - Parallax on the diagonal strokes ([data-parallax]): CSS view timelines where
-    supported, otherwise --parallax (-1 to 1, transform only) is written here.
+    supported, otherwise --parallax (transform only) is written here. "hero" (Home
+    hero, inner page heroes) moves only as the hero scrolls away; "stroke" (a
+    .section--v divider) slides into place as its section rises to mid-viewport.
+  - Process timeline ([data-timeline]): CSS view timelines where supported,
+    otherwise .is-drawing, --draw (0 to 1) and .is-reached on each stage are set
+    here, so the line's tip follows the middle of the viewport.
   - Built, Then Broken ([data-sequence]): on wide, tall-enough screens the section
     is pinned with position: sticky and data-step follows the native scroll.
 
@@ -76,8 +81,8 @@
     var items = [];
     all.forEach(function (el) {
       var kind = el.getAttribute("data-reveal");
-      // CSS view timelines already handle these two
-      if (hasViewTimeline && (kind === "rows" || kind === "wipe")) return;
+      // CSS view timelines already handle these three
+      if (hasViewTimeline && (kind === "rows" || kind === "wipe" || kind === "step")) return;
       items.push(el);
     });
     if (!items.length) return;
@@ -143,7 +148,8 @@
 
   /* ---------- Parallax on the diagonal strokes (fallback) ---------- */
   // --parallax runs from 1 (element entering at the bottom) to -1 (leaving at the top),
-  // the same range the CSS view timelines cover. The hero only moves as it exits.
+  // the same range the CSS view timelines cover. A hero only moves as it exits (0 to 1);
+  // a stroke runs from 1 (top at the bottom of the viewport) to 0 (top at mid-viewport).
   function initParallax() {
     if (hasScrollTimeline && hasViewTimeline) return;
     var els = doc.querySelectorAll("[data-parallax]");
@@ -154,15 +160,55 @@
         var rect = el.getBoundingClientRect();
         if (rect.bottom < -viewport || rect.top > viewport * 2) return;
         var value;
-        if (el.getAttribute("data-parallax") === "hero") {
-          var hero = el.closest(".hero") || el;
+        var kind = el.getAttribute("data-parallax");
+        if (kind === "hero") {
+          var hero = el.closest(".hero, .page-hero") || el;
           var box = hero.getBoundingClientRect();
           value = clamp(-box.top / Math.max(box.height, 1), 0, 1);
+        } else if (kind === "stroke") {
+          value = clamp((rect.top - viewport / 2) / (viewport / 2), 0, 1);
         } else {
           var p = (viewport - rect.top) / (viewport + rect.height);
           value = 1 - 2 * clamp(p, 0, 1);
         }
         el.style.setProperty("--parallax", value.toFixed(4));
+      });
+    });
+  }
+
+  /* ---------- Process timeline (fallback) ---------- */
+  // The line's tip and the node fills follow the middle of the viewport, as the CSS
+  // view timelines do. All boxes are read before anything is written.
+  function initTimeline() {
+    if (hasScrollTimeline && hasViewTimeline) return;
+    var lines = doc.querySelectorAll("[data-timeline]");
+    if (!lines.length) return;
+    // Matches the node's offset from the top of its stage (about 2rem)
+    var nodeOffset = 32;
+    lines.forEach(function (line) {
+      line.classList.add("is-drawing");
+    });
+    addTask(function (getViewport) {
+      var middle = getViewport() / 2;
+      lines.forEach(function (line) {
+        var rect = line.getBoundingClientRect();
+        var steps = line.querySelectorAll(".timeline__step");
+        var reached = [];
+        steps.forEach(function (step) {
+          reached.push(step.getBoundingClientRect().top + nodeOffset <= middle);
+        });
+        var draw = clamp((middle - rect.top) / Math.max(rect.height, 1), 0, 1);
+        line.style.setProperty("--draw", draw.toFixed(4));
+        steps.forEach(function (step, i) {
+          step.classList.toggle("is-reached", reached[i]);
+        });
+      });
+    });
+    // Switching to reduced motion mid-visit shows the complete line (the CSS does
+    // the rest); switching back resumes drawing on the next scroll.
+    onChange(reduceMotion, function (event) {
+      lines.forEach(function (line) {
+        line.classList.toggle("is-drawing", !event.matches);
       });
     });
   }
@@ -231,6 +277,7 @@
     initReveal();
     initProgress();
     initParallax();
+    initTimeline();
     initSequence();
   }
 

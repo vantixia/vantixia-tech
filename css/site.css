@@ -104,6 +104,18 @@
   descent-override: 24.78%;
   line-gap-override: 0%;
 }
+/* Arial has no 500, so medium text (buttons, nav) fell back narrower than the web
+   font and a hero button pair could rewrap on swap (layout shift at about 1350px).
+   A wider fallback for 500 keeps the line breaks the same. */
+@font-face {
+  font-family: "Instrument Sans Fallback";
+  src: local("Arial"), local("ArialMT"), local("Helvetica");
+  font-weight: 500 600;
+  size-adjust: 104.7%;
+  ascent-override: 92.65%;
+  descent-override: 23.88%;
+  line-gap-override: 0%;
+}
 
 /* ---------- Tokens ---------- */
 :root {
@@ -3450,7 +3462,8 @@ ul.checklist,
   font-size: var(--step--2);
   font-weight: 400;
   letter-spacing: 0.02em;
-  color: var(--faint);
+  /* Brand blue tint (8.42 : 1 on --ink); legal pages carry the theme without motion */
+  color: var(--blue-text);
 }
 
 .prose--legal h2 {
@@ -3542,6 +3555,7 @@ ul.checklist,
 .section--v::before,
 .site-footer::before,
 .cta-band--v::after,
+.page-hero--v::after,
 .sequence__step::before {
   background: var(--v-glyph-fill);
   -webkit-mask: var(--v-glyph-mask) center / 100% 100% no-repeat;
@@ -3595,6 +3609,43 @@ ul.checklist,
   opacity: 0.16;
   transform: translate3d(0, calc(var(--parallax, 0) * 2.5rem), 0);
   pointer-events: none;
+}
+
+/* Inner page hero: the same poster-scale glyph standing on the hero's bottom rule
+   at the right edge, cropped by it. It fades in once on load; with
+   data-parallax="hero" on the section it also drifts up as the hero scrolls away.
+   Legal pages keep the plain hero. */
+.page-hero--v {
+  position: relative;
+  overflow: clip;
+}
+
+.page-hero--v > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.page-hero--v::after {
+  content: "";
+  position: absolute;
+  right: max(calc(var(--gutter) - 3rem), calc((100% - var(--wrap-max)) / 2 - 3rem));
+  --hero-glyph-w: clamp(15rem, 8rem + 20vw, 30rem);
+  /* The lower half of the glyph is cropped by the hero's bottom rule */
+  bottom: calc(var(--hero-glyph-w) * -0.2);
+  width: var(--hero-glyph-w);
+  aspect-ratio: 30 / 12;
+  opacity: 0.15;
+  transform: translate3d(0, calc(var(--parallax, 0) * -3rem), 0);
+  pointer-events: none;
+}
+
+/* Stroke accent tied to scroll: on a .section--v with data-parallax="stroke" the
+   glyph slides down its own stroke angle (0.655 across per 1 down) into its place
+   on the rule as the section rises to the middle of the viewport. At rest without
+   JS, under reduced motion and once the section has arrived. */
+.section--v[data-parallax="stroke"]::before {
+  opacity: calc(1 - max(var(--parallax, 0), 0));
+  transform: translate3d(calc(max(var(--parallax, 0), 0) * -1.31rem), calc(max(var(--parallax, 0), 0) * -2rem), 0);
 }
 
 /* ---------- Reading progress (every page, in the header partial) ---------- */
@@ -3937,16 +3988,84 @@ ul.checklist,
   opacity: 0;
 }
 
+/* ---------- Process timeline: the line draws with the scroll ---------- */
+/*
+  <ol class="timeline" data-timeline>
+    <li class="timeline__step" data-reveal="step">...</li>
+    <li class="timeline__step timeline__step--secure" data-reveal="step">...</li>
+  </ol>
+  Over the grey rail (.timeline::before) a blue line (::after) grows from the
+  top, its tip held at the middle of the viewport, and each stage's node fills as
+  the tip reaches it: blue, red at Secure. CSS view timelines where supported,
+  otherwise js/motion.js adds .is-drawing and writes --draw (0 to 1) and
+  .is-reached. Without JS and under reduced motion the line and nodes are complete.
+*/
+.timeline::after {
+  content: "";
+  position: absolute;
+  left: calc(0.3rem - 0.5px);
+  top: 0.6rem;
+  bottom: 0;
+  width: 2px;
+  background: var(--blue-ui);
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+
+.timeline__step::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+  background: var(--blue-ui);
+}
+
+.timeline__step--secure::after {
+  background: var(--red-ui);
+}
+
+@media (min-width: 60rem) {
+  .timeline::after {
+    left: calc((100% + var(--col-gap)) / 12 * 3 - var(--col-gap) / 2 - 0.5px);
+  }
+
+  .timeline__step::after {
+    left: calc((100% + var(--col-gap)) / 12 * 3 - var(--col-gap) / 2 - 0.3rem);
+    top: 1.9rem;
+  }
+}
+
+/* Fallback mode (js/motion.js) */
+.timeline.is-drawing::after {
+  transform: scaleY(var(--draw, 0));
+}
+
+.timeline.is-drawing .timeline__step::after {
+  opacity: 0;
+  transform: scale(0.2);
+  transition: opacity var(--dur) var(--ease-out), transform 420ms var(--ease-out);
+}
+
+.timeline.is-drawing .timeline__step.is-reached::after {
+  opacity: 1;
+  transform: none;
+}
+
 /* ---------- Reveal on scroll ---------- */
 /*
   Opt in with data-reveal:
     (no value)  fade and rise           (any page)
     "rule"      list hairlines draw     (any page)
-    "rows"      list rows rise in turn and their hairlines draw (Home services)
-    "wipe"      heading revealed by a wipe with a blue leading edge (Home headings);
+    "rows"      list rows rise in turn and their hairlines draw (Home services,
+                Services ledger, Related Services)
+    "wipe"      heading revealed by a wipe with a blue leading edge (section headings);
                 set --wipe-bg if the heading sits on a raised band
-  "rows" and "wipe" run on CSS view timelines where supported; otherwise, and for
-  the first two, js/motion.js adds .is-pending to elements below the fold and
+    "step"      a process timeline stage rises in as it enters (see Process timeline)
+  "rows", "wipe" and "step" run on CSS view timelines where supported; otherwise,
+  and for the first two, js/motion.js adds .is-pending to elements below the fold and
   .is-revealed when they enter. Content is always visible without JS, and nothing
   is hidden under reduced motion.
 */
@@ -4072,6 +4191,11 @@ ul.checklist,
     animation: v-fade 600ms var(--ease-out) 900ms both, v-knock 900ms var(--ease-out) 1200ms both;
   }
 
+  /* Inner page hero: the glyph fades in once on load */
+  .page-hero--v::after {
+    animation: v-fade 900ms var(--ease-out) 150ms both;
+  }
+
   /* Scroll-driven, where the browser supports it. The JS fallback writes the same
      values (--progress, --parallax) on the same elements. */
   @supports (animation-timeline: scroll()) {
@@ -4102,10 +4226,12 @@ ul.checklist,
       animation-range: cover;
     }
 
+    /* Rows rise across the entry range but are shown in one step as they cross the
+       bottom edge: a half-transparent row would fall below its contrast ratio */
     [data-reveal="rows"] > li {
-      animation: row-in linear both;
-      animation-timeline: view();
-      animation-range: entry 5% entry 95%;
+      animation: rise-in linear both, step-show steps(1, jump-start) both;
+      animation-timeline: view(), view();
+      animation-range: entry 5% entry 95%, entry 5% entry 95%;
     }
 
     [data-reveal="rows"] > li::before {
@@ -4125,6 +4251,63 @@ ul.checklist,
       animation: wipe-edge linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 100%;
+    }
+
+    .page-hero--v[data-parallax] {
+      view-timeline: --page-hero block;
+    }
+
+    .page-hero--v[data-parallax]::after {
+      animation: v-fade 900ms var(--ease-out) 150ms both, parallax-page-hero linear both;
+      animation-timeline: auto, --page-hero;
+      animation-range: normal, exit 0% exit 100%;
+    }
+
+    /* The glyph arrives as the section's top rule reaches the middle of the viewport */
+    .section--v[data-parallax="stroke"] {
+      view-timeline: --stroke block;
+    }
+
+    .section--v[data-parallax="stroke"]::before {
+      animation: stroke-in linear both;
+      animation-timeline: --stroke;
+      animation-range: cover 0% cover 50vh;
+    }
+
+    /* Timeline: the line's tip sits at the middle of the viewport from the moment the
+       list's top reaches it until its foot does */
+    .timeline[data-timeline] {
+      view-timeline: --timeline block;
+    }
+
+    .timeline[data-timeline]::after {
+      animation: timeline-draw linear both;
+      animation-timeline: --timeline;
+      animation-range: cover 50vh cover calc(100% - 50vh);
+    }
+
+    .timeline__step[data-reveal="step"] {
+      view-timeline: --step block;
+    }
+
+    /* Each node fills as the tip reaches it (about 2rem below the step's top) */
+    .timeline__step[data-reveal="step"]::after {
+      animation: node-fill linear both;
+      animation-timeline: --step;
+      animation-range: cover 50vh cover calc(50vh + 2rem);
+    }
+
+    /* Each stage rises in as it enters, the numeral just ahead of its content. It is
+       shown in one step as it crosses the bottom edge rather than faded, so its text
+       is never half-transparent (below its contrast ratio) at any scroll position. */
+    .timeline__step[data-reveal="step"] > * {
+      animation: rise-in linear both, step-show steps(1, jump-start) both;
+      animation-timeline: --step, --step;
+      animation-range: cover 0% cover 30vh, cover 0% cover 30vh;
+    }
+
+    .timeline__step[data-reveal="step"] > .timeline__content {
+      animation-range: cover 4vh cover 34vh, cover 4vh cover 34vh;
     }
   }
 }
@@ -4214,6 +4397,61 @@ ul.checklist,
   }
 }
 
+@keyframes parallax-page-hero {
+  to {
+    transform: translate3d(0, -3rem, 0);
+  }
+}
+
+@keyframes stroke-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-1.31rem, -2rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    transform: translateY(1.25rem);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes step-show {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes timeline-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes node-fill {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes parallax-band {
   from {
     transform: translate3d(0, 2.5rem, 0);
@@ -4241,7 +4479,15 @@ ul.checklist,
 
   .hero__mark-inner,
   .v-trace__layer--guides,
-  .cta-band--v::after {
+  .cta-band--v::after,
+  .page-hero--v::after,
+  .timeline.is-drawing::after {
+    transform: none;
+  }
+
+  .section--v[data-parallax="stroke"]::before,
+  .timeline.is-drawing .timeline__step::after {
+    opacity: 1;
     transform: none;
   }
 }

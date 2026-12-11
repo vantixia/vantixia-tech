@@ -3,7 +3,7 @@ import { check, scrollThrough } from './helpers';
 
 test.describe('reduced motion', () => {
   test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-  for (const path of ['/', '/services/web-apps/']) {
+  for (const path of ['/', '/services/', '/services/web-apps/', '/process/', '/insights/pre-release-security-review/']) {
     test(`reduced-motion: content visible immediately on ${path}`, async ({ page }) => {
       await page.goto(path);
       // No scrolling: everything must already be visible.
@@ -26,6 +26,37 @@ test.describe('reduced motion', () => {
       await expect(page.locator('h1')).toBeVisible();
     });
   }
+});
+
+test.describe('process timeline', () => {
+  test.use({ viewport: { width: 1440, height: 900 } });
+  test('timeline: the line draws with the scroll and every stage ends visible', async ({ page }) => {
+    await page.goto('/process/');
+    const scale = () =>
+      page.evaluate(() => {
+        const m = getComputedStyle(document.querySelector('.timeline')!, '::after').transform;
+        return m === 'none' ? 1 : new DOMMatrixReadOnly(m).d;
+      });
+    const top = await scale();
+    await page.evaluate(() => {
+      const t = document.querySelector('.timeline')!.getBoundingClientRect();
+      window.scrollTo(0, window.scrollY + t.top + t.height / 2 - window.innerHeight / 2);
+    });
+    await page.waitForTimeout(400);
+    const middle = await scale();
+    check('timeline-draws', top < 0.05 && middle > 0.3 && middle < 0.7, `scaleY at top ${top}, at middle ${middle}`);
+    await scrollThrough(page);
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForTimeout(400);
+    const end = await page.evaluate(() =>
+      [...document.querySelectorAll('.timeline__step')].map((s) => {
+        const kids = [...s.children].map((c) => Number(getComputedStyle(c).opacity));
+        return Math.min(Number(getComputedStyle(s).opacity), ...kids);
+      }),
+    );
+    check('timeline-steps-visible', end.every((o) => o > 0.99), `opacities ${end.join(',')}`);
+    check('timeline-line-complete', (await scale()) > 0.99, 'line not complete at the foot of the page');
+  });
 });
 
 test.describe('404', () => {

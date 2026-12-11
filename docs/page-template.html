@@ -76,8 +76,10 @@
 
 <main id="main">
 
-  <!-- Page hero: breadcrumbs, one h1 (title case), lede, optional actions -->
-  <section class="page-hero">
+  <!-- Page hero: breadcrumbs, one h1 (title case), lede, optional actions.
+       page-hero--v adds the V motif; data-parallax="hero" lets it drift as the hero exits
+       (leave both off on legal pages, and data-parallax off on articles). -->
+  <section class="page-hero page-hero--v" data-parallax="hero">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
@@ -102,7 +104,7 @@
     <div class="wrap">
       <header class="section-head">
         <p class="section-label"><span class="section-label__num">01</span> EDIT label</p>
-        <h2 id="s1-title">EDIT Section Heading</h2>
+        <h2 id="s1-title" data-reveal="wipe">EDIT Section Heading</h2>
         <p class="section-intro">EDIT optional intro sentence.</p>
       </header>
 
@@ -120,7 +122,7 @@
     <div class="wrap">
       <header class="section-head">
         <p class="section-label"><span class="section-label__num">02</span> EDIT label</p>
-        <h2 id="s2-title">EDIT Second Section Heading</h2>
+        <h2 id="s2-title" data-reveal="wipe">EDIT Second Section Heading</h2>
       </header>
       <div class="rail-offset">
         <p>EDIT content.</p>
@@ -132,7 +134,7 @@
   <section class="cta-band">
     <div class="wrap cta-band__inner">
       <div class="cta-band__title">
-        <h2 id="cta-title">Tell Us What You Are Building</h2>
+        <h2 id="cta-title" data-reveal="wipe">Tell Us What You Are Building</h2>
       </div>
       <div class="cta-band__body">
         <p>Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>

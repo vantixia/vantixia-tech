@@ -127,3 +127,39 @@ test.describe('dock, reduced motion', () => {
     expect(await page.locator('.v-trace--seq').evaluate((el) => Number(getComputedStyle(el).opacity))).toBe(1);
   });
 });
+
+test('dock: without WebGL nothing loads and the stage-driven 2D figure stays', async ({ page }) => {
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: any[]) {
+      return /webgl/.test(type) ? null : (get as any).call(this, type, ...rest);
+    } as any;
+  });
+  const scripts: string[] = [];
+  page.on('request', (r) => {
+    if (r.resourceType() === 'script') scripts.push(new URL(r.url()).pathname);
+  });
+  await page.goto('/');
+  await page.waitForTimeout(5_000);
+  await expect(page.locator('.hero__canvas')).toHaveCount(0);
+  await toSequence(page, 0.7);
+  await expect(page.locator('[data-sequence]')).toHaveAttribute('data-step', '4');
+  expect(await page.locator('.v-trace--seq').evaluate((el) => Number(getComputedStyle(el).opacity))).toBe(1);
+  expect(scripts.filter((p) => p.includes('logo3d') || p.includes('/vendor/ogl/'))).toEqual([]);
+});
+
+test.describe('dock, phone', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  test('dock: the sequence is not pinned on a phone, so the mark stays in the hero', async ({ page }) => {
+    await instrument(page);
+    await page.goto('/');
+    // On a phone the mark sits under the text; its draw (and so the 3D handover) waits until it is in view
+    await page.locator('.hero__mark').scrollIntoViewIfNeeded();
+    await page.waitForSelector('.hero__canvas.is-live', { timeout: 20_000 });
+    await page.locator('#ch-built').scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800);
+    expect(await page.locator('.hero__canvas').evaluate((el) => !!el.closest('.hero__mark'))).toBe(true);
+    await expect(page.locator('[data-sequence]')).not.toHaveAttribute('data-step', /.*/);
+    expect(await page.locator('.v-trace--seq').evaluate((el) => Number(getComputedStyle(el).opacity))).toBe(1);
+  });
+});

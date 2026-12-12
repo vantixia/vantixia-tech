@@ -37,19 +37,24 @@ const topOf = (page: Page, id: string) => page.evaluate((id) => Math.round(docum
 test.skip(({ browserName }) => browserName !== 'chromium', 'wheel, find-in-page and isMobile checks run in Chromium');
 
 test.describe('scroll engine', () => {
-  test('scroll: Lenis runs on a fine-pointer desktop and the wheel scrolls smoothly', async ({ page }) => {
+  test('scroll: Lenis waits for the first wheel on a fine-pointer desktop, then the wheel glides', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     const errors = await open(page);
     expect(await page.evaluate(() => document.documentElement.dataset.scroll)).toBe('smooth');
-    expect(await page.evaluate(() => document.documentElement.classList.contains('lenis'))).toBe(true);
+    // nothing of Lenis runs during page load: no classes on <html> until a wheel
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => document.documentElement.classList.contains('lenis'))).toBe(false);
     await page.mouse.move(700, 450);
+    await page.mouse.wheel(0, 100);
+    await page.waitForFunction(() => document.documentElement.classList.contains('lenis'));
+    const start = await settle(page);
     await page.mouse.wheel(0, 800);
     await page.waitForTimeout(60);
     const early = await y(page);
     const end = await settle(page);
     // interpolated: part way after a frame or two, then the whole distance
     expect(early).toBeLessThan(end);
-    expect(end).toBeGreaterThan(700);
+    expect(end - start).toBeGreaterThan(700);
     expect(errors).toEqual([]);
   });
 
@@ -79,6 +84,8 @@ test.describe('scroll engine', () => {
     await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     await settle(page);
     await page.mouse.move(700, 450);
+    await page.mouse.wheel(0, 10); // the first wheel starts Lenis
+    await page.waitForFunction(() => document.documentElement.classList.contains('lenis'));
     await page.mouse.wheel(0, 3000);
     await page.waitForTimeout(40);
     await page.evaluate(() => (document.getElementById('to-near') as HTMLAnchorElement).click());

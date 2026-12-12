@@ -15,8 +15,10 @@
       onScroll(fn)              fn(state) once a frame while the page scrolls; state = { y, limit, progress,
                                 velocity, smooth }, progress 0 at the top and 1 at the foot
       frame(fn) / cancelFrame   requestAnimationFrame through this loop (js/moments/lib.js scrub uses it)
+  - Lenis is fetched when the page goes idle and started by the first wheel event, so it costs nothing during page
+    load (its classes on <html> restyle the page). That first wheel scrolls natively; the ones after it glide.
   - <html data-scroll="smooth" | "native"> once the choice is made (tests wait for it); Lenis also sets its
-    own classes on <html> (.lenis, .lenis-smooth while gliding), styled in css/site.css (layer base).
+    own classes on <html> (.lenis once started, .lenis-smooth while gliding), styled in css/site.css (layer base).
 
   Loaded as a module, by js/motion.js and js/chapters.js (one shared instance).
 */
@@ -31,7 +33,8 @@ const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
 
 /** @type {LenisInstance | null} */
 let lenis = null;
-let starting = false;
+/** @type {Promise<typeof import('./vendor/lenis/lenis.mjs').default> | null} */
+let loading = null;
 
 /** @type {Task[]} */
 const tasks = [];
@@ -45,6 +48,10 @@ export const state = { y: 0, limit: 0, progress: 0, velocity: 0, smooth: false }
 
 let raf = 0;
 let dirty = true;
+// No scroll-task pass before the page has loaded: a layout read while it is still settling forces a full layout
+// (on a phone under Lighthouse's throttling, a 330 ms long task). The first pass runs on load; frame() callbacks
+// (a moment's own scrub) are not held.
+let loaded = document.readyState === 'complete';
 
 function request() {
   if (!raf) raf = requestAnimationFrame(loop);
@@ -52,25 +59,39 @@ function request() {
 
 function markDirty() {
   dirty = true;
-  request();
+  if (loaded) request();
+}
+
+if (!loaded) {
+  addEventListener('load', () => {
+    loaded = true;
+    request();
+  }, { once: true });
 }
 
 /** @param {number} time */
 function loop(time) {
   raf = 0;
-  if (lenis) lenis.raf(time);
-  const y = scrollY;
-  if (y !== state.y) dirty = true;
+  // Reading scrollY or the page's height brings layout up to date (a forced layout if anything changed), so they are
+  // read only when needed: after Lenis has moved the page, and for scroll listeners. Tasks measure for themselves.
+  if (lenis) {
+    lenis.raf(time);
+    if (scrollY !== state.y) dirty = true;
+  }
 
-  if (dirty) {
+  if (dirty && loaded) {
     dirty = false;
     let height = 0;
     const viewport = () => height || (height = innerHeight || html.clientHeight);
-    const limit = Math.max(0, html.scrollHeight - viewport());
-    state.velocity = lenis ? lenis.velocity : y - state.y;
-    state.y = y;
-    state.limit = limit;
-    state.progress = limit > 0 ? Math.min(1, Math.max(0, y / limit)) : 0;
+    if (listeners.size || lenis) {
+      const y = scrollY;
+      state.velocity = lenis ? lenis.velocity : y - state.y;
+      state.y = y;
+    }
+    if (listeners.size) {
+      state.limit = Math.max(0, html.scrollHeight - viewport());
+      state.progress = state.limit > 0 ? Math.min(1, Math.max(0, state.y / state.limit)) : 0;
+    }
     const states = tasks.map((task) => task.read(viewport));
     tasks.forEach((task, i) => {
       if (states[i] !== null && states[i] !== undefined) task.write(states[i]);
@@ -143,11 +164,20 @@ function syncMenu() {
   else lenis.start();
 }
 
+/** Fetch Lenis once, when the page is idle (never on a device that does not want it). */
+function load() {
+  if (!loading) loading = import('./vendor/lenis/lenis.mjs').then((m) => m.default);
+  return loading;
+}
+
+/**
+ * The first wheel on the page starts Lenis, so nothing about it runs during page load (its <html> classes restyle
+ * the page). That first wheel scrolls natively; Lenis smooths the ones after it.
+ */
 async function start() {
-  if (lenis || starting || !wanted()) return;
-  starting = true;
+  if (lenis || !wanted()) return;
   try {
-    const { default: Lenis } = await import('./vendor/lenis/lenis.mjs');
+    const Lenis = await load();
     if (lenis || !wanted()) return;
     lenis = new Lenis({
       autoRaf: false,
@@ -157,22 +187,28 @@ async function start() {
       allowNestedScroll: true,
       stopInertiaOnNavigate: true,
     });
-    // a glide drives the loop; the wheel event that starts it requests the first frame
+    // a glide drives the loop; each wheel event requests the frame that starts it
     addEventListener('wheel', request, { passive: true });
     state.smooth = true;
-    html.dataset.scroll = 'smooth';
     syncMenu();
     request();
   } catch (error) {
     // native scroll stays; say why for whoever is debugging
     console.warn('smooth scroll unavailable:', error);
     html.dataset.scroll = 'native';
-  } finally {
-    starting = false;
   }
 }
 
+function arm() {
+  html.dataset.scroll = 'smooth';
+  addEventListener('wheel', start, { passive: true, once: true });
+  const idle = () => load().catch(() => {});
+  if ('requestIdleCallback' in window) requestIdleCallback(idle, { timeout: 4000 });
+  else setTimeout(idle, 1500);
+}
+
 function stop() {
+  removeEventListener('wheel', start);
   if (lenis) {
     lenis.destroy();
     lenis = null;
@@ -183,8 +219,9 @@ function stop() {
 }
 
 function choose() {
-  if (wanted()) start();
-  else stop();
+  if (wanted()) {
+    if (!lenis) arm();
+  } else stop();
 }
 
 addEventListener('scroll', markDirty, { passive: true });
@@ -195,5 +232,5 @@ reducedMotion.addEventListener('change', choose);
 finePointer.addEventListener('change', choose);
 new MutationObserver(syncMenu).observe(html, { attributes: true, attributeFilter: ['class'] });
 
-if (wanted()) start();
+if (wanted()) arm();
 else html.dataset.scroll = 'native';

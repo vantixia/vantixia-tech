@@ -727,6 +727,9 @@
     position: relative;
     padding-block: var(--chapter-pad);
     min-height: calc(var(--h, 0) * 100svh);
+    /* Parallax and split layers travel past the viewport edge; clip (not hidden) keeps sticky children working and
+       stops the document reporting a scroll width wider than the screen */
+    overflow-x: clip;
   }
 }
 

@@ -1,0 +1,6 @@
+mobile run 1: perf 94 a11y 100 LCP 2.1 s TBT 190 ms CLS 0
+mobile run 2: perf 99 a11y 100 LCP 1.7 s TBT 10 ms CLS 0
+mobile run 3: perf 92 a11y 100 LCP 2.0 s TBT 280 ms CLS 0
+mobile run 4: perf 91 a11y 100 LCP 2.0 s TBT 300 ms CLS 0
+mobile run 5: perf 99 a11y 100 LCP 1.7 s TBT 0 ms CLS 0
+mobile median perf: 94

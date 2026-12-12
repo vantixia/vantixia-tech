@@ -4303,6 +4303,29 @@
     margin-left: 0.6em;
   }
 
+  /* The 3D mark's dock (js/logo3d.js): the trace's own 157 by 120 box inside the figure's
+     viewBox (-6 -6 169 132), so the canvas, which overhangs it by 20%, lines up with the drawing.
+     While the 3D mark is the picture the 2D figure steps aside, its box and name kept. */
+  .sequence__mark {
+    position: relative;
+  }
+
+  .sequence__dock {
+    position: absolute;
+    left: 3.55%;
+    top: 4.55%;
+    width: 92.9%;
+    height: 90.9%;
+  }
+
+  .v-trace--seq {
+    transition: opacity 500ms var(--ease-out);
+  }
+
+  .sequence__figure.is-3d .v-trace--seq {
+    opacity: 0;
+  }
+
   .v-trace--seq .v-trace__sketch {
     stroke: var(--muted);
     stroke-width: 0.5;

@@ -21,7 +21,7 @@
     (0 to 1) and .is-reached on each stage are set here, so the line's tip follows the middle of the viewport.
   - Built, Then Broken ([data-sequence]): on wide, tall-enough screens the section is pinned with
     position: sticky and data-step follows the scroll.
-  - Home hero 3D mark ([data-logo3d]): js/logo3d.js, imported when idle and in view, takes over from the 2D
+  - Home hero 3D mark ([data-logo3d]): js/logo3d.js, imported when idle, takes over from the 2D
     draw (see initLogo3d for the conditions and fallbacks).
 
   Every scroll task runs on the page's one loop (js/scroll.js, which also starts Lenis on desktops): all
@@ -42,6 +42,7 @@ const hasScrollTimeline = CSS.supports('animation-timeline: scroll()');
 const hasViewTimeline = CSS.supports('animation-timeline: view()');
 // Resolved at run time, so the type checker does not pull these untyped files into the program
 const MOMENTS_URL = new URL('./moments/moments.js', import.meta.url).href;
+const LOGO_DELAY = 3000;
 const LOGO3D_URL = new URL('./logo3d.js', import.meta.url).href;
 
 /** @param {number} value @param {number} min @param {number} max */
@@ -202,6 +203,8 @@ function initTimeline() {
 }
 
 /* ---------- Built, Then Broken: pinned sequence ---------- */
+// Read by the 3D mark's task below, in the same frame
+const sequenceState = { step: 0, p: 0, top: 0, bottom: 0, vh: 0 };
 function initSequence() {
   const section = /** @type {HTMLElement | null} */ (doc.querySelector('[data-sequence]'));
   if (!section) return;
@@ -224,13 +227,16 @@ function initSequence() {
   }
 
   // p runs from 0 (stage just stuck under the header) to 1 (about to unstick); each step owns an equal share
-  function read() {
+  function read(/** @type {() => number} */ viewport) {
+    sequenceState.step = 0;
     if (!pinned || !section || !stage) return null;
     const rect = section.getBoundingClientRect();
     const travel = section.offsetHeight - stage.offsetHeight;
     const top = parseFloat(getComputedStyle(stage).top) || 0;
     const p = travel > 0 ? clamp((top - rect.top) / travel, 0, 1) : 0;
-    return Math.min(count, Math.floor(p * count) + 1);
+    const n = Math.min(count, Math.floor(p * count) + 1);
+    Object.assign(sequenceState, { step: n, p, top: rect.top, bottom: rect.bottom, vh: viewport() });
+    return n;
   }
 
   function setPinned() {
@@ -254,10 +260,10 @@ function initSequence() {
 }
 
 /* ---------- Home hero: interactive 3D mark ---------- */
-// js/logo3d.js is imported only when the page has loaded and gone idle, the hero is on screen, motion is
+// js/logo3d.js is imported only when the page has loaded and gone idle (3 s after load), motion is
 // allowed, the device is not low on memory or saving data, and a WebGL context can be made (made here, so no
 // WebGL means no download). Until then, and whenever any of that fails, the 2D trace is the mark. The scroll
-// task below is its only observer: it reports visibility (rendering pauses off screen), the split as the hero
+// task below is its only observer: it reports whether the hero is on screen, the pinned sequence, the split as the hero
 // leaves (0 to 1, like the hero parallax) and the trace's box for tilt.
 function initLogo3d() {
   const mark = /** @type {HTMLElement | null} */ (doc.querySelector('[data-logo3d]'));
@@ -269,13 +275,13 @@ function initLogo3d() {
   const trace = mark.querySelector('.v-trace--hero') || mark;
   /** @type {{ update: (state: object) => void, destroy: () => void } | null} */
   let api = null;
-  /** @type {{ visible: boolean, split: number, box: DOMRect } | null} */
+  /** @type {{ hero: boolean, split: number, box: DOMRect, seq: typeof sequenceState } | null} */
   let state = null;
   let idle = false;
   let started = false;
 
   function start() {
-    if (started || !idle || !state || !state.visible || reduceMotion.matches) return;
+    if (started || !idle || !state || reduceMotion.matches) return;
     started = true;
     const canvas = doc.createElement('canvas');
     canvas.className = 'hero__canvas';
@@ -303,13 +309,15 @@ function initLogo3d() {
   addTask({
     read(viewport) {
       const box = hero.getBoundingClientRect();
+      const inHero = box.bottom > 0 && box.top < viewport();
       return {
-        visible: box.bottom > 0 && box.top < viewport(),
+        hero: inHero,
+        seq: sequenceState,
         split: clamp(-box.top / Math.max(box.height, 1), 0, 1),
         box: trace.getBoundingClientRect(),
       };
     },
-    /** @param {{ visible: boolean, split: number, box: DOMRect }} next */
+    /** @param {NonNullable<typeof state>} next */
     write(next) {
       state = next;
       if (api) api.update(next);
@@ -317,13 +325,17 @@ function initLogo3d() {
     },
   });
 
+  // The logo starts a few seconds after load, then at the next idle moment, so its start-up (the module,
+  // the context, the shaders) never competes with the first paint, the fonts or a first scroll
   const goIdle = () => {
     const done = () => {
       idle = true;
       start();
     };
-    if ('requestIdleCallback' in window) requestIdleCallback(done, { timeout: 2500 });
-    else setTimeout(done, 800);
+    setTimeout(() => {
+      if ('requestIdleCallback' in window) requestIdleCallback(done, { timeout: 2500 });
+      else done();
+    }, LOGO_DELAY);
   };
   if (doc.readyState === 'complete') goIdle();
   else addEventListener('load', goIdle, { once: true });

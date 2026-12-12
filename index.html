@@ -240,6 +240,7 @@
           <li class="sequence__step" data-step="5"><h3><span class="sequence__num">05</span> Release</h3><p>Deployed by the pipeline, never by hand.</p></li>
         </ol>
         <figure class="sequence__figure">
+          <div class="sequence__mark">
           <svg class="v-trace v-trace--seq" viewBox="-6 -6 169 132" role="img" aria-labelledby="sequence-fig-title" focusable="false">
             <title id="sequence-fig-title">The V mark assembled stage by stage: sketched in outline, its blue strokes built and tested, the red stroke added at the attack stage, complete at release.</title>
             <g class="v-trace__piece v-trace__piece--blue seq-p1">
@@ -265,6 +266,9 @@
               </g>
             </g>
           </svg>
+          <!-- Where the 3D mark docks while this chapter is pinned (js/logo3d.js); the 2D figure above stays the accessible, no-JS and fallback version. -->
+          <div class="sequence__dock" aria-hidden="true"></div>
+          </div>
           <figcaption class="sequence__caption">Fig. 1 <span>One build, sketch to release</span></figcaption>
         </figure>
       </div>

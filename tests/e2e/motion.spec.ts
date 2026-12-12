@@ -16,7 +16,8 @@ const PAGES = [...SITEMAP_PATHS, '/404.html'];
 function hiddenText(page: Page, skip = '') {
   return page.evaluate((skip) => {
     // .hp-field: the contact form's honeypot, off screen on purpose (people never see it, bots fill it)
-    const always = 'script, style, noscript, template, .visually-hidden, .skip-link, .hp-field, .mo-mq__clone, .mo-mq.is-live li, .mo-cr__strip > span:not(:first-child)';
+    // .rail__label: the edge rail's chapter names show beside their mark on hover and keyboard focus (css, Rebuild Phase 1)
+    const always = 'script, style, noscript, template, .visually-hidden, .skip-link, .hp-field, .rail__label, .mo-mq__clone, .mo-mq.is-live li, .mo-cr__strip > span:not(:first-child)';
     const out: string[] = [];
     const owners = new Set<Element>();
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);

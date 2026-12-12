@@ -47,7 +47,7 @@ test('type: families, weights and casing follow the vantixia.in spec', async ({ 
       btn: cs('.btn'),
       nav: cs('.nav-link'),
       wordmark: cs('.brand__word'),
-      eyebrow: cs('.section-label'),
+      eyebrow: cs('.eyebrow, .section-label'),
       loaded: {
         display700: document.fonts.check('700 16px "Chakra Petch"'),
         body400: document.fonts.check('400 16px "IBM Plex Sans"'),

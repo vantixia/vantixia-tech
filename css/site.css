@@ -1249,22 +1249,6 @@
   }
 
   /* ---------- Sections and section headings ---------- */
-  .section {
-    padding-block: var(--space-9);
-  }
-
-  .section + .section,
-  .hero + .section {
-    border-top: 1px solid var(--line);
-  }
-
-  .section--raised {
-    background: var(--raised);
-  }
-
-  .section--tight {
-    padding-block: var(--space-8);
-  }
 
   /*
     Section head: mono number label in the left rail, heading and intro to the right.
@@ -1275,85 +1259,10 @@
       <p class="section-intro">Optional intro.</p>
     </header>
   */
-  .section-head {
-    display: grid;
-    gap: var(--space-4);
-    margin-bottom: clamp(2.5rem, 1.6rem + 2.8vw, 4rem);
-  }
-
-  .section-label {
-    display: flex;
-    align-items: baseline;
-    gap: 0.9rem;
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    letter-spacing: var(--ls-label);
-    color: var(--muted);
-  }
-
-  .section-label__num {
-    color: var(--text);
-  }
-
-  .section-label__num::after {
-    content: "";
-    display: inline-block;
-    width: 2.25rem;
-    height: 1px;
-    margin-left: 0.9rem;
-    vertical-align: middle;
-    background: var(--line-strong);
-  }
 
   /* Unnumbered labels (inner pages) lead with the same short rule as Home's numbers */
-  .section-label:not(:has(.section-label__num))::before {
-    content: "";
-    flex: none;
-    align-self: center;
-    width: 2.25rem;
-    height: 1px;
-    background: var(--line-strong);
-  }
 
   /* A split's left column (label, heading, optional intro) keeps the section-head rhythm */
-  .split > header > .section-label + h2 {
-    margin-top: var(--space-6);
-  }
-
-  .split > header > h2 + .section-intro {
-    margin-top: var(--space-5);
-  }
-
-  .section-intro {
-    max-width: 52ch;
-    color: var(--muted);
-    font-size: var(--step-1);
-    line-height: var(--lh-ui);
-  }
-
-  @media (min-width: 60rem) {
-    .section-head {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--col-gap);
-      row-gap: var(--space-4);
-      align-items: start;
-    }
-
-    .section-head > .section-label {
-      grid-column: 1 / span 3;
-      grid-row: 1 / span 2;
-      padding-top: 0.9em;
-    }
-
-    .section-head > h2,
-    .section-head > .section-intro {
-      grid-column: 4 / -1;
-    }
-
-    .section-head > h2 {
-      max-width: 20ch;
-    }
-  }
 
   .section-foot {
     margin-top: var(--space-6);
@@ -1366,8 +1275,7 @@
 
   /* Aligns a block with the heading column (column 4 of 12) on wide screens */
   @media (min-width: 60rem) {
-    .section-foot,
-    .rail-offset {
+    .section-foot {
       padding-left: calc((100% + var(--col-gap)) / 12 * 3);
     }
   }
@@ -1806,176 +1714,14 @@
       </li>
     </ol>
   */
-  .service-index {
-    list-style: none;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .service-index > li {
-    position: relative;
-  }
-
-  .service-index > li::before {
-    content: "";
-    position: absolute;
-    inset: 0 0 auto 0;
-    height: 1px;
-    background: var(--line-strong);
-    transform-origin: left center;
-  }
-
-  .service-index__item {
-    display: grid;
-    grid-template-columns: 3rem minmax(0, 1fr);
-    gap: var(--space-5) var(--space-4);
-    padding: var(--space-6) 0 var(--space-7);
-  }
-
-  .service-index__num {
-    padding-top: 0.55em;
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    color: var(--faint);
-    transition: color var(--dur) ease;
-  }
-
-  .service-index__head {
-    display: grid;
-    gap: var(--space-3);
-    align-content: start;
-  }
-
-  .service-index__title {
-    font-size: var(--step-3);
-    font-weight: var(--fw-light);
-    line-height: var(--lh-display);
-    letter-spacing: var(--ls-display-tight);
-  }
-
-  .service-index__title a {
-    display: inline-block;
-    color: var(--text-strong);
-    text-decoration: none;
-    transition: transform var(--dur) var(--ease-out);
-  }
 
   /* the whole entry is the link's hit area */
-  .service-index__title a::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-  }
 
   /* The ring moves to the whole entry only where :has() exists; elsewhere the link keeps its own. */
-  @supports selector(:has(*)) {
-    .service-index__title a:focus-visible {
-      outline: none;
-    }
-
-    .service-index__item:has(a:focus-visible) {
-      outline: 2px solid var(--blue-text);
-      outline-offset: 4px;
-    }
-  }
-
-  .service-index__outcome {
-    max-width: 40ch;
-    font-size: var(--step-1);
-    line-height: var(--lh-ui);
-    color: var(--muted);
-  }
-
-  .service-index__facts {
-    grid-column: 2;
-    display: grid;
-    gap: var(--space-5);
-    margin: 0;
-  }
-
-  .service-index__facts > div {
-    padding-top: var(--space-3);
-    border-top: 1px solid var(--line);
-  }
-
-  .service-index__facts dt {
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    color: var(--faint);
-  }
-
-  .service-index__facts dd {
-    max-width: 44ch;
-    margin: 0.35rem 0 0;
-    font-size: var(--step-0);
-    line-height: var(--lh-body);
-    color: var(--text);
-  }
-
-  .service-index__item:hover .service-index__title a {
-    transform: translateX(0.4rem);
-  }
-
-  .service-index__item:hover .service-index__num {
-    color: var(--text);
-  }
-
-  @media (min-width: 48rem) {
-    .service-index__facts {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: var(--col-gap);
-    }
-  }
 
   @media (min-width: 60rem) {
-    .service-index__item {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--col-gap);
-      align-items: start;
-      padding: var(--space-7) 0;
-    }
-
-    .service-index__num {
-      grid-column: 1 / span 3;
-      padding-top: 0;
-      font-family: var(--font-display);
-      font-size: var(--step-4);
-      font-weight: var(--fw-light);
-      line-height: var(--lh-crush);
-      letter-spacing: var(--ls-display-tight);
-      color: var(--muted);
-    }
-
-    .service-index__head {
-      grid-column: 4 / span 5;
-      padding-right: var(--space-6);
-    }
-
-    .service-index__facts {
-      grid-column: 9 / -1;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-4);
-      padding-right: var(--space-7);
-    }
 
     /* drawn arrow, as on the Home index */
-    .service-index__item::after {
-      content: "";
-      position: absolute;
-      right: 0.5rem;
-      top: calc(var(--space-7) + 1rem);
-      width: 0.6rem;
-      height: 0.6rem;
-      border-top: 1px solid var(--text);
-      border-right: 1px solid var(--text);
-      transform: translateX(-0.5rem) rotate(45deg);
-      opacity: 0.35;
-      transition: opacity var(--dur) ease, transform var(--dur) var(--ease-out);
-    }
-
-    .service-index__item:hover::after {
-      opacity: 1;
-      transform: translateX(0) rotate(45deg);
-    }
   }
 
   /* ---------- Cards ---------- */
@@ -2217,177 +1963,20 @@
     three). Each row has its own rail, so stage text stays at reading size. Each stage draws its own rail
     segment and node.
   */
-  .process-line {
-    list-style: none;
-    display: grid;
-    counter-reset: stage;
-  }
-
-  .process-line > li {
-    counter-increment: stage;
-    position: relative;
-    display: grid;
-    grid-template-columns: 3rem 1fr;
-    align-content: start;
-    gap: 0.35rem var(--space-4);
-    padding: var(--space-3) 0 var(--space-6);
-  }
-
-  .process-line > li::before {
-    content: counter(stage, decimal-leading-zero);
-    grid-row: 1 / span 2;
-    padding-top: 0.55em;
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    font-variant-numeric: tabular-nums;
-    color: var(--muted);
-  }
 
   /* vertical rail with a node on small screens */
-  .process-line > li::after {
-    content: "";
-    position: absolute;
-    left: 2.1rem;
-    top: 0;
-    bottom: 0;
-    width: 9px;
-    background:
-      radial-gradient(circle at 50% calc(var(--space-3) + 0.95rem), var(--ground) 0 3px, var(--text) 3px 4px, transparent 4.5px),
-      linear-gradient(var(--line-strong), var(--line-strong)) 50% 0 / 1px 100% no-repeat;
-  }
-
-  .process-line > li:last-child::after {
-    bottom: auto;
-    height: calc(var(--space-3) + 1.3rem);
-  }
-
-  .process-line h3 {
-    font-size: var(--step-2);
-    line-height: var(--lh-heading);
-  }
-
-  .process-line p {
-    max-width: 34ch;
-    font-size: var(--step-0);
-    color: var(--muted);
-    line-height: var(--lh-ui);
-  }
 
   /* Stage 05 (Secure) is where Vantixia Cybersecurity works: a filled node marks it */
-  .process-line > li:nth-child(5)::after {
-    background:
-      radial-gradient(circle at 50% calc(var(--space-3) + 0.95rem), var(--text-strong) 0 4px, transparent 4.5px),
-      linear-gradient(var(--line-strong), var(--line-strong)) 50% 0 / 1px 100% no-repeat;
-  }
-
-  .process-line > li:nth-child(5) p {
-    color: var(--text);
-  }
 
   @media (min-width: 48rem) {
-    .process-line {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: var(--space-5);
-      row-gap: var(--space-7);
-    }
-
-    .process-line > li {
-      grid-template-columns: 1fr;
-      grid-template-rows: auto auto 1fr;
-      gap: 0;
-      padding: 2.25rem 0 0;
-    }
-
-    .process-line > li::before {
-      grid-row: auto;
-      padding: 0 0 var(--space-3);
-    }
 
     /* horizontal rail with a hollow node per stage */
-    .process-line > li::after,
-    .process-line > li:last-child::after {
-      left: 0;
-      right: calc(-1 * var(--space-5));
-      top: 0;
-      bottom: auto;
-      width: auto;
-      height: 11px;
-      background:
-        radial-gradient(circle at 5.5px 50%, var(--ground) 0 3.5px, var(--text) 3.5px 4.75px, transparent 5.25px),
-        linear-gradient(var(--line-strong), var(--line-strong)) 0 50% / 100% 1px no-repeat;
-    }
-
-    .process-line > li:nth-child(5)::after {
-      background:
-        radial-gradient(circle at 5.5px 50%, var(--text-strong) 0 5.25px, transparent 5.75px),
-        linear-gradient(var(--line-strong), var(--line-strong)) 0 50% / 100% 1px no-repeat;
-    }
-
-    .process-line > li:nth-child(2n)::after,
-    .process-line > li:last-child::after {
-      right: 0;
-    }
-
-    .process-line h3 {
-      font-size: var(--step-1);
-    }
-
-    .process-line p {
-      margin-top: var(--space-2);
-      font-size: var(--step--1);
-      padding-right: var(--space-2);
-    }
-  }
-
-  @media (min-width: 60rem) {
-    .process-line {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-
-    .process-line > li:nth-child(2n)::after {
-      right: calc(-1 * var(--space-5));
-    }
-
-    .process-line > li:nth-child(4)::after,
-    .process-line > li:last-child::after {
-      right: 0;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .process-line {
-      column-gap: var(--space-6);
-      row-gap: var(--space-8);
-    }
-
-    .process-line > li::after,
-    .process-line > li:nth-child(2n)::after {
-      right: calc(-1 * var(--space-6));
-    }
-
-    .process-line > li:nth-child(4)::after,
-    .process-line > li:last-child::after {
-      right: 0;
-    }
-
-    .process-line h3 {
-      font-size: var(--step-2);
-    }
-
-    .process-line p {
-      font-size: var(--step-0);
-      padding-right: var(--space-5);
-    }
   }
 
   /* ---------- Founder strip ---------- */
   .founder {
     display: grid;
     gap: var(--space-7) var(--col-gap);
-  }
-
-  .founder__id .section-label {
-    margin-bottom: var(--space-6);
   }
 
   .founder__name {
@@ -2565,45 +2154,6 @@
   }
 
   /* ---------- CTA band ---------- */
-  .cta-band {
-    padding-block: var(--space-9);
-    background: var(--raised);
-    border-top: 1px solid var(--line);
-  }
-
-  .cta-band__inner {
-    display: grid;
-    gap: var(--space-6) var(--col-gap);
-    align-items: end;
-  }
-
-  .cta-band h2 {
-    font-size: var(--step-5);
-    max-width: 14ch;
-  }
-
-  .cta-band p {
-    color: var(--muted);
-    max-width: 44ch;
-  }
-
-  .cta-band .btn-row {
-    margin-top: var(--space-5);
-  }
-
-  @media (min-width: 60rem) {
-    .cta-band__inner {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-    }
-
-    .cta-band__title {
-      grid-column: 1 / span 7;
-    }
-
-    .cta-band__body {
-      grid-column: 9 / -1;
-    }
-  }
 
   /* ---------- Footer ---------- */
   .site-footer {
@@ -3167,9 +2717,6 @@
   }
 
   /* The sticky row header takes the colour of the band it sits on */
-  .section--raised .compare tbody th {
-    background: var(--raised);
-  }
 
   /*
     Engagements set-piece, from 64rem: the comparison opens out into a ruled
@@ -3738,16 +3285,6 @@
 
   /* The form's heading block sits inside a column, so it stays one column wide
      instead of taking the section-head's 12-column offset */
-  @media (min-width: 60rem) {
-    .section-head.contact-form__head {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    .section-head.contact-form__head > * {
-      grid-column: 1 / -1;
-      grid-row: auto;
-    }
-  }
   .contact-aside {
     display: grid;
     gap: var(--space-7);
@@ -3946,10 +3483,7 @@
   }
 
   .v-glyph,
-  .section--v::before,
   .site-footer::before,
-  .cta-band--v::after,
-  .page-hero--v::after,
   .sequence__step::before {
     background: var(--v-glyph-fill);
     -webkit-mask: var(--v-glyph-mask) center / 100% 100% no-repeat;
@@ -3964,11 +3498,7 @@
   }
 
   /* Divider: the glyph standing on a section's top rule, at the content edge */
-  .section--v {
-    position: relative;
-  }
 
-  .section--v::before,
   .site-footer::before {
     content: "";
     position: absolute;
@@ -3980,67 +3510,6 @@
 
   .site-footer {
     position: relative;
-  }
-
-  /* CTA band (Home): the motif at poster scale, cropped by the band's right edge */
-  .cta-band--v {
-    position: relative;
-    overflow: clip;
-  }
-
-  .cta-band--v > .wrap {
-    position: relative;
-    z-index: 1;
-  }
-
-  .cta-band--v::after {
-    content: "";
-    position: absolute;
-    right: -4rem;
-    bottom: -11rem;
-    width: clamp(22rem, 10rem + 30vw, 40rem);
-    aspect-ratio: 30 / 12;
-    opacity: 0.16;
-    transform: translate3d(0, calc(var(--parallax, 0) * 2.5rem), 0);
-    pointer-events: none;
-  }
-
-  /* Inner page hero: the same poster-scale glyph standing on the hero's bottom rule
-     at the right edge, cropped by it. It fades in once on load; with
-     data-parallax="hero" on the section it also drifts up as the hero scrolls away.
-     Legal pages keep the plain hero. */
-  .page-hero--v {
-    position: relative;
-    overflow: clip;
-  }
-
-  .page-hero--v > .wrap {
-    position: relative;
-    z-index: 1;
-  }
-
-  .page-hero--v::after {
-    content: "";
-    position: absolute;
-    right: max(calc(var(--gutter) - 3rem), calc((100% - var(--wrap-max)) / 2 - 3rem));
-    --hero-glyph-w: clamp(15rem, 8rem + 20vw, 30rem);
-    /* The lower half of the glyph (and 1rem more) is cropped by the hero's bottom
-       rule, which keeps its top clear of the lede's last line */
-    bottom: calc(var(--hero-glyph-w) * -0.2 - 1rem);
-    width: var(--hero-glyph-w);
-    aspect-ratio: 30 / 12;
-    opacity: 0.15;
-    transform: translate3d(0, calc(var(--parallax, 0) * -3rem), 0);
-    pointer-events: none;
-  }
-
-  /* Stroke accent tied to scroll: on a .section--v with data-parallax="stroke" the
-     glyph slides down its own stroke angle (0.655 across per 1 down) into its place
-     on the rule as the section rises to the middle of the viewport. At rest without
-     JS, under reduced motion and once the section has arrived. */
-  .section--v[data-parallax="stroke"]::before {
-    opacity: calc(1 - max(var(--parallax, 0), 0));
-    transform: translate3d(calc(max(var(--parallax, 0), 0) * -1.31rem), calc(max(var(--parallax, 0), 0) * -2rem), 0);
   }
 
   /* ---------- Reading progress (every page, in the header partial) ---------- */
@@ -4234,14 +3703,6 @@
     gap: var(--space-7) var(--col-gap);
   }
 
-  .sequence__head .section-label + h2 {
-    margin-top: var(--space-5);
-  }
-
-  .sequence__head h2 + .section-intro {
-    margin-top: var(--space-4);
-  }
-
   .sequence__steps {
     list-style: none;
     border-bottom: 1px solid var(--line);
@@ -4381,15 +3842,6 @@
     align-content: start;
     height: calc(100svh - var(--header-h));
     padding-top: var(--space-7);
-  }
-
-  .sequence.is-pinned .sequence__head .section-intro {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
   }
 
   .sequence.is-pinned .sequence__step {
@@ -4617,9 +4069,6 @@
     }
 
     /* Inner page hero: the glyph fades in once on load */
-    .page-hero--v::after {
-      animation: v-fade 900ms var(--ease-out) 150ms both;
-    }
 
     /* Scroll-driven, where the browser supports it. The JS fallback writes the same
        values (--progress, --parallax) on the same elements. */
@@ -4648,33 +4097,6 @@
         animation: v-fade 300ms var(--ease-out) 600ms both, parallax-hero-guides linear both;
         animation-timeline: auto, --hero;
         animation-range: normal, exit 0% exit 100%;
-      }
-
-      .cta-band--v::after {
-        animation: parallax-band linear both;
-        animation-timeline: view();
-        animation-range: cover;
-      }
-
-      .page-hero--v[data-parallax] {
-        view-timeline: --page-hero block;
-      }
-
-      .page-hero--v[data-parallax]::after {
-        animation: v-fade 900ms var(--ease-out) 150ms both, parallax-page-hero linear both;
-        animation-timeline: auto, --page-hero;
-        animation-range: normal, exit 0% exit 100%;
-      }
-
-      /* The glyph arrives as the section's top rule reaches the middle of the viewport */
-      .section--v[data-parallax="stroke"] {
-        view-timeline: --stroke block;
-      }
-
-      .section--v[data-parallax="stroke"]::before {
-        animation: stroke-in linear both;
-        animation-timeline: --stroke;
-        animation-range: cover 0% cover 50vh;
       }
 
       /* Timeline: the line's tip sits at the middle of the viewport from the moment the
@@ -4723,9 +4145,6 @@
     }
   }
 
-
-
-
   @keyframes read-progress {
     from {
       transform: scaleX(0);
@@ -4757,25 +4176,6 @@
     }
   }
 
-  @keyframes parallax-page-hero {
-    to {
-      transform: translate3d(0, -3rem, 0);
-    }
-  }
-
-  @keyframes stroke-in {
-    from {
-      opacity: 0;
-      transform: translate3d(-1.31rem, -2rem, 0);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-
-
   @keyframes timeline-draw {
     from {
       transform: scaleY(0);
@@ -4796,15 +4196,6 @@
     }
   }
 
-  @keyframes parallax-band {
-    from {
-      transform: translate3d(0, 2.5rem, 0);
-    }
-    to {
-      transform: translate3d(0, -2.5rem, 0);
-    }
-  }
-
   /* ---------- Reduced motion ---------- */
   @media (prefers-reduced-motion: reduce) {
     *,
@@ -4819,14 +4210,11 @@
     /* Static final states: no parallax offsets. The progress bar stays as a static
        indicator: js/motion.js writes --progress on scroll, with no animation. */
     .hero__mark-inner,
-    .v-trace__layer--guides,
-    .cta-band--v::after,
-    .page-hero--v::after,
-    .timeline.is-drawing::after {
+  .v-trace__layer--guides,
+  .timeline.is-drawing::after {
       transform: none;
     }
 
-    .section--v[data-parallax="stroke"]::before,
     .timeline.is-drawing .timeline__step::after {
       opacity: 1;
       transform: none;
@@ -4846,9 +4234,8 @@
     }
 
     .site-header,
-    .site-footer,
-    .cta-band,
-    .skip-link {
+  .site-footer,
+  .skip-link {
       display: none;
     }
 
@@ -4923,9 +4310,8 @@
   }
 
   /* Eyebrow: "//: 01 CAPABILITIES" then a short gradient rule. New markup: <p class="eyebrow"><b>//:</b> 01 Name</p>.
-     The legacy .section-label gets the same look, its marker drawn by CSS and hidden from assistive tech. */
-  .eyebrow,
-  .section-label {
+     */
+  .eyebrow {
     display: flex;
     align-items: center;
     gap: 0.7em;
@@ -4939,22 +4325,12 @@
     color: var(--muted);
   }
 
-  .eyebrow > b,
-  .section-label::before {
+  .eyebrow > b {
     font-weight: var(--eyebrow-marker-weight);
     color: var(--marker);
   }
 
-  .section-label::before {
-    content: "//:" / "";
-  }
-
-  .section-label__num {
-    color: var(--text);
-  }
-
-  .eyebrow::after,
-  .section-label::after {
+  .eyebrow::after {
     content: "";
     flex: 1 1 auto;
     max-width: 220px;
@@ -4964,23 +4340,16 @@
   }
 
   @media (max-width: 39.99rem) {
-    .eyebrow,
-    .section-label {
+    .eyebrow {
       display: block;
       letter-spacing: var(--eyebrow-tracking-narrow);
     }
 
-    .eyebrow > b,
-    .section-label::before {
+    .eyebrow > b {
       margin-inline-end: 0.7em;
     }
 
-    .section-label__num {
-      margin-inline-end: 0.5em;
-    }
-
-    .eyebrow::after,
-    .section-label::after {
+    .eyebrow::after {
       display: none;
     }
   }

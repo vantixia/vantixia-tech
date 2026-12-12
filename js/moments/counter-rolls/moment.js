@@ -22,6 +22,7 @@ export default function (root, opts, lib) {
   const dur = opts.duration || 1400, stagger = opts.stagger ?? 90;
   const built = nums.map(el => {
     const text = el.textContent.trim();
+    el.setAttribute('role', 'img');   // site: aria-label is not allowed on a bare p or span; the role is set only once the digits become strips
     el.setAttribute('aria-label', text);
     el.classList.add('mo-cr');
     const frag = document.createDocumentFragment();

@@ -380,6 +380,14 @@
     --prose-heading-margin: 1.8em 0 0.6em;
     --legal-h2-size: clamp(1.25rem, 2.3vw, 1.6rem);
 
+    /* Home chapters (Phase 3): display steps above the h2, and the small data sizes of the chapter components */
+    --figure-size: clamp(3.4rem, 1.6rem + 7vw, 7rem);
+    --closing-size: clamp(2.5rem, 0.6rem + 7.4vw, 7rem);
+    --quote-big-size: clamp(1.9rem, 0.8rem + 3.7vw, 3.9rem);
+    --service-title-size: clamp(1.3rem, 1rem + 1vw, 1.8rem);
+    --data-id-size: clamp(1.1rem, 0.85rem + 1vw, 1.6rem);
+    --card-small-size: 1.1rem;
+
     --code-404-size: clamp(5rem, 18vw, 11rem);
     --deco-num-size: clamp(80px, 9vw, 130px);
     --deco-num-opacity: 0.06;
@@ -5375,7 +5383,7 @@
 
   .cve-strip__track .cve-list__id {
     font-family: var(--font-mono);
-    font-size: clamp(1.1rem, 0.85rem + 1vw, 1.6rem);
+    font-size: var(--data-id-size);
     font-weight: var(--fw-regular);
     letter-spacing: 0.02em;
     color: inherit;
@@ -5431,7 +5439,7 @@
 
   .build__title {
     font-family: var(--font-display);
-    font-size: clamp(1.3rem, 1rem + 1vw, 1.8rem);
+    font-size: var(--service-title-size);
     font-weight: var(--fw-semibold);
     line-height: var(--lh-heading);
     color: var(--text-strong);
@@ -5451,14 +5459,16 @@
   }
 
   @media (min-width: 60rem) {
-    .build.is-live .build__item {
+    /* only the title steps back (opacity .62 of the strong text is still 4.9:1); the muted line keeps full opacity, which is
+       what its 4.5:1 needs on paper */
+    .build.is-live .build__title {
       opacity: 0.62;
       transition: opacity var(--dur) var(--ease-out);
     }
 
-    .build.is-live .build__item.is-active,
-    .build.is-live .build__item:hover,
-    .build.is-live .build__item:focus-within {
+    .build.is-live .build__item.is-active .build__title,
+    .build.is-live .build__item:hover .build__title,
+    .build.is-live .build__item:focus-within .build__title {
       opacity: 1;
     }
 
@@ -5611,7 +5621,7 @@
   }
 
   .orbit__core-label {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .orbit__label {
@@ -5720,7 +5730,7 @@
   .proof__num {
     margin: 0;
     font-family: var(--font-display);
-    font-size: clamp(3.4rem, 1.6rem + 7vw, 7rem);
+    font-size: var(--figure-size);
     font-weight: var(--fw-bold);
     line-height: var(--lh-none);
     letter-spacing: var(--ls-none);
@@ -5770,7 +5780,7 @@
   }
 
   .cve-card .cve-card__title {
-    font-size: 1.1rem;
+    font-size: var(--card-small-size);
     line-height: var(--lh-snug);
   }
 
@@ -5792,6 +5802,10 @@
     transform: translateY(-2px);
   }
 
+  .card__meta dd {
+    text-wrap: pretty;
+  }
+
   /* ---- 10. Founder ---- */
   .founder-chapter__layout {
     display: grid;
@@ -5806,7 +5820,7 @@
   }
 
   .pull-quote--big {
-    font-size: clamp(1.9rem, 0.8rem + 3.7vw, 3.9rem);
+    font-size: var(--quote-big-size);
     line-height: 1.1;
   }
 
@@ -5839,7 +5853,7 @@
   .close__title {
     max-width: 15ch;
     margin-bottom: var(--space-7);
-    font-size: clamp(2.5rem, 0.6rem + 7.4vw, 7rem);
+    font-size: var(--closing-size);
     font-weight: var(--fw-bold);
     line-height: 1;
     letter-spacing: var(--ls-display-tight);
@@ -5885,7 +5899,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .build__item::before,
-    .build.is-live .build__item,
+    .build.is-live .build__title,
     .card--lift,
     .cve-card {
       transition: none;

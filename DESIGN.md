@@ -59,6 +59,36 @@ typography:
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.7
+  figure:
+    fontFamily: "Chakra Petch, Chakra Petch Fallback, sans-serif"
+    fontSize: "clamp(3.4rem, 1.6rem + 7vw, 7rem)"
+    fontWeight: 700
+    lineHeight: 1
+  closing:
+    fontFamily: "Chakra Petch, Chakra Petch Fallback, sans-serif"
+    fontSize: "clamp(2.5rem, 0.6rem + 7.4vw, 7rem)"
+    fontWeight: 700
+    lineHeight: 1
+  quote-big:
+    fontFamily: "Chakra Petch, Chakra Petch Fallback, sans-serif"
+    fontSize: "clamp(1.9rem, 0.8rem + 3.7vw, 3.9rem)"
+    fontWeight: 600
+    lineHeight: 1.1
+  service-title:
+    fontFamily: "Chakra Petch, Chakra Petch Fallback, sans-serif"
+    fontSize: "clamp(1.3rem, 1rem + 1vw, 1.8rem)"
+    fontWeight: 600
+    lineHeight: 1.15
+  data-id:
+    fontFamily: "IBM Plex Mono, monospace"
+    fontSize: "clamp(1.1rem, 0.85rem + 1vw, 1.6rem)"
+    fontWeight: 400
+    letterSpacing: "0.02em"
+  card-small:
+    fontFamily: "Chakra Petch, Chakra Petch Fallback, sans-serif"
+    fontSize: "1.1rem"
+    fontWeight: 600
+    lineHeight: 1.3
   label:
     fontFamily: "IBM Plex Mono, monospace"
     fontSize: "0.74rem"

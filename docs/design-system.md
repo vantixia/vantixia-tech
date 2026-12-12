@@ -116,7 +116,7 @@ Owner decision 2026-12-11: the text styling follows vantixia.in. Full spec: `doc
 | 404 code | `--code-404-size` | clamp(5rem, 18vw, 11rem), 700, gradient `--blue-text` to `--red-text` (the pure mark blue is 2.48:1 on ink) |
 | Decorative numerals | `--deco-num-*` | clamp(80px, 9vw, 130px), 700, opacity 0.06, hidden under 40rem |
 
-Components: `.h-two__rest` (two-tone heading, second sentence in `--blue-text` on its own line), `.eyebrow` (marker in `<b>`), `.stat__num`/`.stat__label`, `.cve-card__kicker`/`.cve-card__title`, `.chip`, `.pull-quote`, `.num-deco`. Legacy `.section-label` takes the eyebrow look with a CSS marker (`content: "//:" / ""`, silent to screen readers).
+Components: `.h-two__rest` (two-tone heading, second sentence in `--blue-text` on its own line), `.eyebrow` (marker in `<b>`), `.stat__num`/`.stat__label`, `.cve-card__kicker`/`.cve-card__title`, `.chip`, `.pull-quote`, `.num-deco`.
 
 Loading: `font-display: swap`; metric-matched Arial fallbacks per weight band, calibrated on the site's own headings and paragraphs, plus `Chakra Petch Caps Fallback` tuned on uppercase for the caps roles (`scripts/font-metrics.mjs`; `scripts/qa-font-swap.mjs` finds which font moves a block). Preloaded on every page: Chakra Petch 700, 600 and 500 and IBM Plex Sans 400 (about 51 KB), so every face above the fold is ready at first paint and CLS measures 0.0000 on Home, About and Web Apps, desktop and mobile.
 
@@ -141,29 +141,33 @@ Rules: heading source text stays Title Case (uppercase only through CSS on the h
 
 Page template (task 1.4): `docs/page-template.html` starts every new page: ink hero chapter (breadcrumbs, two-tone h1, one sentence, one button), the edge rail, paper and ink chapter stubs (`.chapter__head`: eyebrow, h2, optional intro, one column), and the ink close; header and footer marker pairs for `npm run sync`; `/js/chapters.js` as a module. The footer partial is an ink chapter (`data-chapter="ink"`), so the header and rail theme correctly over it. `tests/e2e/template.spec.ts` stamps the partials into the template and checks it at 1440, 390 and 320.
 
-## Legacy Components (Pre-Rebuild; Being Replaced in Phases 3 and 5)
+## Components (Legacy Layer, Rewired to Semantic Tokens)
+
+Phase 5 (2026-12-12) moved every page onto chapters and removed the pre-rebuild `.section`, `.section-head`, `.section-label`, `.cta-band`, `.service-index`, `.process-line` and the V decorations (`.section--v`, `.cta-band--v`, `.page-hero--v`, `data-parallax="stroke"`) from the stylesheet.
 
 The sections below describe the pre-rebuild components that live in the `legacy` layer. Their colour names are now the semantic tokens (`--ivory` became `--text`, `--ivory-bright` `--text-strong`, `--stone` `--muted`, `--rule` `--line`, `--ink` `--ground`, `--ink-raised` `--raised`). The 3D Logo section remains current.
 
-## Components (Legacy)
-
-### Layout
+### Layout (Chapters)
 
 ```html
-<section class="section">           <!-- add section--raised for an alternate band, section--tight for less padding -->
+<section class="chapter chapter--tight" data-chapter="paper" id="ch-services" aria-labelledby="list-title">
   <div class="wrap">
-    <header class="section-head">
-      <p class="section-label"><span class="section-label__num">01</span> Services</p>
-      <h2>What We Build</h2>
-      <p class="section-intro">Optional intro.</p>
+    <header class="chapter__head">
+      <p class="eyebrow"><b>//:</b> Services</p>
+      <h2 id="list-title">What We Build</h2>
+      <p class="lede">Optional intro.</p>
     </header>
-    <div class="rail-offset">...</div>   <!-- aligns with the heading column on wide screens -->
+    ...
     <p class="section-foot"><a class="btn btn--text" href="/process/">See how we work</a></p>
   </div>
 </section>
 ```
 
-Number labels only where the content really is a sequence (home sections, process stages). `.split` gives a 5/7 two-column layout (`.split--wide-left` 7/5, `.split--even` 1/1); its columns may shrink below their longest word. `.lede` is the large grey intro paragraph. Inside a split's content column (`.split > div > .lede`) the lede is ivory, and a following plain `p.section-foot-link` drops to stone at `--measure`.
+Every direct child of `main` is a `section[data-chapter]` (ink or paper) with an id; the first is the ink hero (`chapter page-hero`), the last the ink close (`chapter close`). `chapter--tight` is the inner-page padding (`--space-9`). Two chapters of the same ground are separated by a hairline. A page with four or more chapters carries the edge rail, one link per chapter. Number labels only where the content really is a sequence. `.split` gives a 5/7 two-column layout (`.split--wide-left` 7/5); `.lede` is the grey intro paragraph; `p.section-foot` and `p.section-foot-link` read at 58ch.
+
+### Service rows and the sticky diagram (Phase 5)
+
+`<div class="build" data-build [data-diagram="n"]><ol class="build__list">` with `li.build__item > .build__link` (an `a` on the Services overview, a `div` for deliverables) holding `h3.build__title` and `p.build__desc`; the overview adds `dl.build__facts` under each link. `js/site/diagrams.js` adds the sticky panel from 60rem: one diagram per row on the overview and on Home, or, with `data-diagram="n"`, the one diagram of service n shared by every row (service pages; n follows the order product-discovery 0, web-apps 1, mobile-apps 2, apis-backends 3, ai-llm-integration 4, cloud-devops 5, qa-automation 6, secure-code-review 7). The diagram is decorative (`aria-hidden`); its pulse runs once.
 
 ### Buttons and links
 
@@ -192,26 +196,6 @@ Numbered contents-page list with hairline rules; used for services. Add `data-re
 </ol>
 ```
 
-### Service index (Services page)
-
-The index list expanded into a ledger: display numeral, serif title whose link covers the whole entry, the one-line outcome, and two hairline facts in the right column (one column on phones, two from 48rem, stacked in columns 9 to 12 from 60rem). Use it instead of a card grid wherever a list of services needs detail.
-
-```html
-<ol class="service-index" data-reveal="rule">
-  <li class="service-index__item">
-    <span class="service-index__num" aria-hidden="true">01</span>
-    <div class="service-index__head">
-      <h3 class="service-index__title"><a href="/services/product-discovery/">Product Discovery and UX Design</a></h3>
-      <p class="service-index__outcome">One-line outcome.</p>
-    </div>
-    <dl class="service-index__facts">
-      <div><dt>Typical deliverables</dt><dd>...</dd></div>
-      <div><dt>Security built in</dt><dd>...</dd></div>
-    </dl>
-  </li>
-</ol>
-```
-
 ### Cards
 
 ```html
@@ -229,10 +213,9 @@ Whole-card links: put `class="card card--link"` on an `<a>`. Never nest cards.
 
 `.card-grid--open` (add beside `--2` or `--3`) sets the same card markup as hairline-topped columns with no box or fill. Prefer it for short groups that need no container (engagement models on Home and Engagements, the two practices on About). With a `.card__meta`, the subgrid still lines titles, bodies and meta rules up across the row; the meta row aligns to its top, so a longer answer only extends downwards.
 
-### Points, process line, timeline
+### Points, timeline
 
 - `.points`: an `<ol>` of `<li><h3>..</h3><p>..</p></li>`, auto-numbered 01, 02. Three across on wide screens; body text is ivory. Add `.points--2` for two across from 48rem (four principles on About).
-- `.process-line`: an `<ol>` of seven `<li><h3>Stage</h3><p>One line.</p></li>`; vertical rail with nodes on phones, rows of two from 768px and four then three from 960px, with a rail per row; stage 05 is emphasised. Home preview only.
 - `.timeline`: full process page and its set-piece. See the markup comment above `.timeline` in `site.css` (`.timeline__step`, `.timeline__num`, `.timeline__title`, `.timeline__facts` with three `dt`/`dd` pairs). From 60rem the stage numeral is display size (`--step-5`) in the left rail, the title is `--step-4`, "What happens" runs full width in ivory, and the other two facts sit side by side under hairlines.
 - `.facts`: standalone fact list, `<dl class="facts"><div><dt/><dd/></div></dl>`. Each fact sits under its own hairline, ivory `--step-0` text; two columns from 48rem, three from 60rem when there are three or five facts.
 
@@ -255,13 +238,13 @@ Native `<details>`: keyboard and screen reader support for free; no JS. Put the 
 
 On the FAQ page each group is `<div class="split faq-group"><header>label + h2</header><div class="faq">...</div></div>`; from 60rem the header stays pinned beside its questions.
 
-### CTA band
+### Close chapter
 
-`.cta-band > .wrap.cta-band__inner > .cta-band__title (h2) + .cta-band__body (p, .btn-row)`. End every page with it except legal pages and the 404.
+`section.chapter.close[data-chapter="ink"]#ch-close > .wrap > h2.close__title + .close__layout > .close__copy (p.lede, .btn-row)`. End every page with it except legal pages and the 404. Home adds the founder card.
 
 ### Page hero and breadcrumbs
 
-`.page-hero` with `nav.breadcrumbs[aria-label="Breadcrumb"] > ol > li`, the last item `<span aria-current="page">`. Then one `h1` and a `.lede`. That stacked form is used by Contact, Insights, articles (`.page-hero--article`, h1 at 22ch) and legal pages (`.page-hero--legal`, tighter bottom padding).
+`section.chapter.page-hero[data-chapter="ink"]#ch-intro` with `nav.breadcrumbs[aria-label="Breadcrumb"] > ol > li`, the last item `<span aria-current="page">`. Then one `h1` and a `.lede`. That stacked form is used by Contact, Insights, articles (`.page-hero--article`, h1 at 22ch) and legal pages (`.page-hero--legal`, tighter bottom padding).
 
 Interior pages with actions use the split hero:
 
@@ -416,11 +399,7 @@ The mark's strokes lean 33.2 degrees off vertical (measured from the PNG: 0.655 
 | Class | What it is | Where it is used |
 |---|---|---|
 | `.v-glyph` | Two blue strokes and one red at the mark's angle, a CSS mask over the brand gradient. `<span class="v-glyph" aria-hidden="true"></span>`, sized in em. | Available for list markers and small labels. |
-| `.section--v` | Add to a `.section`: the glyph stands on the section's top rule at the content edge. | Home: Built, Then Broken and The Difference. At most two per page. |
 | footer rule | The same glyph on the footer's top rule (automatic, every page). | Shared footer. |
-| `.cta-band--v` | The glyph at poster scale, cropped by the band's lower right edge, with parallax. | Home CTA band only (other pages keep the plain band for now). |
-| `.page-hero--v` | The same poster-scale glyph standing on the inner page hero's bottom rule at the right edge, its lower half cropped by the rule, at 15% opacity (text over it stays above 6.9 : 1). Fades in once on load; with `data-parallax="hero"` on the section it drifts up 3rem as the hero scrolls away. | Every inner page hero except the legal pages. Articles have it without `data-parallax` (fade only). |
-| `.section--v[data-parallax="stroke"]` | The divider glyph slides down its own stroke angle into its place on the rule as the section's top rises to mid-viewport (scroll-linked, not timed). At rest without JS and under reduced motion. | Services: the security-first audit band. Each service page: the "Security Built Into" section. |
 | `.timeline__step--secure` | The Secure stage's node fills red instead of blue on the process timeline. | Process page. |
 | `.v-trace` | An SVG line trace of the mark in its own 157 by 120 coordinates: per stroke, a `.v-trace__fill` (light fill) and a `.v-trace__line` (hairline, `pathLength="1"`). Piece colour from `.v-trace__piece--blue` / `--red`; `.v-trace__d1` to `__d3` stagger the draw. In the hero the trace is three stacked SVGs in one box (`.v-trace__layer--guides`, `.v-trace__layer--fills`, then the hairlines), so the fades and parallax run as composited opacity and transform and only the hairlines repaint while drawing; the guides are long hairlines that continue the stroke edges. | Hero (`.v-trace--hero`), 404 (`.v-trace--broken`, the red stroke dashed and knocked out of place), Home sequence (`.v-trace--seq`). |
 | `.sequence__step::before` | The glyph as a list marker beside the active step's number. | Home sequence, pinned mode. |

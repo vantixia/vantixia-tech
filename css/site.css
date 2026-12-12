@@ -3193,6 +3193,7 @@
   .post-item__link {
     color: var(--text-strong);
     text-decoration: none;
+    line-height: var(--lh-heading);
   }
 
   .post-item__link::after {
@@ -5362,6 +5363,13 @@
     font-weight: var(--display-weight);
     line-height: 1.16;
     letter-spacing: var(--display-tracking);
+  }
+
+  /* A paragraph of eight to ten lines on a phone needs more air than a display line */
+  @media (max-width: 47.99rem) {
+    .statement__body[data-moment] .mo-wh__text {
+      line-height: 1.3;
+    }
   }
 }
 

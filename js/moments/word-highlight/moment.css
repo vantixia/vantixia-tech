@@ -7,3 +7,4 @@
 .mo-wh strong { font-weight: inherit; }
 .mo-wh strong .mo-w { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .mo-wh .mo-w { opacity: 1; transition: none; } }
+@media (max-width: 47.99rem) { .mo-wh__text, [data-moment="word-highlight"] > .container > p { line-height: 1.3; } }

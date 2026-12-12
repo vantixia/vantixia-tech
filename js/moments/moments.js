@@ -80,7 +80,9 @@ export function mountAll(root = document) {
     const ids = els.map(el => el.dataset.moment);
     const repeat = ids.filter((id, i) => ids.indexOf(id) !== i);
     if (repeat.length) { html.dataset.momentsRepeat = [...new Set(repeat)].join(' '); console.warn(`moments: an id twice on one page: ${repeat.join(', ')}`); }
-    if (ids.length > 2) { html.dataset.momentsOver = String(ids.length); console.warn(`moments: ${ids.length} moments on one page (one or two)`); }
+    // site: a page may raise the lab's limit of two with <html data-moments-max="n"> (Home carries three; design doc section 6)
+    const max = Number(html.dataset.momentsMax) || 2;
+    if (ids.length > max) { html.dataset.momentsOver = String(ids.length); console.warn(`moments: ${ids.length} moments on one page (${max} allowed)`); }
     await Promise.all(els.map(el => mount(el).catch(e => {
       if (!el.dataset.momentFailed) console.warn(`moments: ${el.dataset.moment} failed: ${e.message}`);
       el.dataset.momentFailed = e.message;

@@ -20,6 +20,7 @@ export default function (root, opts, lib) {
   const clone = track.cloneNode(true);
   clone.setAttribute('aria-hidden', 'true');
   clone.classList.add('mo-mq__clone');
+  clone.inert = true;   // site: the copy holds links; aria-hidden alone would leave them tabbable
   const rail = document.createElement('div');       // the masked part: the track and its copy
   rail.className = 'mo-mq__rail';
   track.replaceWith(rail);

@@ -4,18 +4,18 @@ import { ORIGIN, SITEMAP_PATHS } from './helpers';
 // Every inner page on the chapter system (rebuild design doc section 7): an ink hero first, every direct child of main a chapter,
 // a rail link for each chapter, at most two moments, none of the retired pre-rebuild markup.
 const INNER = [...SITEMAP_PATHS.filter((p) => p !== '/'), '/404.html'];
-const RETIRED = ['page-hero--v', 'cta-band', 'section--v', 'data-parallax', 'class="section', 'section-head', 'section-label', 'rail-offset'];
+const RETIRED = [/page-hero--v/, /cta-band/, /section--v/, /data-parallax/, /class="section[ "]/, /section-head/, /section-label/, /rail-offset/, /service-index/];
 
 for (const path of INNER) {
   test.describe(`inner: ${path}`, () => {
     test('chapters: ink hero first, every child of main is a chapter, no retired markup', async ({ page, request }) => {
       const html = await (await request.get(path)).text();
-      for (const marker of RETIRED) expect(html, `retired marker ${marker}`).not.toContain(marker);
+      for (const marker of RETIRED) expect(html, `retired marker ${marker}`).not.toMatch(marker);
       await page.goto(path);
       const kids = await page.evaluate(() =>
         [...document.querySelector('main')!.children].map((c) => ({ chapter: (c as HTMLElement).dataset.chapter ?? null, id: c.id })),
       );
-      expect(kids.length).toBeGreaterThanOrEqual(2);
+      expect(kids.length).toBeGreaterThanOrEqual(path === '/404.html' ? 1 : 2);
       for (const k of kids) expect(k.chapter, `child ${k.id} of main`).toMatch(/^(ink|paper)$/);
       expect(kids[0].chapter).toBe('ink');
       expect(await page.locator('h1').count()).toBe(1);

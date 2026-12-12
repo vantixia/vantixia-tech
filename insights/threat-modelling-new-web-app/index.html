@@ -43,6 +43,7 @@
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
   <script type="module" src="/js/motion.js"></script>
+  <script type="module" src="/js/chapters.js"></script>
 
   <script type="application/ld+json">
   {
@@ -154,7 +155,7 @@
 
 <main id="main">
 
-  <section class="page-hero page-hero--article page-hero--v">
+  <section class="chapter page-hero page-hero--article" data-chapter="ink" id="ch-intro" aria-labelledby="page-title">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
@@ -174,7 +175,8 @@
     </div>
   </section>
 
-  <div class="wrap article-layout">
+  <section class="chapter" data-chapter="paper" id="ch-article" aria-labelledby="page-title">
+    <div class="wrap article-layout">
       <div class="article-layout__toc">
         <nav class="toc" aria-labelledby="toc-title">
           <p class="toc__title" id="toc-title">On this page</p>
@@ -394,19 +396,20 @@
 
       <p class="section-foot"><a class="btn btn--text" href="/insights/">All insights</a></p>
     </article>
-  </div>
+    </div>
+  </section>
 
-  <section class="cta-band">
-    <div class="wrap cta-band__inner">
-      <div class="cta-band__title">
-        <h2 id="cta-title">Tell Us What You Are Building</h2>
-      </div>
-      <div class="cta-band__body">
-        <p>Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
-        <div class="btn-row">
+  <section class="chapter close" data-chapter="ink" id="ch-close" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 class="close__title" id="cta-title">Tell Us What You Are Building</h2>
+      <div class="close__layout">
+        <div class="close__copy">
+          <p class="lede">Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
+          <div class="btn-row">
           <a class="btn btn--primary" href="/contact/">Start a Project</a>
           <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
           <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+          </div>
         </div>
       </div>
     </div>

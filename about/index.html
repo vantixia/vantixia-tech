@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
   <script type="module" src="/js/motion.js"></script>
+  <script type="module" src="/js/chapters.js"></script>
 
   <script type="application/ld+json">
   {
@@ -145,9 +146,20 @@
 </header>
 <!-- header:end -->
 
+<nav class="rail" aria-label="Page chapters" data-rail>
+  <ol class="rail__list">
+    <li><a class="rail__link" href="#ch-intro"><span class="rail__label">Overview</span></a></li>
+    <li><a class="rail__link" href="#ch-the-story"><span class="rail__label">The Story</span></a></li>
+    <li><a class="rail__link" href="#ch-founder"><span class="rail__label">Founder</span></a></li>
+    <li><a class="rail__link" href="#ch-principles"><span class="rail__label">Principles</span></a></li>
+    <li><a class="rail__link" href="#ch-two-practices"><span class="rail__label">Two Practices</span></a></li>
+    <li><a class="rail__link" href="#ch-close"><span class="rail__label">Start a Project</span></a></li>
+  </ol>
+</nav>
+
 <main id="main">
 
-  <section class="page-hero page-hero--v" data-parallax="hero">
+  <section class="chapter page-hero" data-chapter="ink" id="ch-intro" aria-labelledby="page-title">
     <div class="wrap page-hero__layout">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
@@ -162,28 +174,27 @@
     </div>
   </section>
 
-  <section class="section">
+  <!-- The practice statement: the words light from grey to white as the paragraph crosses the screen (word-highlight) -->
+  <section class="chapter chapter--tight statement" data-chapter="ink" id="ch-the-story" aria-labelledby="story-title">
     <div class="wrap">
-      <div class="split">
-        <header>
-          <p class="section-label">The story</p>
-          <h2 id="story-title">Why an Engineering Practice Sits Inside a Security Firm</h2>
-        </header>
-        <div>
-          <p class="lede">Vantixia is a founder-led offensive security firm: it tests AI systems, web apps, APIs and mobile apps by attacking them. Many of the problems a pentest finds were decided long before the test, in a design choice, a missing check or a rushed release.</p>
-          <p class="section-foot-link">Vantixia Technologies brings that thinking in while the software is still being built. The people who know how products get broken help shape how ours are designed, reviewed and released, so the pentest at the end is a check, not the first time anyone thought like an attacker.</p>
-        </div>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> The Story</p>
+        <h2 id="story-title">Why an Engineering Practice Sits Inside a Security Firm</h2>
+      </header>
+      <div class="statement__body" data-moment="word-highlight">
+        <p class="mo-wh__text statement__text">Vantixia is a founder-led offensive security firm: it tests AI systems, web apps, APIs and mobile apps by attacking them. Many of the problems a pentest finds were decided long before the test, in a design choice, a missing check or a rushed release.</p>
       </div>
+      <p class="section-foot-link">Vantixia Technologies brings that thinking in while the software is still being built. The people who know how products get broken help shape how ours are designed, reviewed and released, so the pentest at the end is a check, not the first time anyone thought like an attacker.</p>
     </div>
   </section>
 
   <!-- Founder block. Every fact below is copied verbatim from vantixia.in (vantixia-info/parent-brand-notes.md section 2). Do not extend it. -->
   <!-- TODO(rajnish): confirm how you are involved in software engagements; this block states only what vantixia.in states. -->
-  <section class="section section--raised">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-founder" aria-labelledby="founder-title">
     <div class="wrap">
       <div class="founder founder--stacked">
         <div class="founder__id">
-          <p class="section-label">Founder</p>
+          <p class="eyebrow"><b>//:</b> Founder</p>
           <h2 class="founder__name" id="founder-title">Rajnish Kumar</h2>
           <p class="founder__role">Founder and Lead Security Consultant</p>
         </div>
@@ -230,14 +241,14 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-principles" aria-labelledby="principles-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Principles</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Principles</p>
         <h2 id="principles-title">How We Build</h2>
-        <p class="section-intro">Four rules we hold ourselves to on every project, whatever the stack or the engagement model.</p>
+        <p class="lede">Four rules we hold ourselves to on every project, whatever the stack or the engagement model.</p>
       </header>
-      <ol class="points points--2 rail-offset" role="list">
+      <ol class="points points--2" role="list">
         <li>
           <h3>Write It Down First</h3>
           <p>Scope, decisions, risks and changes go in writing before the work moves. You should be able to read why something was built the way it was, not rely on someone's memory of a call.</p>
@@ -258,12 +269,12 @@
     </div>
   </section>
 
-  <section class="section section--raised">
+  <section class="chapter chapter--tight" data-chapter="ink" id="ch-two-practices" aria-labelledby="relationship-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Two practices</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Two Practices</p>
         <h2 id="relationship-title">Vantixia Technologies and Vantixia Cybersecurity</h2>
-        <p class="section-intro">One company, two disciplines. Each does its own work, and they meet before every release.</p>
+        <p class="lede">One company, two disciplines. Each does its own work, and they meet before every release.</p>
       </header>
       <div class="card-grid card-grid--2 card-grid--open">
         <article class="card">
@@ -287,17 +298,17 @@
     </div>
   </section>
 
-  <section class="cta-band">
-    <div class="wrap cta-band__inner">
-      <div class="cta-band__title">
-        <h2 id="cta-title">Tell Us What You Are Building</h2>
-      </div>
-      <div class="cta-band__body">
-        <p>Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
-        <div class="btn-row">
+  <section class="chapter close" data-chapter="ink" id="ch-close" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 class="close__title" id="cta-title">Tell Us What You Are Building</h2>
+      <div class="close__layout">
+        <div class="close__copy">
+          <p class="lede">Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
+          <div class="btn-row">
           <a class="btn btn--primary" href="/contact/">Start a Project</a>
           <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
           <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+          </div>
         </div>
       </div>
     </div>

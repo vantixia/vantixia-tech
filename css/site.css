@@ -5920,6 +5920,48 @@
     margin-top: var(--space-3);
   }
 
+  /* ==========================================================================================================
+     Inner pages (rebuild Phase 5): the same chapters, a little tighter, told apart by a hairline where two share a ground
+     ========================================================================================================== */
+  /* a closing line under a heading block or a list reads at a body measure, not the width of the page */
+  .section-foot,
+  .section-foot-link {
+    max-width: 68ch;
+  }
+
+  [data-chapter="paper"] + [data-chapter="paper"] {
+    border-top: 1px solid var(--line);
+  }
+
+  .chapter--tight {
+    padding-block: var(--space-9);
+  }
+
+  /* A deliverable or service row: the Home list with a body and, on the overview, two facts under the title */
+  .build__link h3 {
+    margin: 0;
+  }
+
+  .build__facts {
+    display: grid;
+    gap: var(--space-3) var(--space-6);
+    margin: 0 0 var(--space-5);
+    max-width: 52ch;
+  }
+
+  .build__facts dt {
+    font-family: var(--font-mono);
+    font-size: var(--step--2);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .build__facts dd {
+    margin: 0.15rem 0 0;
+    color: var(--text);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .build__item::before,
     .build.is-live .build__title,

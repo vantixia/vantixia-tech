@@ -1,12 +1,12 @@
 // @ts-check
 /*
-  Home only (module, after motion.js and chapters.js).
-  1. What We Build, [data-build]: adds a sticky panel with one small line diagram per service (inline SVG built from the data
-     below). The row nearest mid-screen is active, or the row under the pointer or focus until the page next scrolls. The active
-     figure swaps in and its pulse runs once (under 4 s, no loop, so no pause control); reduced motion draws it still. Decorative:
-     aria-hidden, the list carries the words.
-  2. The Difference, [data-orbit]: gets .is-in on first view, which draws the rings and runs the pulses once (css/site.css).
-  Why not the lab diagram.js: 30 KB gzip alone (docs/open-questions.md, 24).
+  Pages with a service diagram (module, after motion.js and chapters.js).
+  1. [data-build]: a sticky panel with one small line diagram per row (inline SVG from the data below). The row nearest
+     mid-screen is active, or the row under the pointer or focus until the page next scrolls; its figure swaps in and its
+     pulse runs once (under 4 s, no loop, so no pause control). With data-diagram="n" every row shares service n's one figure
+     (service pages). Decorative: aria-hidden, the list carries the words.
+  2. [data-orbit] (Home): gets .is-in on first view, which draws the rings and runs the pulses once (css/site.css).
+  Not the lab diagram.js: 30 KB gzip alone (open questions 19, 24).
 */
 import { addTask, state } from '../scroll.js';
 
@@ -15,7 +15,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 /**
  * @typedef {{ layout: 'hub' | 'chain', core?: string, nodes: string[] }} ServiceDiagram
- * One diagram per service, in the order of the list. Labels are the real stages and parts of each service.
+ * One diagram per service, in the order of the list.
  */
 /** @type {ServiceDiagram[]} */
 const SERVICES = [
@@ -91,7 +91,7 @@ function drawDiagram(spec) {
     });
     boxes.append(node(cx, cy, spec.core, 'dg-core'));
   } else {
-    // A vertical chain: each hop has its own light, one after another
+    // A vertical chain: one light per hop
     const gap = (H - 56) / (spec.nodes.length - 1);
     spec.nodes.forEach((label, i) => {
       const y = 28 + i * gap;
@@ -116,10 +116,11 @@ function initBuild() {
   const stage = document.createElement('div');
   stage.className = 'build__stage';
   stage.setAttribute('aria-hidden', 'true');
-  const figures = rows.map((_, i) => {
+  const one = root.dataset.diagram;
+  const figures = (one === undefined ? rows : rows.slice(0, 1)).map((_, i) => {
     const fig = document.createElement('div');
     fig.className = 'build__figure';
-    const spec = SERVICES[i];
+    const spec = SERVICES[one === undefined ? i : +one];
     if (spec) fig.append(drawDiagram(spec));
     stage.append(fig);
     return fig;
@@ -133,11 +134,10 @@ function initBuild() {
     if (i === current) return;
     current = i;
     rows.forEach((row, n) => row.classList.toggle('is-active', n === i));
-    figures.forEach((fig, n) => fig.classList.toggle('is-on', n === i));
+    figures.forEach((fig, n) => fig.classList.toggle('is-on', n === (one === undefined ? i : 0)));
   }
-  setActive(0);
+  if (one === undefined) setActive(0);
 
-  // The row under the pointer or holding focus wins until the page next scrolls
   let heldAt = Number.NaN;
   rows.forEach((row, i) => {
     const hold = () => {

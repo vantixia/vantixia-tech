@@ -34,6 +34,8 @@
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
   <script type="module" src="/js/motion.js"></script>
+  <script type="module" src="/js/chapters.js"></script>
+  <script type="module" src="/js/site/diagrams.js"></script>
 
   <script type="application/ld+json">
   {
@@ -162,9 +164,22 @@
 </header>
 <!-- header:end -->
 
+<nav class="rail" aria-label="Page chapters" data-rail>
+  <ol class="rail__list">
+    <li><a class="rail__link" href="#ch-intro"><span class="rail__label">Overview</span></a></li>
+    <li><a class="rail__link" href="#ch-deliverables"><span class="rail__label">Deliverables</span></a></li>
+    <li><a class="rail__link" href="#ch-process"><span class="rail__label">Process</span></a></li>
+    <li><a class="rail__link" href="#ch-security"><span class="rail__label">Security</span></a></li>
+    <li><a class="rail__link" href="#ch-stack"><span class="rail__label">Stack</span></a></li>
+    <li><a class="rail__link" href="#ch-related"><span class="rail__label">Related</span></a></li>
+    <li><a class="rail__link" href="#ch-questions"><span class="rail__label">Questions</span></a></li>
+    <li><a class="rail__link" href="#ch-close"><span class="rail__label">Start a Project</span></a></li>
+  </ol>
+</nav>
+
 <main id="main">
 
-  <section class="page-hero page-hero--v" data-parallax="hero">
+  <section class="chapter page-hero" data-chapter="ink" id="ch-intro" aria-labelledby="page-title">
     <div class="wrap page-hero__layout">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
@@ -185,49 +200,51 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-deliverables" aria-labelledby="get-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Deliverables</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Deliverables</p>
         <h2 id="get-title">What You Get From Cloud and DevOps</h2>
-        <p class="section-intro">Concrete outputs you can review, keep and hand to someone else.</p>
+        <p class="lede">Concrete outputs you can review, keep and hand to someone else.</p>
       </header>
-      <div class="card-grid card-grid--3">
-        <article class="card">
-          <h3 class="card__title">Infrastructure as Code</h3>
-          <p class="card__body">Every environment described in Terraform or similar, reviewed through pull requests like application code.</p>
-        </article>
-        <article class="card">
-          <h3 class="card__title">CI/CD Pipelines</h3>
-          <p class="card__body">Build, test, scan and deploy, with promotion from staging to production and a tested rollback.</p>
-        </article>
-        <article class="card">
-          <h3 class="card__title">Separate Environments</h3>
-          <p class="card__body">Development, staging and production with their own credentials, so a mistake in one cannot touch another.</p>
-        </article>
-        <article class="card">
-          <h3 class="card__title">Observability</h3>
-          <p class="card__body">Logs, metrics, dashboards and alerts routed to a person, tuned so an alert means something.</p>
-        </article>
-        <article class="card">
-          <h3 class="card__title">Backups and Recovery</h3>
-          <p class="card__body">Automated backups with a restore that has actually been tested, and a note of how long it took.</p>
-        </article>
-        <article class="card">
-          <h3 class="card__title">Runbooks</h3>
-          <p class="card__body">Deploy, roll back, rotate a secret and respond to each alert, written down for whoever is on duty.</p>
-        </article>
+      <div class="build" data-build data-diagram="5">
+        <ol class="build__list" role="list">
+          <li class="build__item"><div class="build__link">
+            <h3 class="build__title">Infrastructure as Code</h3>
+            <p class="build__desc">Every environment described in Terraform or similar, reviewed through pull requests like application code.</p>
+          </div></li>
+          <li class="build__item"><div class="build__link">
+            <h3 class="build__title">CI/CD Pipelines</h3>
+            <p class="build__desc">Build, test, scan and deploy, with promotion from staging to production and a tested rollback.</p>
+          </div></li>
+          <li class="build__item"><div class="build__link">
+            <h3 class="build__title">Separate Environments</h3>
+            <p class="build__desc">Development, staging and production with their own credentials, so a mistake in one cannot touch another.</p>
+          </div></li>
+          <li class="build__item"><div class="build__link">
+            <h3 class="build__title">Observability</h3>
+            <p class="build__desc">Logs, metrics, dashboards and alerts routed to a person, tuned so an alert means something.</p>
+          </div></li>
+          <li class="build__item"><div class="build__link">
+            <h3 class="build__title">Backups and Recovery</h3>
+            <p class="build__desc">Automated backups with a restore that has actually been tested, and a note of how long it took.</p>
+          </div></li>
+          <li class="build__item"><div class="build__link">
+            <h3 class="build__title">Runbooks</h3>
+            <p class="build__desc">Deploy, roll back, rotate a secret and respond to each alert, written down for whoever is on duty.</p>
+          </div></li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <section class="section section--raised">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-process" aria-labelledby="runs-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Process</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Process</p>
         <h2 id="runs-title">How a Cloud and DevOps Engagement Runs</h2>
       </header>
-      <ol class="points rail-offset" role="list">
+      <ol class="points" role="list">
         <li>
           <h3>Assess</h3>
           <p>We read your current setup: accounts, pipelines, costs, access and the failures you have already had. You get a short written list of risks and quick wins.</p>
@@ -244,13 +261,13 @@
     </div>
   </section>
 
-  <section class="section section--v" data-parallax="stroke">
+  <section class="chapter chapter--tight" data-chapter="ink" id="ch-security" aria-labelledby="security-title">
     <div class="wrap">
       <div class="split">
         <header>
-          <p class="section-label">Security</p>
+          <p class="eyebrow"><b>//:</b> Security</p>
           <h2 id="security-title">Security Built Into Cloud and DevOps</h2>
-          <p class="section-intro">Most cloud breaches start with a misconfiguration, not an exploit. The configuration is where we look first.</p>
+          <p class="lede">Most cloud breaches start with a misconfiguration, not an exploit. The configuration is where we look first.</p>
         </header>
         <div class="prose">
           <ul>
@@ -267,14 +284,14 @@
   </section>
 
   <!-- TODO(rajnish): confirm preferred stack -->
-  <section class="section section--raised">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-stack" aria-labelledby="stack-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Stack</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Stack</p>
         <h2 id="stack-title">Typical Stack, Chosen per Project</h2>
-        <p class="section-intro">The tools we reach for most often. Where you already run a sound stack, we work in yours.</p>
+        <p class="lede">The tools we reach for most often. Where you already run a sound stack, we work in yours.</p>
       </header>
-      <div class="rail-offset">
+      <div class="">
         <dl class="facts">
           <div><dt>Clouds</dt><dd>AWS, Google Cloud or Azure.</dd></div>
           <div><dt>Infrastructure as code</dt><dd>Terraform or OpenTofu.</dd></div>
@@ -286,10 +303,10 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-related" aria-labelledby="related-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Related</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Related</p>
         <h2 id="related-title">Related Services</h2>
       </header>
       <ol class="index-list" role="list" data-reveal="rows">
@@ -313,11 +330,11 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-questions" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="split">
         <header>
-          <p class="section-label">Questions</p>
+          <p class="eyebrow"><b>//:</b> Questions</p>
           <h2 id="faq-title" class="faq-teaser__title">Common Questions</h2>
         </header>
         <div class="faq">
@@ -344,17 +361,17 @@
     </div>
   </section>
 
-  <section class="cta-band">
-    <div class="wrap cta-band__inner">
-      <div class="cta-band__title">
-        <h2 id="cta-title">Tell Us What You Are Building</h2>
-      </div>
-      <div class="cta-band__body">
-        <p>Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
-        <div class="btn-row">
+  <section class="chapter close" data-chapter="ink" id="ch-close" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 class="close__title" id="cta-title">Tell Us What You Are Building</h2>
+      <div class="close__layout">
+        <div class="close__copy">
+          <p class="lede">Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
+          <div class="btn-row">
           <a class="btn btn--primary" href="mailto:info@vantixia.in?subject=Cloud%20and%20DevOps%20enquiry%20(tech.vantixia.in)">Email info@vantixia.in</a>
           <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
           <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+          </div>
         </div>
       </div>
     </div>

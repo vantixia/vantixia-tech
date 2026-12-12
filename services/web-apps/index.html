@@ -35,6 +35,8 @@
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
   <script type="module" src="/js/motion.js"></script>
+  <script type="module" src="/js/chapters.js"></script>
+  <script type="module" src="/js/site/diagrams.js"></script>
 
   <script type="application/ld+json">
   {
@@ -163,9 +165,23 @@
 </header>
 <!-- header:end -->
 
+<nav class="rail" aria-label="Page chapters" data-rail>
+  <ol class="rail__list">
+    <li><a class="rail__link" href="#ch-intro"><span class="rail__label">Overview</span></a></li>
+    <li><a class="rail__link" href="#ch-deliverables"><span class="rail__label">Deliverables</span></a></li>
+    <li><a class="rail__link" href="#ch-process"><span class="rail__label">Process</span></a></li>
+    <li><a class="rail__link" href="#ch-security"><span class="rail__label">Security</span></a></li>
+    <li><a class="rail__link" href="#ch-stack"><span class="rail__label">Stack</span></a></li>
+    <li><a class="rail__link" href="#ch-related"><span class="rail__label">Related</span></a></li>
+    <li><a class="rail__link" href="#ch-insights"><span class="rail__label">Insights</span></a></li>
+    <li><a class="rail__link" href="#ch-questions"><span class="rail__label">Questions</span></a></li>
+    <li><a class="rail__link" href="#ch-close"><span class="rail__label">Start a Project</span></a></li>
+  </ol>
+</nav>
+
 <main id="main">
 
-  <section class="page-hero page-hero--v" data-parallax="hero">
+  <section class="chapter page-hero" data-chapter="ink" id="ch-intro" aria-labelledby="page-title">
     <div class="wrap page-hero__layout">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
@@ -186,49 +202,51 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-deliverables" aria-labelledby="get-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Deliverables</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Deliverables</p>
         <h2 id="get-title">What You Get From Web Application Development</h2>
-        <p class="section-intro">Concrete outputs you can review, keep and hand to someone else.</p>
+        <p class="lede">Concrete outputs you can review, keep and hand to someone else.</p>
       </header>
-      <div class="card-grid card-grid--3">
-        <article class="card">
-          <h3 class="card__title">Working Application in Your Repository</h3>
-          <p class="card__body">Source code, commit history and pull requests, kept in accounts you control from the first commit.</p>
-        </article>
-        <article class="card">
-          <h3 class="card__title">Staging Environment</h3>
-          <p class="card__body">Every merged change deployed somewhere you can click through it, before it reaches production.</p>
-        </article>
-        <article class="card">
-          <h3 class="card__title">Automated Tests</h3>
-          <p class="card__body">Unit and integration tests for the logic, plus end-to-end tests on the journeys that make you money.</p>
-        </article>
-        <article class="card">
-          <h3 class="card__title">CI/CD Pipeline</h3>
-          <p class="card__body">Build, test, dependency scan and deploy on every merge. Releases are run by the pipeline, never by hand.</p>
-        </article>
-        <article class="card">
-          <h3 class="card__title">Accessibility and Performance Checks</h3>
-          <p class="card__body">WCAG 2.2 AA as the target, keyboard and screen reader passes, and Core Web Vitals measured on real pages.</p>
-        </article>
-        <article class="card">
-          <h3 class="card__title">Handover Documentation</h3>
-          <p class="card__body">How to run, configure, deploy and extend the app, written for the next engineer who opens the repository.</p>
-        </article>
+      <div class="build" data-build data-diagram="1">
+        <ol class="build__list" role="list">
+          <li class="build__item"><div class="build__link">
+            <h3 class="build__title">Working Application in Your Repository</h3>
+            <p class="build__desc">Source code, commit history and pull requests, kept in accounts you control from the first commit.</p>
+          </div></li>
+          <li class="build__item"><div class="build__link">
+            <h3 class="build__title">Staging Environment</h3>
+            <p class="build__desc">Every merged change deployed somewhere you can click through it, before it reaches production.</p>
+          </div></li>
+          <li class="build__item"><div class="build__link">
+            <h3 class="build__title">Automated Tests</h3>
+            <p class="build__desc">Unit and integration tests for the logic, plus end-to-end tests on the journeys that make you money.</p>
+          </div></li>
+          <li class="build__item"><div class="build__link">
+            <h3 class="build__title">CI/CD Pipeline</h3>
+            <p class="build__desc">Build, test, dependency scan and deploy on every merge. Releases are run by the pipeline, never by hand.</p>
+          </div></li>
+          <li class="build__item"><div class="build__link">
+            <h3 class="build__title">Accessibility and Performance Checks</h3>
+            <p class="build__desc">WCAG 2.2 AA as the target, keyboard and screen reader passes, and Core Web Vitals measured on real pages.</p>
+          </div></li>
+          <li class="build__item"><div class="build__link">
+            <h3 class="build__title">Handover Documentation</h3>
+            <p class="build__desc">How to run, configure, deploy and extend the app, written for the next engineer who opens the repository.</p>
+          </div></li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <section class="section section--raised">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-process" aria-labelledby="runs-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Process</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Process</p>
         <h2 id="runs-title">How a Web Application Project Runs</h2>
       </header>
-      <ol class="points rail-offset" role="list">
+      <ol class="points" role="list">
         <li>
           <h3>Plan the Increment</h3>
           <p>Work is cut into thin vertical slices: a screen, its API and its data, small enough to finish and review. Acceptance checks are agreed before the slice starts.</p>
@@ -245,13 +263,13 @@
     </div>
   </section>
 
-  <section class="section section--v" data-parallax="stroke">
+  <section class="chapter chapter--tight" data-chapter="ink" id="ch-security" aria-labelledby="security-title">
     <div class="wrap">
       <div class="split">
         <header>
-          <p class="section-label">Security</p>
+          <p class="eyebrow"><b>//:</b> Security</p>
           <h2 id="security-title">Security Built Into Web Apps</h2>
-          <p class="section-intro">Web apps fail in a handful of well-known ways. We check for each of them as the code is written, not only at the end.</p>
+          <p class="lede">Web apps fail in a handful of well-known ways. We check for each of them as the code is written, not only at the end.</p>
         </header>
         <div class="prose">
           <ul>
@@ -268,14 +286,14 @@
   </section>
 
   <!-- TODO(rajnish): confirm preferred stack -->
-  <section class="section section--raised">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-stack" aria-labelledby="stack-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Stack</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Stack</p>
         <h2 id="stack-title">Typical Stack, Chosen per Project</h2>
-        <p class="section-intro">The tools we reach for most often. Where you already run a sound stack, we work in yours.</p>
+        <p class="lede">The tools we reach for most often. Where you already run a sound stack, we work in yours.</p>
       </header>
-      <div class="rail-offset">
+      <div class="">
         <dl class="facts">
           <div><dt>Frontend</dt><dd>TypeScript with React or Next.js, or server-rendered HTML where a lighter page is the better answer.</dd></div>
           <div><dt>Backend</dt><dd>Node.js (TypeScript), Python (Django or FastAPI) or Kotlin, to match your team.</dd></div>
@@ -286,10 +304,10 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-related" aria-labelledby="related-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Related</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Related</p>
         <h2 id="related-title">Related Services</h2>
       </header>
       <ol class="index-list" role="list" data-reveal="rows">
@@ -313,10 +331,10 @@
     </div>
   </section>
 
-  <section class="section section--tight">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-insights" aria-labelledby="reading-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Insights</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Insights</p>
         <h2 id="reading-title">Further Reading</h2>
       </header>
       <ol class="index-list post-list" role="list">
@@ -334,11 +352,11 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-questions" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="split">
         <header>
-          <p class="section-label">Questions</p>
+          <p class="eyebrow"><b>//:</b> Questions</p>
           <h2 id="faq-title" class="faq-teaser__title">Common Questions</h2>
         </header>
         <div class="faq">
@@ -365,17 +383,17 @@
     </div>
   </section>
 
-  <section class="cta-band">
-    <div class="wrap cta-band__inner">
-      <div class="cta-band__title">
-        <h2 id="cta-title">Tell Us What You Are Building</h2>
-      </div>
-      <div class="cta-band__body">
-        <p>Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
-        <div class="btn-row">
+  <section class="chapter close" data-chapter="ink" id="ch-close" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 class="close__title" id="cta-title">Tell Us What You Are Building</h2>
+      <div class="close__layout">
+        <div class="close__copy">
+          <p class="lede">Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
+          <div class="btn-row">
           <a class="btn btn--primary" href="mailto:info@vantixia.in?subject=Web%20Application%20Development%20enquiry%20(tech.vantixia.in)">Email info@vantixia.in</a>
           <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
           <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+          </div>
         </div>
       </div>
     </div>

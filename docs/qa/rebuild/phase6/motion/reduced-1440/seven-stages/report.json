@@ -1,0 +1,40 @@
+{
+ "moment": "seven-stages",
+ "viewport": {
+  "width": 1440,
+  "height": 900
+ },
+ "reducedMotion": true,
+ "frames": [
+  {
+   "file": "frame-01.png",
+   "t": null,
+   "scrollY": 5758
+  },
+  {
+   "file": "frame-02.png",
+   "t": null,
+   "scrollY": 5987
+  },
+  {
+   "file": "frame-03.png",
+   "t": null,
+   "scrollY": 6140
+  },
+  {
+   "file": "frame-04.png",
+   "t": null,
+   "scrollY": 6293
+  },
+  {
+   "file": "frame-05.png",
+   "t": null,
+   "scrollY": 6446
+  },
+  {
+   "file": "frame-06.png",
+   "t": null,
+   "scrollY": 6599
+  }
+ ]
+}

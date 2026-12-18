@@ -1,0 +1,40 @@
+{
+ "moment": "hero-load",
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "reducedMotion": false,
+ "frames": [
+  {
+   "file": "frame-01.png",
+   "t": 0,
+   "scrollY": null
+  },
+  {
+   "file": "frame-02.png",
+   "t": 300,
+   "scrollY": null
+  },
+  {
+   "file": "frame-03.png",
+   "t": 900,
+   "scrollY": null
+  },
+  {
+   "file": "frame-04.png",
+   "t": 1800,
+   "scrollY": null
+  },
+  {
+   "file": "frame-05.png",
+   "t": 3200,
+   "scrollY": null
+  },
+  {
+   "file": "frame-06.png",
+   "t": 4500,
+   "scrollY": null
+  }
+ ]
+}

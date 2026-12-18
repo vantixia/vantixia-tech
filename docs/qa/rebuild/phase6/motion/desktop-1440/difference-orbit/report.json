@@ -1,0 +1,35 @@
+{
+ "moment": "difference-orbit",
+ "viewport": {
+  "width": 1440,
+  "height": 900
+ },
+ "reducedMotion": false,
+ "frames": [
+  {
+   "file": "frame-01.png",
+   "t": 0,
+   "scrollY": null
+  },
+  {
+   "file": "frame-02.png",
+   "t": 500,
+   "scrollY": null
+  },
+  {
+   "file": "frame-03.png",
+   "t": 1000,
+   "scrollY": null
+  },
+  {
+   "file": "frame-04.png",
+   "t": 1800,
+   "scrollY": null
+  },
+  {
+   "file": "frame-05.png",
+   "t": 3000,
+   "scrollY": null
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "moment": "built-broken",
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "reducedMotion": false,
+ "frames": [
+  {
+   "file": "frame-01.png",
+   "t": null,
+   "scrollY": 2579
+  },
+  {
+   "file": "frame-02.png",
+   "t": null,
+   "scrollY": 2701
+  },
+  {
+   "file": "frame-03.png",
+   "t": null,
+   "scrollY": 2770
+  },
+  {
+   "file": "frame-04.png",
+   "t": null,
+   "scrollY": 2840
+  },
+  {
+   "file": "frame-05.png",
+   "t": null,
+   "scrollY": 2909
+  },
+  {
+   "file": "frame-06.png",
+   "t": null,
+   "scrollY": 2979
+  },
+  {
+   "file": "frame-07.png",
+   "t": null,
+   "scrollY": 3049
+  },
+  {
+   "file": "frame-08.png",
+   "t": null,
+   "scrollY": 3118
+  }
+ ]
+}

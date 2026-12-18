@@ -1280,13 +1280,6 @@
     margin-top: var(--space-6);
   }
 
-  /* Aligns a block with the heading column (column 4 of 12) on wide screens */
-  @media (min-width: 60rem) {
-    .section-foot {
-      padding-left: calc((100% + var(--col-gap)) / 12 * 3);
-    }
-  }
-
   /* Two-column asymmetric split. Default 5/7; add --wide-left for 7/5. */
   .split {
     display: grid;
@@ -4778,6 +4771,9 @@
   }
 
   .cve-strip__track a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     color: var(--text);
     text-decoration: none;
   }

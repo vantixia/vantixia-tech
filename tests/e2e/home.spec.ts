@@ -1,13 +1,12 @@
 import { expect, test } from '@playwright/test';
 import { ORIGIN } from './helpers';
 
-// The Home page as twelve chapters (rebuild design doc section 6). Order, ground and name of each chapter; the edge rail
+// The Home page as eleven chapters (rebuild design doc section 6). Order, ground and name of each chapter; the edge rail
 // carries one link per chapter; every chapter stays within two screens at 1440x900 (the pinned one is the exception: it holds
 // the screen while five stages play, so it may be taller by its pin).
 const CHAPTERS: { id: string; ground: 'ink' | 'paper'; pinned?: boolean }[] = [
   { id: 'ch-hero', ground: 'ink' },
   { id: 'ch-statement', ground: 'ink' },
-  { id: 'ch-cves', ground: 'ink' },
   { id: 'ch-built', ground: 'ink', pinned: true },
   { id: 'ch-build', ground: 'paper' },
   { id: 'ch-difference', ground: 'ink' },
@@ -20,7 +19,7 @@ const CHAPTERS: { id: string; ground: 'ink' | 'paper'; pinned?: boolean }[] = [
 ];
 
 test.describe('home: chapters', () => {
-  test('twelve chapters in order, each on its ground, one h1, and a rail link for each', async ({ page }) => {
+  test('eleven chapters in order, each on its ground, one h1, and a rail link for each', async ({ page }) => {
     await page.goto('/');
     await page.waitForFunction(() => document.documentElement.dataset.chapters === 'ready');
     const found = await page.evaluate(() =>
@@ -76,23 +75,17 @@ test.describe('home: content', () => {
     expect(figs).toEqual(['7', '9', '10+']);
   });
 
-  test('the CVE strip links the seven published CVEs, none of them focusable twice', async ({ page }) => {
+  test('The Difference links the parent firm research instead of listing CVEs on Home', async ({ page }) => {
     await page.goto('/');
-    await page.waitForFunction(() => document.documentElement.dataset.momentsReady !== undefined);
-    const ids = await page.locator('#ch-cves a:not([inert] a)').evaluateAll((as) => as.map((a) => a.querySelector('.cve-list__id')?.textContent?.trim()));
-    expect(ids).toEqual([
-      'CVE-2026-100682', 'CVE-2026-109962', 'CVE-2026-124428', 'CVE-2026-137522', 'CVE-2026-137961', 'CVE-2026-137963', 'CVE-2026-137964',
-    ]);
-    // the clone the marquee loops is hidden from assistive tech and cannot be tabbed to
-    const clone = await page.locator('#ch-cves .mo-mq__clone').evaluateAll((els) => els.map((e) => ({ hidden: e.getAttribute('aria-hidden'), inert: (e as HTMLElement).inert })));
-    for (const c of clone) expect(c).toEqual({ hidden: 'true', inert: true });
+    await expect(page.locator('#ch-cves')).toHaveCount(0);
+    await expect(page.locator('#ch-difference .difference__link a')).toHaveAttribute('href', 'https://vantixia.in/research/');
   });
 
-  test('the three moments Home needs mount, and no other', async ({ page }) => {
+  test('the two moments Home needs mount, and no other', async ({ page }) => {
     await page.goto('/');
     await page.waitForFunction(() => document.documentElement.dataset.momentsReady !== undefined);
     const ids = await page.evaluate(() => [...document.querySelectorAll('[data-moment]')].map((e) => (e as HTMLElement).dataset.moment));
-    expect(ids).toEqual(['word-highlight', 'marquee-row', 'counter-rolls']);
+    expect(ids).toEqual(['word-highlight', 'counter-rolls']);
   });
 
   test('JavaScript off: every chapter heading is on the page and visible', async ({ browser }) => {

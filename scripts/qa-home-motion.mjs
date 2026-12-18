@@ -9,7 +9,6 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const MOMENTS = {
   'hero-load': { sel: '#ch-hero', frames: 'time', times: [0, 300, 900, 1800, 3200, 4500] },
   'built-broken': { sel: '#ch-built', frames: 'scroll', fractions: [-0.35, 0, 0.2, 0.4, 0.6, 0.8, 1, 1.2] },
-  'cve-marquee': { sel: '#ch-cves', frames: 'time', times: [0, 800, 1600, 3200] },
   'proof-counters': { sel: '#ch-proof', frames: 'time', times: [0, 400, 900, 1600, 2600] },
   'difference-orbit': { sel: '#ch-difference', frames: 'time', times: [0, 500, 1000, 1800, 3000] },
   'seven-stages': { sel: '#ch-stages', frames: 'scroll', fractions: [-0.2, 0.1, 0.3, 0.5, 0.7, 0.9] },

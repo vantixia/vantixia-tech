@@ -129,7 +129,6 @@
   <ol class="rail__list">
     <li><a class="rail__link" href="#ch-hero"><span class="rail__label">Home</span></a></li>
     <li><a class="rail__link" href="#ch-statement"><span class="rail__label">What We Do</span></a></li>
-    <li><a class="rail__link" href="#ch-cves"><span class="rail__label">Published CVEs</span></a></li>
     <li><a class="rail__link" href="#ch-built"><span class="rail__label">Built, Then Broken</span></a></li>
     <li><a class="rail__link" href="#ch-build"><span class="rail__label">What We Build</span></a></li>
     <li><a class="rail__link" href="#ch-difference"><span class="rail__label">The Difference</span></a></li>
@@ -200,35 +199,13 @@
     </div>
   </section>
 
-  <!-- 3. Published CVEs (ink): the seven real IDs in a slow loop with a pause button; each links to its write-up -->
-  <section class="chapter cve-strip" data-chapter="ink" id="ch-cves" aria-labelledby="cves-title">
-    <div class="wrap">
-      <header class="chapter__head">
-        <p class="eyebrow"><b>//:</b> 02 Research</p>
-        <h2 id="cves-title">Published CVEs</h2>
-        <p class="lede">Seven CVEs, each linked to its write-up on vantixia.in.</p>
-      </header>
-      <div class="cve-strip__marquee" data-moment="marquee-row" data-moment-opts='{"speed": 30, "gap": 48}'>
-        <ul class="mo-mq__track cve-strip__track" role="list">
-          <li><a href="https://vantixia.in/research/cve-2026-100682-budibase-arbitrary-file-write-rce/" rel="noopener noreferrer" aria-label="CVE-2026-100682: How a PWA Icon ZIP Turns a Budibase Builder into Root"><span class="cve-list__id">CVE-2026-100682</span></a></li>
-          <li><a href="https://vantixia.in/research/cve-2026-109962-froxlor-reseller-missing-authorization/" rel="noopener noreferrer" aria-label="CVE-2026-109962: When a Froxlor Reseller Can Read the Admin's Server Config"><span class="cve-list__id">CVE-2026-109962</span></a></li>
-          <li><a href="https://vantixia.in/research/cve-2026-124428-craft-cms-icon-svg-arbitrary-file-read/" rel="noopener noreferrer" aria-label="CVE-2026-124428: How a Craft CMS Icon Endpoint Reads Files Off the Server"><span class="cve-list__id">CVE-2026-124428</span></a></li>
-          <li><a href="https://vantixia.in/research/cve-2026-137522-tooljet-unauthenticated-draft-query-execution/" rel="noopener noreferrer" aria-label="CVE-2026-137522: Running ToolJet's Unpublished Queries Without Logging In"><span class="cve-list__id">CVE-2026-137522</span></a></li>
-          <li><a href="https://vantixia.in/research/cve-2026-137961-budibase-filesystem-oracle-directory-deletion/" rel="noopener noreferrer" aria-label="CVE-2026-137961: How a Budibase Workspace Import Probes, Copies and Deletes Server Paths"><span class="cve-list__id">CVE-2026-137961</span></a></li>
-          <li><a href="https://vantixia.in/research/cve-2026-137963-tooljet-helm-hardcoded-jwt-encryption-keys/" rel="noopener noreferrer" aria-label="CVE-2026-137963: The Public Key That Signed Every ToolJet Helm Session"><span class="cve-list__id">CVE-2026-137963</span></a></li>
-          <li><a href="https://vantixia.in/research/cve-2026-137964-tooljet-release-workflow-command-injection/" rel="noopener noreferrer" aria-label="CVE-2026-137964: How a Pull Request Title Became Shell in ToolJet's Release Pipeline"><span class="cve-list__id">CVE-2026-137964</span></a></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
   <!-- 4. Built, then broken (ink). js/motion.js pins this on wide screens and steps through the stages as you scroll;
        without it (or with reduced motion) it is a plain list. Phase 4 docks the 3D mark into the figure. -->
   <section class="chapter sequence" data-chapter="ink" id="ch-built" data-sequence aria-labelledby="sequence-title">
     <div class="sequence__stage">
       <div class="wrap sequence__layout">
         <header class="sequence__head">
-          <p class="eyebrow"><b>//:</b> 03 One Build, Sketch to Release</p>
+          <p class="eyebrow"><b>//:</b> 02 One Build, Sketch to Release</p>
           <h2 id="sequence-title">Built, Then Broken</h2>
           <p class="section-intro">Engineers build it. Security researchers break it. Then it ships.</p>
         </header>
@@ -280,7 +257,7 @@
   <section class="chapter" data-chapter="paper" id="ch-build" aria-labelledby="build-title">
     <div class="wrap">
       <header class="chapter__head">
-        <p class="eyebrow"><b>//:</b> 04 Services</p>
+        <p class="eyebrow"><b>//:</b> 03 Services</p>
         <h2 id="build-title">What We Build</h2>
         <p class="lede">Eight services, each designed, built and tested by our engineers, then reviewed by people whose day job is breaking software.</p>
       </header>
@@ -329,10 +306,11 @@
     <div class="wrap">
       <div class="difference">
         <header class="chapter__head difference__head">
-          <p class="eyebrow"><b>//:</b> 05 The Difference</p>
+          <p class="eyebrow"><b>//:</b> 04 The Difference</p>
           <h2 id="difference-title">We Sit Next to an Offensive Security Practice</h2>
           <p class="lede">Vantixia Cybersecurity tests AI systems, web apps, APIs and mobile apps for a living. We build next to that practice, and it shapes how every project runs.</p>
-          <p class="difference__link"><a class="link-out" href="https://vantixia.in/" rel="noopener noreferrer">Visit Vantixia Cybersecurity</a></p>
+          <p class="difference__proof">Its researchers have published seven CVEs.</p>
+          <p class="difference__link"><a class="link-out" href="https://vantixia.in/research/" rel="noopener noreferrer">See Their Research on vantixia.in</a></p>
         </header>
         <div class="orbit" aria-hidden="true" data-orbit>
           <svg class="orbit__svg" viewBox="0 0 520 520" focusable="false">
@@ -386,7 +364,7 @@
   <section class="chapter" data-chapter="paper" id="ch-stages" aria-labelledby="process-title">
     <div class="wrap">
       <header class="chapter__head">
-        <p class="eyebrow"><b>//:</b> 06 Process</p>
+        <p class="eyebrow"><b>//:</b> 05 Process</p>
         <h2 id="process-title">Seven Stages From Discovery to Operate</h2>
         <p class="lede">One delivery line for every project. You see each stage, review its output and know what comes next.</p>
       </header>
@@ -407,7 +385,7 @@
   <section class="chapter" data-chapter="ink" id="ch-proof" aria-labelledby="proof-title">
     <div class="wrap">
       <header class="chapter__head">
-        <p class="eyebrow"><b>//:</b> 07 Proof</p>
+        <p class="eyebrow"><b>//:</b> 06 Proof</p>
         <h2 id="proof-title">Research You Can Check</h2>
         <p class="lede">Nine offensive security certifications, seven published CVEs and 10+ hall&#8209;of&#8209;fame recognitions, all listed on vantixia.in.</p>
       </header>
@@ -434,7 +412,7 @@
   <section class="chapter" data-chapter="paper" id="ch-engage" aria-labelledby="engage-title">
     <div class="wrap">
       <header class="chapter__head">
-        <p class="eyebrow"><b>//:</b> 08 Engagements</p>
+        <p class="eyebrow"><b>//:</b> 07 Engagements</p>
         <h2 id="engage-title">Three Ways to Work With Us</h2>
         <p class="lede">Pick the shape that fits the work. Each one starts with a written scope you review before anything is built.</p>
       </header>
@@ -473,7 +451,7 @@
   <section class="chapter founder-chapter" data-chapter="ink" id="ch-founder" aria-labelledby="founder-title">
     <div class="wrap founder-chapter__layout">
       <div class="founder-chapter__line">
-        <p class="eyebrow"><b>//:</b> 09 Founder</p>
+        <p class="eyebrow"><b>//:</b> 08 Founder</p>
         <p class="pull-quote pull-quote--big"><span>Engineers build it.</span> <span>Security researchers break it.</span> <span class="h-two__rest">Then it ships.</span></p>
       </div>
       <div class="founder-chapter__card">
@@ -492,7 +470,7 @@
     <div class="wrap">
       <div class="split">
         <header>
-          <p class="eyebrow"><b>//:</b> 10 Questions</p>
+          <p class="eyebrow"><b>//:</b> 09 Questions</p>
           <h2 id="faq-title" class="faq-teaser__title">Questions Buyers Ask</h2>
           <p class="section-foot-link"><a class="btn btn--text" href="/faq/">Read all questions</a></p>
         </header>
@@ -539,7 +517,7 @@
 
       <div class="insights">
         <header class="chapter__head insights__head">
-          <p class="eyebrow"><b>//:</b> 11 Insights</p>
+          <p class="eyebrow"><b>//:</b> 10 Insights</p>
           <h2 id="insights-title">Latest Insights</h2>
           <p class="lede">Working notes from building software next to a security practice, written by Rajnish Kumar.</p>
         </header>

@@ -4765,31 +4765,6 @@
     color: var(--text-strong);
   }
 
-  /* ---- 3. Published CVEs: the IDs in a loop (marquee-row) ---- */
-  .cve-strip .chapter__head {
-    margin-bottom: var(--space-6);
-  }
-
-  .cve-strip__track a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: var(--text);
-    text-decoration: none;
-  }
-
-  .cve-strip__track .cve-list__id {
-    font-family: var(--font-mono);
-    font-size: var(--data-id-size);
-    font-weight: var(--fw-regular);
-    letter-spacing: 0.02em;
-    color: inherit;
-  }
-
-  .cve-strip__track a:hover {
-    color: var(--red-text);
-  }
-
   /* ---- 5. What We Build: the list, and the sticky panel with a diagram per service ---- */
   .build {
     display: grid;
@@ -4972,6 +4947,11 @@
 
   .difference__head {
     margin-bottom: 0;
+  }
+
+  .difference__proof {
+    margin-top: var(--space-4);
+    color: var(--text);
   }
 
   .difference__link {

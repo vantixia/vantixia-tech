@@ -12,6 +12,8 @@
 .mo-mq.is-live:hover .mo-mq__track { animation-play-state: paused; }
 /* site: keyboard focus on a link in the row (or on the button) holds it too, so a focused item never slides away */
 .mo-mq.is-live:focus-within .mo-mq__track { animation-play-state: paused; }
+/* site: while a link in the row has focus the edge fade is lifted so the focused item and its ring show at full strength */
+.mo-mq.is-live:focus-within .mo-mq__rail { -webkit-mask-image: none; mask-image: none; }
 @keyframes mo-mq { to { transform: translateX(calc(-1 * var(--mo-w) - var(--mo-gap))); } }
 .mo-mq:not(.is-live) .mo-mq__track { flex-wrap: wrap; white-space: normal; row-gap: var(--s-3); }
 .mo-mq .mo-mq__pause { right: 0; bottom: auto; top: 50%; transform: translateY(-50%); }

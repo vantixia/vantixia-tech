@@ -295,3 +295,26 @@ Scope: only the Home hero figure (right column, where the V trace draws today). 
 - Desktop interactions: all four (tilt toward cursor, drag to spin with spring-back, scroll split, slow idle rotation).
 - Geometry source (changed during the build): instead of extruding the 2D paths, `scripts/build-logo-mesh.mjs` bakes the owner's procedural model from the design lab (`lab3d/dist/vantixia-mark.js`: six facets, roof-ridge tilt, chamfers, per facet colour ramps) with three.js in Node (devDependency only). OGL stays the renderer; the red family (outer and inner strips) is what separates on scroll. Details: `docs/design-system.md`, "3D Logo (Home Hero)".
 - 2026-12-11, after reviewing docs/qa/logo3d/choices.png: rest pose stays angled (4 degrees down, 9 degrees toward the headline) and the scroll split stays subtle. Both are option A; the stronger split was judged too dramatic.
+
+## 11. Scroll-Story Rebuild (Approved 2026-12-11; Built 2026-12-11 to 2026-12-18)
+
+Contract: `docs/superpowers/specs/2026-12-11-xql-rebuild-design.md` (the design doc). Task list: `docs/superpowers/plans/2026-12-11-xql-rebuild-plan.md`. Records per phase: `docs/qa/rebuild/phase2.md` to `phase6.md`; owner summary: `docs/qa/rebuild/handoff.md`. Branch `feature/xql-rebuild`, local commits only, nothing pushed.
+
+This section supersedes the motion parts of sections 1, 2 and 9 and the 3D loading in section 10. Hosting, DNS, contact, content rules and the page list (section 3) are unchanged; every page keeps the same words and JSON-LD (checked by `scripts/qa-text-diff.mjs`).
+
+### 11.1 What Changed
+
+- **Stack:** still static HTML, one CSS file and vanilla ES modules with no bundler (the design doc's option A). Added: Lenis 1.3.30 (vendored, desktop mouse wheel only), the design-lab moments copied into `js/moments/`, and a TypeScript 7 type check of the new modules (`npm run typecheck`, `jsconfig.json`). CSP is still `script-src 'self'`.
+- **Chapters:** every page is a run of full-bleed `section[data-chapter]` bands. Paper chapters are building (cool drafting paper, blueprint blue); ink chapters are breaking (near-black, the only place the mark's red appears). The header takes the ground of the chapter under it and compacts after the hero; pages with four or more chapters get an edge rail of chapter marks from 64rem.
+- **Type:** follows vantixia.in by owner decision (Chakra Petch, IBM Plex Sans, IBM Plex Mono, Orbitron for the wordmark), superseding the design doc's Instrument Sans and Newsreader proposal.
+- **Home:** twelve chapters (hero, statement, CVE strip, Built Then Broken, What We Build, The Difference, Seven Stages, Proof, Engagements, Founder, Questions and Insights, close). Three moments: `word-highlight`, `marquee-row`, `counter-rolls`. Service and orbit diagrams are hand-drawn SVG (`js/site/diagrams.js`), not the lab's `diagram.js`.
+- **3D mark:** starts 3 s after load at the next idle moment, then docks (one canvas, one WebGL context) into the pinned Built, Then Broken figure and is driven through five stages (sketch, build, test, attack, release). Docking runs on the pinned layout only; phones and short windows keep the mark in the hero.
+- **Inner pages:** the same chapter system. About carries `word-highlight`, How We Work the filling `data-timeline`, the Services overview and the eight service pages a sticky diagram; other pages carry no moment.
+
+### 11.2 Departures From the Design Doc
+
+Each is recorded with its reason and default in `docs/open-questions.md` (questions 19 to 42): three moments on Home instead of seven (25), no form in the Home close (26), canvas hand-over instead of a travelling canvas (29), inner h1s kept as single phrases (34), and the taste-skill gate left failing because it rejects the approved design (37).
+
+### 11.3 Budgets Met
+
+Lighthouse 13.8.0, three runs on ten pages: desktop median 100 on every page, mobile medians 97 to 100, CLS 0 everywhere, LCP 0.4 s desktop and 1.5 to 2.1 s mobile. Added JavaScript on Home (gzip, desktop with a mouse, excluding the logo): 29,597 bytes of the 30,000 budget.

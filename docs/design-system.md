@@ -4,6 +4,21 @@ Reference for everyone building pages on tech.vantixia.in. All styles live in `c
 
 Principles: the page alternates two grounds by meaning. Paper chapters are building (cool drafting paper, blueprint-blue line work); ink chapters are breaking (near-black, and the only place the mark's red appears). Colour comes only from the V mark. No glows, shader backgrounds, glass, gradient text (except the 404 code) or invented proof.
 
+## Shipped State (Rebuild Phase 7, 2026-12-18)
+
+What the rebuild shipped, in one place; the sections below give the detail.
+
+| Area | Shipped |
+|---|---|
+| Tokens | Palette constants `--c-*`, semantic tokens per ground (`[data-chapter="ink"]`, `[data-chapter="paper"]`), contrast verified by `tests/e2e/tokens.spec.ts` |
+| Type | vantixia.in system: Chakra Petch (display), IBM Plex Sans (body), IBM Plex Mono (labels), Orbitron (wordmark); four faces preloaded |
+| Chapters | Every page: ink hero, paper and ink chapters (paper = building, ink = breaking), ink close; header theme and compact state; edge rail on pages with four or more chapters |
+| Home chapters | Hero (ink), Statement (ink), Published CVEs (ink), Built, Then Broken (ink, pinned), What We Build (paper), The Difference (ink), Seven Stages (paper), Proof (ink), Three Ways to Work With Us (paper), Founder (ink), Questions and Insights (paper), close (ink) |
+| Moments | Home: `word-highlight`, `marquee-row`, `counter-rolls` (`data-moments-max="3"`). About: `word-highlight`. Others: none |
+| Other motion | Hero V trace load draw, reading progress bar, Built, Then Broken pinned sequence, process `data-timeline` (Home and How We Work), list hairline draws, sticky service diagrams and the orbit (one pulse each) |
+| 3D | Home hero mark (tilt, drag, idle, scroll split), started 3 s after load; docks into Built, Then Broken through `sketch`, `build`, `test`, `attack`, `release` on the pinned layout |
+| Fallbacks | No JS, reduced motion, phones, no WebGL, Save-Data and low memory all show complete content; the 2D trace and figure stand in for the 3D mark |
+
 ## Stylesheet Structure (Rebuild Phase 1, 2026-12-11)
 
 `css/site.css` declares `@layer tokens, base, chapter, layout, legacy, components, moments, utilities;`
@@ -353,6 +368,9 @@ Edit only `partials/header.html` and `partials/footer.html`, then `npm run sync`
 | `npm run shoot -- /path/ name` | Full-page screenshots at 1440 and 390 into `docs/qa/`, fails on console errors, CSP violations or external requests. In Git Bash prefix with `MSYS_NO_PATHCONV=1`. |
 | `npm run og` | Re-render `img/og-default.png` (server must be running). |
 | `npm run mesh` | Re-bake `js/logo-mesh.js` (the 3D hero mark) from `scripts/vendor/vantixia-mark.js` with three.js in Node (devDependency only, never published). |
+| `npm run typecheck` | TypeScript 7 check of the new ES modules (`jsconfig.json`: `js/chapters.js`, `js/scroll.js`, `js/site/**` and the typed `js/motion.js`). |
+
+The rebuild QA scripts (`scripts/qa-*.mjs`) are listed in the README under Checks.
 
 ## Changes From Polish Pass
 
@@ -440,9 +458,9 @@ Rules:
 | Rows | `data-reveal="rows"` on a list whose `li` carry a `::before` rule (`.index-list`) | The hairlines draw row by row (staggered by `--stagger` using `--i`, set by JS) when the list enters. Until Phase 2 the rows themselves rose in; that is retired. |
 | Heading wipe | retired (Phase 2) | It hid headings under a cover until a scroll-driven view timeline uncovered them, so a full-page capture showed blank headings below the fold. Headings now stand as written; a chapter that wants its heading to arrive uses the `lines-rise` moment. |
 | Parallax | `data-parallax` on the element whose `transform` reads `--parallax` (`hero` for the hero mark) | The diagonal strokes drift up to 2.5rem against the scroll (CSS `view()`, else JS writes `--parallax`, -1 to 1). |
-| Pinned sequence | `<section class="section sequence" data-sequence>` with `.sequence__stage`, `.sequence__steps > li[data-step]`, `.sequence__figure` (see the markup comment in `site.css`) | On screens at least 60rem wide and 50rem tall (where all five steps fit under the header), JS adds `.is-pinned`: the section grows by 35svh per step, the stage sticks under the header in a compact layout (top-aligned, the intro line visually hidden but still read), and `data-step` (1 to 5) plus `aria-current="step"` follow the native scroll. CSS changes the figure per step: sketch outlines, then the blue strokes (fills at 0.55), then the red stroke strikes in at Attack; at Release the ink outlines fade out and the fills reach full opacity, so the mark stands in its true colours. Otherwise it is a stacked list with the complete figure. |
-| Stroke accent | `data-parallax="stroke"` on a `.section--v` | The divider glyph slides into place along the mark's angle as the section rises to mid-viewport (CSS named view timeline `--stroke`, else JS writes `--parallax` from 1 to 0). |
-| Page hero | `class="page-hero page-hero--v" data-parallax="hero"` | The hero glyph fades in on load and drifts up as the hero exits (CSS view timeline `--page-hero`, else JS writes `--parallax` from 0 to 1 using the closest `.hero` or `.page-hero`). |
+| Pinned sequence | `<section class="chapter sequence" data-chapter="ink" data-sequence>` (Home chapter 4, Built, Then Broken) with a `.sequence__dock` inside the figure for the 3D mark, and `.sequence__stage`, `.sequence__steps > li[data-step]`, `.sequence__figure` (see the markup comment in `site.css`) | On screens at least 60rem wide and 50rem tall (where all five steps fit under the header), JS adds `.is-pinned`: the section grows by 35svh per step, the stage sticks under the header in a compact layout (top-aligned, the intro line visually hidden but still read), and `data-step` (1 to 5) plus `aria-current="step"` follow the native scroll. CSS changes the figure per step: sketch outlines, then the blue strokes (fills at 0.55), then the red stroke strikes in at Attack; at Release the ink outlines fade out and the fills reach full opacity, so the mark stands in its true colours. Otherwise it is a stacked list with the complete figure. |
+| Stroke accent | retired (Phase 5) | `.section--v` and `data-parallax="stroke"` were removed with the pre-rebuild sections. |
+| Page hero glyph | retired (Phase 5) | `page-hero--v` was removed; inner heroes are plain ink chapters. `data-parallax="hero"` survives only on the Home `.hero__mark-inner`. |
 | Process timeline | `data-timeline` on `ol.timeline`, `data-reveal="step"` on each `li.timeline__step` | A blue line (`.timeline::after`) grows over the grey rail with its tip at the middle of the viewport; each stage's node fills as the tip reaches it (red at `.timeline__step--secure`). The stages' words stand as written (their rise-in is retired, Phase 2). CSS view timelines where supported (with `view-timeline-inset: 0`, since the default inset takes on the page's `scroll-padding-top` and pushed the tip about 88px past the middle; the range starts 0.6rem later to match the line's `top`); otherwise JS adds `.is-drawing`, writes `--draw` (0 to 1, measured from the line's own top) and toggles `.is-reached`. Without JS and under reduced motion the line and nodes are complete. |
 | Load draw | `.v-trace--hero` / `.v-trace--broken` | The trace draws itself once on load (stroke-dashoffset, 700ms, strokes staggered 60, 120 and 180ms), then its fill layer fades in (400ms from 500ms) and its guides (300ms from 600ms): about 0.9s in all. On Home the hero mark carries `data-reveal="draw"`: where it is not yet in view (phones, below the fold) the draw is held paused (`.is-pending`) and plays as it enters. Keep this the only load animation on a page: on Home, splitting it into composited layers took mobile Lighthouse total blocking time from about 600ms to under 100ms. |
 
@@ -451,9 +469,9 @@ Rules:
 ### Using it on a page
 
 1. Make sure the page head has `<script src="/js/site.js" defer></script>` then `<script type="module" src="/js/motion.js"></script>` (the page template has both, plus the `/js/chapters.js` module). The progress bar comes with the header partial.
-2. Give a page one or two moments at most (`data-moment`), and at most one stroke reveal per section (`data-reveal="rows"` or `"rule"` on an index list). Inner page heroes take `page-hero--v` (plus `data-parallax="hero"` except on articles).
-   Articles: nothing in the article body moves; the hero glyph fade and the reading progress bar are the only motion. Legal pages: theme colours only (blue section numbers), no motif and no reveals.
-3. Use `.section--v` on at most two section boundaries per page.
+2. Give a page one or two moments at most (`data-moment`), and at most one stroke reveal per section (`data-reveal="rows"` or `"rule"` on an index list). A page that really needs more sets `<html data-moments-max="n">` (Home only, n = 3).
+   Articles: nothing in the article body moves; the reading progress bar is the only motion. Legal pages: theme colours only (blue section numbers), no motif and no reveals.
+3. Start from `docs/page-template.html`: ink hero, paper and ink chapters, ink close, edge rail when the page has four or more chapters.
 4. Check the page with reduced motion on (DevTools rendering panel) and with JS off: everything must read in full.
 5. Run `npm run sync`, `npm run lint`, `npm run typecheck`, then the Playwright suite (`tests/e2e/motion.spec.ts` sweeps every page for hidden text; `motion-404.spec.ts` covers the timeline).
 
@@ -507,9 +525,9 @@ Plan: `docs/site-plan.md` section 10. Home only; the 2D trace stays the poster, 
 **Files**
 - `js/logo3d.js` (ES module, renderer and interactions), `js/logo-mesh.js` (generated geometry), `js/vendor/ogl/` (OGL 1.0.11, Unlicense: `core/Renderer.js`, `core/Program.js`, `core/Geometry.js`, `math/Vec3.js`, `math/functions/Vec3Func.js`, unmodified, relative imports kept; licence in `LICENSE.txt`). All under `js`, which is on the build and serve allow-list.
 - Geometry source: the owner's procedural model from the design lab (`lab3d/dist/vantixia-mark.js`), copied unmodified to `scripts/vendor/vantixia-mark.js`. `npm run mesh` builds it with three.js in Node, applies each facet pivot, and writes positions, flat normals, sRGB colour ramps, a tag (bit 0 red family, bit 1 gloss streak) and indices: 1279 vertices, 1052 triangles.
-- Added JS, gzip: logo3d 6.2 KB, logo-mesh 12.6 KB, OGL 12.5 KB, the `initLogo3d` loader in `motion.js` about 1.4 KB; about 32.7 KB in all (budget 40 KB).
+- Added JS, gzip: logo3d 6.2 KB (8.7 KB after the Phase 4 stage and dock logic), logo-mesh 12.6 KB, OGL 12.5 KB, the `initLogo3d` loader in `motion.js` about 1.4 KB; about 35.2 KB in all (budget 40 KB).
 
-**Loading** (`initLogo3d` in `js/motion.js`): after `load` plus an idle callback, and only while the hero is on screen. Skipped entirely under `prefers-reduced-motion: reduce`, `navigator.deviceMemory` below 4, `navigator.connection.saveData`, or without `WebGLRenderingContext` / `ResizeObserver`. The loader creates the canvas and its WebGL context itself, so a browser that cannot make a context never downloads the module. Visibility, the scroll split and the trace's box come from one `addTask({ read, write })` in the existing scroll loop; no new observers.
+**Loading** (`initLogo3d` in `js/motion.js`): 3 s after `load` (`LOGO_DELAY`, rebuild Phase 4, open question 28), then at the next idle callback, so the start-up stays off first paint and out of Lighthouse's window. Skipped entirely under `prefers-reduced-motion: reduce`, `navigator.deviceMemory` below 4, `navigator.connection.saveData`, or without `WebGLRenderingContext` / `ResizeObserver`. The loader creates the canvas and its WebGL context itself, so a browser that cannot make a context never downloads the module. Visibility, the scroll split and the trace's box come from one `addTask({ read, write })` in the existing scroll loop; no new observers.
 
 **Look**: the model's own per facet colour ramps (sampled from the logo), lit with the lab rig's key and fill directions: Lambert balanced so a face square to the viewer shows its ramp colour unchanged, a sharp clearcoat style highlight (stronger on the two gloss edges) and a faint cool rim. Colours are never tinted. Transparent canvas on the page's dark ground.
 
@@ -520,6 +538,18 @@ Plan: `docs/site-plan.md` section 10. Home only; the 2D trace stays the poster, 
 - Drag to spin (any pointer, on the canvas): horizontal only, with inertia, then an under damped spring to the nearest front pose. `touch-action: pan-y`, so vertical swipes always scroll the page, phones included.
 - Scroll split: as the hero scrolls away (0 to 50% of its height), the red family (outer and inner strips) lifts away (translate and a small turn) and rejoins on the way back.
 - Rendering runs only while the hero is on screen and the tab is visible; DPR capped at 2; resized with a ResizeObserver on the canvas.
+
+**Docking and stages** (rebuild Phase 4, `docs/qa/rebuild/phase4.md`): one canvas and one WebGL context. While the hero is in view the canvas lives in the hero figure; once the hero is off screen and Built, Then Broken is within about 1.5 screens, the canvas is moved into `.sequence__dock` and fades in there (and moves back on the way up). Past the chapter it is parked and draws no frames. In the dock `setStage(name, t)` drives five looks from the pinned sequence's `data-step` and progress:
+
+| Stage | 3D look |
+|---|---|
+| `sketch` | Feature-edge wireframe, 1 px lines (506 edges derived at mount from the baked triangles) |
+| `build` | The blue slabs fade in solid |
+| `test` | A soft band of light sweeps down the slabs with the stage's progress |
+| `attack` | The red family comes in solid and splits away (the hero's split amplitude) |
+| `release` | The parts lock back into the mark (the hero's own resting look) |
+
+The 2D figure steps aside (opacity only; box and accessible name kept) while the 3D mark is the picture. Docking happens on the pinned layout only (at least 60rem wide and 50rem tall, no reduced motion); elsewhere the 2D figure is stepped by `data-step` as before. Stage and dock logic live in `js/logo3d.js` (8.7 KB gzip); `js/motion.js` only publishes the step, progress and rect. Tests: `tests/e2e/logo3d-dock.spec.ts` (one context, stage per step, zero frames when parked, re-dock on scroll up, loss while docked, no WebGL, reduced motion, phone).
 
 **Layout**: `.hero__canvas` is absolute inside `.hero__mark-inner`, overhanging the trace box by 20% on each side so turning slabs are not cropped (the hero clips the overhang). The projection puts the model's front plane exactly over the trace. No layout shift; Lighthouse CLS 0.0001 desktop, 0 mobile.
 

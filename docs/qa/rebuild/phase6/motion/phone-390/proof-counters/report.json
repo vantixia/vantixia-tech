@@ -1,0 +1,35 @@
+{
+ "moment": "proof-counters",
+ "viewport": {
+  "width": 390,
+  "height": 844
+ },
+ "reducedMotion": false,
+ "frames": [
+  {
+   "file": "frame-01.png",
+   "t": 0,
+   "scrollY": null
+  },
+  {
+   "file": "frame-02.png",
+   "t": 400,
+   "scrollY": null
+  },
+  {
+   "file": "frame-03.png",
+   "t": 900,
+   "scrollY": null
+  },
+  {
+   "file": "frame-04.png",
+   "t": 1600,
+   "scrollY": null
+  },
+  {
+   "file": "frame-05.png",
+   "t": 2600,
+   "scrollY": null
+  }
+ ]
+}

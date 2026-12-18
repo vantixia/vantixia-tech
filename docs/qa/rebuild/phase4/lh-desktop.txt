@@ -1,0 +1,6 @@
+desktop run 1: perf 100 a11y 100 LCP 0.4 s TBT 20 ms CLS 0
+desktop run 2: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 3: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 4: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 5: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop median perf: 100

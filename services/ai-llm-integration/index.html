@@ -27,11 +27,15 @@
   <meta name="twitter:description" content="LLM features with guardrails, tested for prompt injection and data leakage before release.">
   <meta name="twitter:image" content="https://tech.vantixia.in/img/og-generic.png">
 
-  <link rel="preload" href="/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
-  <script src="/js/motion.js" defer></script>
+  <script type="module" src="/js/motion.js"></script>
+  <script type="module" src="/js/chapters.js"></script>
+  <script type="module" src="/js/site/diagrams.js"></script>
 
   <script type="application/ld+json">
   {
@@ -160,9 +164,23 @@
 </header>
 <!-- header:end -->
 
+<nav class="rail" aria-label="Page chapters" data-rail>
+  <ol class="rail__list">
+    <li><a class="rail__link" href="#ch-intro"><span class="rail__label">Overview</span></a></li>
+    <li><a class="rail__link" href="#ch-deliverables"><span class="rail__label">Deliverables</span></a></li>
+    <li><a class="rail__link" href="#ch-process"><span class="rail__label">Process</span></a></li>
+    <li><a class="rail__link" href="#ch-security"><span class="rail__label">Security</span></a></li>
+    <li><a class="rail__link" href="#ch-stack"><span class="rail__label">Stack</span></a></li>
+    <li><a class="rail__link" href="#ch-related"><span class="rail__label">Related</span></a></li>
+    <li><a class="rail__link" href="#ch-insights"><span class="rail__label">Insights</span></a></li>
+    <li><a class="rail__link" href="#ch-questions"><span class="rail__label">Questions</span></a></li>
+    <li><a class="rail__link" href="#ch-close"><span class="rail__label">Start a Project</span></a></li>
+  </ol>
+</nav>
+
 <main id="main">
 
-  <section class="page-hero page-hero--v" data-parallax="hero">
+  <section class="chapter page-hero" data-chapter="ink" id="ch-intro" aria-labelledby="page-title">
     <div class="wrap page-hero__layout">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
@@ -183,49 +201,51 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-deliverables" aria-labelledby="get-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Deliverables</p>
-        <h2 id="get-title" data-reveal="wipe">What You Get From LLM Integration</h2>
-        <p class="section-intro">Concrete outputs you can review, keep and hand to someone else.</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Deliverables</p>
+        <h2 id="get-title">What You Get From LLM Integration</h2>
+        <p class="lede">Concrete outputs you can review, keep and hand to someone else.</p>
       </header>
-      <div class="card-grid card-grid--3">
-        <article class="card">
-          <h3 class="card__title">Working LLM Feature</h3>
-          <p class="card__body">Chat, retrieval-augmented search over your documents, summarisation, extraction or an agent workflow, built into your product rather than bolted beside it.</p>
-        </article>
-        <article class="card">
-          <h3 class="card__title">Evaluation Set</h3>
-          <p class="card__body">Test inputs and expected behaviour, run on every prompt, model or retrieval change, so quality is measured instead of guessed.</p>
-        </article>
-        <article class="card">
-          <h3 class="card__title">Guardrails</h3>
-          <p class="card__body">Input and output checks, limits on what tools the model may call, and defined behaviour when it should refuse or hand over to a person.</p>
-        </article>
-        <article class="card">
-          <h3 class="card__title">Cost and Latency Controls</h3>
-          <p class="card__body">Token budgets, caching, per-user limits and a view of spend by feature.</p>
-        </article>
-        <article class="card">
-          <h3 class="card__title">Model Choice Note</h3>
-          <p class="card__body">Which provider and model, why, what data leaves your systems, and how to switch later.</p>
-        </article>
-        <article class="card">
-          <h3 class="card__title">Abuse Test Report</h3>
-          <p class="card__body">Prompt injection, jailbreak and data leakage findings, fixed and retested before release.</p>
-        </article>
+      <div class="build" data-build data-diagram="4">
+        <ol class="build__list" role="list">
+          <li class="build__item"><div class="build__link">
+            <h3 class="build__title">Working LLM Feature</h3>
+            <p class="build__desc">Chat, retrieval-augmented search over your documents, summarisation, extraction or an agent workflow, built into your product rather than bolted beside it.</p>
+          </div></li>
+          <li class="build__item"><div class="build__link">
+            <h3 class="build__title">Evaluation Set</h3>
+            <p class="build__desc">Test inputs and expected behaviour, run on every prompt, model or retrieval change, so quality is measured instead of guessed.</p>
+          </div></li>
+          <li class="build__item"><div class="build__link">
+            <h3 class="build__title">Guardrails</h3>
+            <p class="build__desc">Input and output checks, limits on what tools the model may call, and defined behaviour when it should refuse or hand over to a person.</p>
+          </div></li>
+          <li class="build__item"><div class="build__link">
+            <h3 class="build__title">Cost and Latency Controls</h3>
+            <p class="build__desc">Token budgets, caching, per-user limits and a view of spend by feature.</p>
+          </div></li>
+          <li class="build__item"><div class="build__link">
+            <h3 class="build__title">Model Choice Note</h3>
+            <p class="build__desc">Which provider and model, why, what data leaves your systems, and how to switch later.</p>
+          </div></li>
+          <li class="build__item"><div class="build__link">
+            <h3 class="build__title">Abuse Test Report</h3>
+            <p class="build__desc">Prompt injection, jailbreak and data leakage findings, fixed and retested before release.</p>
+          </div></li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <section class="section section--raised">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-process" aria-labelledby="runs-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Process</p>
-        <h2 id="runs-title" data-reveal="wipe">How an LLM Integration Project Runs</h2>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Process</p>
+        <h2 id="runs-title">How an LLM Integration Project Runs</h2>
       </header>
-      <ol class="points rail-offset" role="list">
+      <ol class="points" role="list">
         <li>
           <h3>Frame the Task</h3>
           <p>What the model must do, what data it may see, and what failure looks like. The evaluation set is written here, before any prompt.</p>
@@ -242,13 +262,13 @@
     </div>
   </section>
 
-  <section class="section section--v" data-parallax="stroke">
+  <section class="chapter chapter--tight" data-chapter="ink" id="ch-security" aria-labelledby="security-title">
     <div class="wrap">
       <div class="split">
         <header>
-          <p class="section-label">Security</p>
-          <h2 id="security-title" data-reveal="wipe">Security Built Into LLM Features</h2>
-          <p class="section-intro">An LLM follows instructions from anyone who can get text into its context. We test every route by which text gets there.</p>
+          <p class="eyebrow"><b>//:</b> Security</p>
+          <h2 id="security-title">Security Built Into LLM Features</h2>
+          <p class="lede">An LLM follows instructions from anyone who can get text into its context. We test every route by which text gets there.</p>
         </header>
         <div class="prose">
           <ul>
@@ -265,14 +285,14 @@
   </section>
 
   <!-- TODO(rajnish): confirm preferred stack -->
-  <section class="section section--raised">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-stack" aria-labelledby="stack-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Stack</p>
-        <h2 id="stack-title" data-reveal="wipe">Typical Stack, Chosen per Project</h2>
-        <p class="section-intro">The tools we reach for most often. Where you already run a sound stack, we work in yours.</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Stack</p>
+        <h2 id="stack-title">Typical Stack, Chosen per Project</h2>
+        <p class="lede">The tools we reach for most often. Where you already run a sound stack, we work in yours.</p>
       </header>
-      <div class="rail-offset">
+      <div class="">
         <dl class="facts">
           <div><dt>Models</dt><dd>Hosted APIs (OpenAI, Anthropic, Google) or open-weight models such as Llama and Mistral where data must stay on your infrastructure.</dd></div>
           <div><dt>Retrieval</dt><dd>PostgreSQL with pgvector by default, or a dedicated vector store when scale demands it.</dd></div>
@@ -283,11 +303,11 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-related" aria-labelledby="related-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Related</p>
-        <h2 id="related-title" data-reveal="wipe">Related Services</h2>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Related</p>
+        <h2 id="related-title">Related Services</h2>
       </header>
       <ol class="index-list" role="list" data-reveal="rows">
         <li><a class="index-item" href="/services/apis-backends/">
@@ -310,11 +330,11 @@
     </div>
   </section>
 
-  <section class="section section--tight">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-insights" aria-labelledby="reading-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Insights</p>
-        <h2 id="reading-title" data-reveal="wipe">Further Reading</h2>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Insights</p>
+        <h2 id="reading-title">Further Reading</h2>
       </header>
       <ol class="index-list post-list" role="list">
         <li>
@@ -331,12 +351,12 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-questions" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="split">
         <header>
-          <p class="section-label">Questions</p>
-          <h2 id="faq-title" class="faq-teaser__title" data-reveal="wipe">Common Questions</h2>
+          <p class="eyebrow"><b>//:</b> Questions</p>
+          <h2 id="faq-title" class="faq-teaser__title">Common Questions</h2>
         </header>
         <div class="faq">
           <details>
@@ -362,17 +382,17 @@
     </div>
   </section>
 
-  <section class="cta-band">
-    <div class="wrap cta-band__inner">
-      <div class="cta-band__title">
-        <h2 id="cta-title" data-reveal="wipe">Tell Us What You Are Building</h2>
-      </div>
-      <div class="cta-band__body">
-        <p>Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
-        <div class="btn-row">
+  <section class="chapter close" data-chapter="ink" id="ch-close" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 class="close__title" id="cta-title">Tell Us What You Are Building</h2>
+      <div class="close__layout">
+        <div class="close__copy">
+          <p class="lede">Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
+          <div class="btn-row">
           <a class="btn btn--primary" href="mailto:info@vantixia.in?subject=AI%20and%20LLM%20Integration%20enquiry%20(tech.vantixia.in)">Email info@vantixia.in</a>
           <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
           <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+          </div>
         </div>
       </div>
     </div>
@@ -381,7 +401,7 @@
 </main>
 
 <!-- footer:start -->
-<footer class="site-footer">
+<footer class="site-footer" data-chapter="ink">
   <div class="wrap">
     <div class="site-footer__grid">
       <div>

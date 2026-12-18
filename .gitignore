@@ -12,3 +12,9 @@ docs/qa/e2e/
 .handoff/
 .claude/
 .impeccable/
+
+# Raw Lighthouse JSON (regenerated; scores are summarised in docs/qa/rebuild/baseline.md)
+docs/qa/rebuild/lighthouse-*/
+
+# Phase 4 raw Lighthouse JSON
+docs/qa/rebuild/phase4/lh/

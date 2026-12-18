@@ -11,11 +11,14 @@
   <link rel="icon" href="/img/vantixia-mark.png" type="image/png">
   <link rel="apple-touch-icon" href="/img/vantixia-mark.png">
   <meta name="theme-color" content="#0c0d10">
-  <link rel="preload" href="/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
-  <script src="/js/motion.js" defer></script>
+  <script type="module" src="/js/motion.js"></script>
+  <script type="module" src="/js/chapters.js"></script>
 </head>
 <body data-page="not-found">
 <!-- header:start -->
@@ -49,7 +52,7 @@
 <!-- header:end -->
 
 <main id="main">
-  <section class="not-found">
+  <section class="chapter not-found" data-chapter="ink" id="ch-intro" aria-labelledby="nf-title">
     <!-- The V trace with its red stroke missing: a piece that is not where it should be. Decorative. -->
     <div class="not-found__mark" aria-hidden="true">
       <svg class="v-trace v-trace--broken" viewBox="0 0 157 120" focusable="false">
@@ -71,7 +74,7 @@
       </svg>
     </div>
     <div class="wrap">
-      <p class="not-found__code">Error 404</p>
+      <p class="not-found__code"><span class="visually-hidden">Error </span>404</p>
       <h1 id="nf-title">This Page Is Not Here</h1>
       <p class="lede">The address may be mistyped, or the page may have moved. These will get you back on track.</p>
       <div class="btn-row">
@@ -84,7 +87,7 @@
 </main>
 
 <!-- footer:start -->
-<footer class="site-footer">
+<footer class="site-footer" data-chapter="ink">
   <div class="wrap">
     <div class="site-footer__grid">
       <div>

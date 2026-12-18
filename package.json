@@ -13,10 +13,16 @@
     "shoot": "node scripts/qa-shoot.mjs",
     "og": "node scripts/og-image.mjs",
     "mesh": "node scripts/build-logo-mesh.mjs",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "typecheck": "tsc -p jsconfig.json --noEmit"
   },
   "devDependencies": {
+    "@fontsource/chakra-petch": "5.3.1",
+    "@fontsource/ibm-plex-sans": "5.3.1",
+    "@fontsource/orbitron": "5.3.1",
     "@playwright/test": "1.65.2",
-    "three": "0.187.0"
+    "lenis": "1.3.30",
+    "three": "0.187.0",
+    "typescript": "7.0.2"
   }
 }

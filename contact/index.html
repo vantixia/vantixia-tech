@@ -28,11 +28,14 @@
   <meta name="twitter:description" content="Send project details, email us or book a scoping call.">
   <meta name="twitter:image" content="https://tech.vantixia.in/img/og-generic.png">
 
-  <link rel="preload" href="/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
-  <script src="/js/motion.js" defer></script>
+  <script type="module" src="/js/motion.js"></script>
+  <script type="module" src="/js/chapters.js"></script>
   <!-- Contact page only: EmailJS SDK (self-hosted, licence in /js/vendor/LICENSE-emailjs.txt), then the form script. -->
   <script src="/js/vendor/emailjs-5.0.3.min.js" defer></script>
   <script src="/js/contact.js" defer></script>
@@ -119,7 +122,7 @@
 
 <main id="main">
 
-  <section class="page-hero page-hero--v" data-parallax="hero">
+  <section class="chapter page-hero" data-chapter="ink" id="ch-intro" aria-labelledby="page-title">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
@@ -133,14 +136,14 @@
     </div>
   </section>
 
-  <section class="section" aria-labelledby="form-title">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-project-details" aria-labelledby="form-title">
     <div class="wrap">
       <div class="split split--wide-left contact-layout">
 
         <div class="contact-form">
-          <header class="section-head contact-form__head">
-            <h2 id="form-title" data-reveal="wipe">Project Details</h2>
-            <p class="section-intro">Fields marked optional can be left blank. Please do not include passwords, keys or production data.</p>
+          <header class="chapter__head contact-form__head">
+            <h2 id="form-title">Project Details</h2>
+            <p class="lede">Fields marked optional can be left blank. Please do not include passwords, keys or production data.</p>
           </header>
 
           <!-- Shown until contact.js confirms the form can send. Without JavaScript, or if the
@@ -282,7 +285,7 @@
           </dl>
 
           <div class="aside-box contact-checklist">
-            <h2 id="checklist-title" data-reveal="wipe">What to Send Us</h2>
+            <h2 id="checklist-title">What to Send Us</h2>
             <p>None of this is required to start, but each answer shortens the first call.</p>
             <div class="prose">
             <ul class="checklist" role="list" aria-labelledby="checklist-title">
@@ -305,7 +308,7 @@
 </main>
 
 <!-- footer:start -->
-<footer class="site-footer">
+<footer class="site-footer" data-chapter="ink">
   <div class="wrap">
     <div class="site-footer__grid">
       <div>

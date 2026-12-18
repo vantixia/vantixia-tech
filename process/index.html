@@ -27,11 +27,14 @@
   <meta name="twitter:description" content="Seven stages from discovery to operate, each with a clear output you review.">
   <meta name="twitter:image" content="https://tech.vantixia.in/img/og-generic.png">
 
-  <link rel="preload" href="/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
-  <script src="/js/motion.js" defer></script>
+  <script type="module" src="/js/motion.js"></script>
+  <script type="module" src="/js/chapters.js"></script>
 
   <script type="application/ld+json">
   {
@@ -89,9 +92,18 @@
 </header>
 <!-- header:end -->
 
+<nav class="rail" aria-label="Page chapters" data-rail>
+  <ol class="rail__list">
+    <li><a class="rail__link" href="#ch-intro"><span class="rail__label">Overview</span></a></li>
+    <li><a class="rail__link" href="#ch-seven-stages"><span class="rail__label">Seven Stages</span></a></li>
+    <li><a class="rail__link" href="#ch-communication"><span class="rail__label">Communication</span></a></li>
+    <li><a class="rail__link" href="#ch-close"><span class="rail__label">Start a Project</span></a></li>
+  </ol>
+</nav>
+
 <main id="main">
 
-  <section class="page-hero page-hero--v" data-parallax="hero">
+  <section class="chapter page-hero" data-chapter="ink" id="ch-intro" aria-labelledby="page-title">
     <div class="wrap page-hero__layout">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
@@ -110,12 +122,12 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-seven-stages" aria-labelledby="stages-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Seven stages</p>
-        <h2 id="stages-title" data-reveal="wipe">From Discovery to Operate</h2>
-        <p class="section-intro">The stages overlap in practice: testing starts with the first increment, and security work starts with the first sketch. The order shows where each kind of work leads.</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Seven Stages</p>
+        <h2 id="stages-title">From Discovery to Operate</h2>
+        <p class="lede">The stages overlap in practice: testing starts with the first increment, and security work starts with the first sketch. The order shows where each kind of work leads.</p>
       </header>
 
       <ol class="timeline" role="list" data-timeline>
@@ -200,14 +212,14 @@
     </div>
   </section>
 
-  <section class="section section--raised">
+  <section class="chapter chapter--tight" data-chapter="ink" id="ch-communication" aria-labelledby="rhythm-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Communication</p>
-        <h2 id="rhythm-title" data-reveal="wipe">How You Stay Informed</h2>
-        <p class="section-intro">You should never have to ask where the project is. Three habits run through every stage.</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Communication</p>
+        <h2 id="rhythm-title">How You Stay Informed</h2>
+        <p class="lede">You should never have to ask where the project is. Three habits run through every stage.</p>
       </header>
-      <ol class="points rail-offset" role="list">
+      <ol class="points" role="list">
         <li>
           <h3>Written Scope</h3>
           <p>The scope is the shared reference for what is being built. Changes to it are agreed in writing, with the effect on milestones stated, before the work changes.</p>
@@ -224,17 +236,17 @@
     </div>
   </section>
 
-  <section class="cta-band">
-    <div class="wrap cta-band__inner">
-      <div class="cta-band__title">
-        <h2 id="cta-title" data-reveal="wipe">Start With a Scoping Call</h2>
-      </div>
-      <div class="cta-band__body">
-        <p>Tell us what you are building and where it stands today. Discovery starts from that conversation, and you get a written scope to review before anything is built.</p>
-        <div class="btn-row">
+  <section class="chapter close" data-chapter="ink" id="ch-close" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 class="close__title" id="cta-title">Start With a Scoping Call</h2>
+      <div class="close__layout">
+        <div class="close__copy">
+          <p class="lede">Tell us what you are building and where it stands today. Discovery starts from that conversation, and you get a written scope to review before anything is built.</p>
+          <div class="btn-row">
           <a class="btn btn--primary" href="/contact/">Start a Project</a>
           <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
           <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+          </div>
         </div>
       </div>
     </div>
@@ -243,7 +255,7 @@
 </main>
 
 <!-- footer:start -->
-<footer class="site-footer">
+<footer class="site-footer" data-chapter="ink">
   <div class="wrap">
     <div class="site-footer__grid">
       <div>

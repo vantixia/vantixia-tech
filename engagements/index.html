@@ -27,11 +27,14 @@
   <meta name="twitter:description" content="Fixed scope project, dedicated squad or security-first audit: pick the shape that fits the work.">
   <meta name="twitter:image" content="https://tech.vantixia.in/img/og-generic.png">
 
-  <link rel="preload" href="/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
-  <script src="/js/motion.js" defer></script>
+  <script type="module" src="/js/motion.js"></script>
+  <script type="module" src="/js/chapters.js"></script>
 
   <script type="application/ld+json">
   {
@@ -89,9 +92,19 @@
 </header>
 <!-- header:end -->
 
+<nav class="rail" aria-label="Page chapters" data-rail>
+  <ol class="rail__list">
+    <li><a class="rail__link" href="#ch-intro"><span class="rail__label">Overview</span></a></li>
+    <li><a class="rail__link" href="#ch-three-models"><span class="rail__label">Three Models</span></a></li>
+    <li><a class="rail__link" href="#ch-side-by-side"><span class="rail__label">Side By Side</span></a></li>
+    <li><a class="rail__link" href="#ch-choosing"><span class="rail__label">Choosing</span></a></li>
+    <li><a class="rail__link" href="#ch-close"><span class="rail__label">Start a Project</span></a></li>
+  </ol>
+</nav>
+
 <main id="main">
 
-  <section class="page-hero page-hero--v" data-parallax="hero">
+  <section class="chapter page-hero" data-chapter="ink" id="ch-intro" aria-labelledby="page-title">
     <div class="wrap page-hero__layout">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
@@ -110,12 +123,12 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-three-models" aria-labelledby="models-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Three models</p>
-        <h2 id="models-title" data-reveal="wipe">Pick the Shape That Fits the Work</h2>
-        <p class="section-intro">A defined finish line, a moving roadmap, or code you already run and need to understand first.</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Three Models</p>
+        <h2 id="models-title">Pick the Shape That Fits the Work</h2>
+        <p class="lede">A defined finish line, a moving roadmap, or code you already run and need to understand first.</p>
       </header>
       <div class="card-grid card-grid--3 card-grid--open">
         <article class="card" id="fixed-scope">
@@ -146,12 +159,12 @@
     </div>
   </section>
 
-  <section class="section section--raised">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-side-by-side" aria-labelledby="compare-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Side by side</p>
-        <h2 id="compare-title" data-reveal="wipe">How the Models Compare</h2>
-        <p class="section-intro">The contract for your engagement sets out the exact terms. This table shows how each model works in general.</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Side By Side</p>
+        <h2 id="compare-title">How the Models Compare</h2>
+        <p class="lede">The contract for your engagement sets out the exact terms. This table shows how each model works in general.</p>
       </header>
       <!-- TODO(rajnish): confirm the billing descriptions below match how you invoice each model. -->
       <div class="table-scroll" role="region" aria-label="Engagement models compared" tabindex="0">
@@ -203,14 +216,14 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="chapter chapter--tight" data-chapter="ink" id="ch-choosing" aria-labelledby="choose-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Choosing</p>
-        <h2 id="choose-title" data-reveal="wipe">How to Choose</h2>
-        <p class="section-intro">Three questions usually settle it. If they do not, the scoping call will.</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Choosing</p>
+        <h2 id="choose-title">How to Choose</h2>
+        <p class="lede">Three questions usually settle it. If they do not, the scoping call will.</p>
       </header>
-      <div class="rail-offset prose">
+      <div class="prose">
         <h3>Can You Write Down the Finish Line?</h3>
         <p>If you can describe what done looks like, and it is unlikely to move much, a <a href="#fixed-scope">fixed scope project</a> gives you the clearest picture of cost and milestones before you commit.</p>
         <h3>Will Priorities Change as You Learn?</h3>
@@ -221,17 +234,17 @@
     </div>
   </section>
 
-  <section class="cta-band">
-    <div class="wrap cta-band__inner">
-      <div class="cta-band__title">
-        <h2 id="cta-title" data-reveal="wipe">Not Sure Which Fits?</h2>
-      </div>
-      <div class="cta-band__body">
-        <p>Tell us what you are building and where it stands today. We will suggest a model on the scoping call and explain why.</p>
-        <div class="btn-row">
+  <section class="chapter close" data-chapter="ink" id="ch-close" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 class="close__title" id="cta-title">Not Sure Which Fits?</h2>
+      <div class="close__layout">
+        <div class="close__copy">
+          <p class="lede">Tell us what you are building and where it stands today. We will suggest a model on the scoping call and explain why.</p>
+          <div class="btn-row">
           <a class="btn btn--primary" href="/contact/">Start a Project</a>
           <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
           <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+          </div>
         </div>
       </div>
     </div>
@@ -240,7 +253,7 @@
 </main>
 
 <!-- footer:start -->
-<footer class="site-footer">
+<footer class="site-footer" data-chapter="ink">
   <div class="wrap">
     <div class="site-footer__grid">
       <div>

@@ -28,11 +28,14 @@
   <meta name="twitter:description" content="Practical writing on building software securely: threat modelling, shipping LLM features safely and what a pre-release security review checks.">
   <meta name="twitter:image" content="https://tech.vantixia.in/img/og-generic.png">
 
-  <link rel="preload" href="/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
-  <script src="/js/motion.js" defer></script>
+  <script type="module" src="/js/motion.js"></script>
+  <script type="module" src="/js/chapters.js"></script>
 
   <script type="application/ld+json">
   {
@@ -151,7 +154,7 @@
 
 <main id="main">
 
-  <section class="page-hero page-hero--v" data-parallax="hero">
+  <section class="chapter page-hero" data-chapter="ink" id="ch-intro" aria-labelledby="page-title">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
@@ -164,7 +167,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-threat-modelling-a-new-web-app-before-the-first-commit" aria-labelledby="post-threat-modelling-new-web-app">
     <div class="wrap">
       <ol class="index-list post-list" role="list" data-reveal="rule">
         <li>
@@ -220,17 +223,17 @@
     </div>
   </section>
 
-  <section class="cta-band">
-    <div class="wrap cta-band__inner">
-      <div class="cta-band__title">
-        <h2 id="cta-title" data-reveal="wipe">Tell Us What You Are Building</h2>
-      </div>
-      <div class="cta-band__body">
-        <p>Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
-        <div class="btn-row">
+  <section class="chapter close" data-chapter="ink" id="ch-close" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 class="close__title" id="cta-title">Tell Us What You Are Building</h2>
+      <div class="close__layout">
+        <div class="close__copy">
+          <p class="lede">Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
+          <div class="btn-row">
           <a class="btn btn--primary" href="/contact/">Start a Project</a>
           <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
           <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+          </div>
         </div>
       </div>
     </div>
@@ -239,7 +242,7 @@
 </main>
 
 <!-- footer:start -->
-<footer class="site-footer">
+<footer class="site-footer" data-chapter="ink">
   <div class="wrap">
     <div class="site-footer__grid">
       <div>

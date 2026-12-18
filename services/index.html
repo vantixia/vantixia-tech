@@ -27,11 +27,15 @@
   <meta name="twitter:description" content="Eight software services, each designed, built and tested by engineers, then attacked by security researchers before release.">
   <meta name="twitter:image" content="https://tech.vantixia.in/img/og-generic.png">
 
-  <link rel="preload" href="/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
-  <script src="/js/motion.js" defer></script>
+  <script type="module" src="/js/motion.js"></script>
+  <script type="module" src="/js/chapters.js"></script>
+  <script type="module" src="/js/site/diagrams.js"></script>
 
   <script type="application/ld+json">
   {
@@ -218,9 +222,18 @@
 </header>
 <!-- header:end -->
 
+<nav class="rail" aria-label="Page chapters" data-rail>
+  <ol class="rail__list">
+    <li><a class="rail__link" href="#ch-intro"><span class="rail__label">Overview</span></a></li>
+    <li><a class="rail__link" href="#ch-eight-services"><span class="rail__label">Eight Services</span></a></li>
+    <li><a class="rail__link" href="#ch-before-new-work"><span class="rail__label">Before New Work</span></a></li>
+    <li><a class="rail__link" href="#ch-close"><span class="rail__label">Start a Project</span></a></li>
+  </ol>
+</nav>
+
 <main id="main">
 
-  <section class="page-hero page-hero--v" data-parallax="hero">
+  <section class="chapter page-hero" data-chapter="ink" id="ch-intro" aria-labelledby="page-title">
     <div class="wrap page-hero__layout">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
@@ -238,112 +251,90 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ch-eight-services" aria-labelledby="list-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label">Eight services</p>
-        <h2 id="list-title" data-reveal="wipe">What We Build</h2>
-        <p class="section-intro">Most projects combine several. Each entry shows what you receive and what the security practice checks for that kind of work.</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> Eight Services</p>
+        <h2 id="list-title">What We Build</h2>
+        <p class="lede">Most projects combine several. Each entry shows what you receive and what the security practice checks for that kind of work.</p>
       </header>
-      <ol class="service-index" role="list" data-reveal="rows">
-        <li class="service-index__item">
-          <span class="service-index__num" aria-hidden="true">01</span>
-          <div class="service-index__head">
-            <h3 class="service-index__title"><a href="/services/product-discovery/">Product Discovery and UX Design</a></h3>
-            <p class="service-index__outcome">Turn a loose idea into a scoped, testable plan before anyone writes production code.</p>
-          </div>
-          <dl class="service-index__facts">
+      <div class="build" data-build>
+        <ol class="build__list" role="list">
+          <li class="build__item"><a class="build__link" href="/services/product-discovery/">
+            <h3 class="build__title">Product Discovery and UX Design</h3>
+            <p class="build__desc">Turn a loose idea into a scoped, testable plan before anyone writes production code.</p>
+          </a>
+          <dl class="build__facts">
             <div><dt>Typical deliverables</dt><dd>Written scope, user flows, clickable prototype, threat model, prioritised backlog.</dd></div>
             <div><dt>Security built in</dt><dd>Roles, data and abuse cases are mapped before the first screen is drawn.</dd></div>
-          </dl>
-        </li>
-        <li class="service-index__item">
-          <span class="service-index__num" aria-hidden="true">02</span>
-          <div class="service-index__head">
-            <h3 class="service-index__title"><a href="/services/web-apps/">Web Application Development</a></h3>
-            <p class="service-index__outcome">Web apps and dashboards shipped in small, reviewed increments you can see working.</p>
-          </div>
-          <dl class="service-index__facts">
+          </dl></li>
+          <li class="build__item"><a class="build__link" href="/services/web-apps/">
+            <h3 class="build__title">Web Application Development</h3>
+            <p class="build__desc">Web apps and dashboards shipped in small, reviewed increments you can see working.</p>
+          </a>
+          <dl class="build__facts">
             <div><dt>Typical deliverables</dt><dd>Working application in your repository, staging environment, automated tests, CI/CD pipeline.</dd></div>
             <div><dt>Security built in</dt><dd>Access control, sessions and injection reviewed on every merge; pentested before launch.</dd></div>
-          </dl>
-        </li>
-        <li class="service-index__item">
-          <span class="service-index__num" aria-hidden="true">03</span>
-          <div class="service-index__head">
-            <h3 class="service-index__title"><a href="/services/mobile-apps/">Mobile App Development</a></h3>
-            <p class="service-index__outcome">iOS and Android apps built for the stores, with the API behind them secured as well.</p>
-          </div>
-          <dl class="service-index__facts">
+          </dl></li>
+          <li class="build__item"><a class="build__link" href="/services/mobile-apps/">
+            <h3 class="build__title">Mobile App Development</h3>
+            <p class="build__desc">iOS and Android apps built for the stores, with the API behind them secured as well.</p>
+          </a>
+          <dl class="build__facts">
             <div><dt>Typical deliverables</dt><dd>iOS and Android apps, store submission packages, release pipeline, device test matrix.</dd></div>
             <div><dt>Security built in</dt><dd>Device storage, transport and the API behind the app tested against OWASP MASVS.</dd></div>
-          </dl>
-        </li>
-        <li class="service-index__item">
-          <span class="service-index__num" aria-hidden="true">04</span>
-          <div class="service-index__head">
-            <h3 class="service-index__title"><a href="/services/apis-backends/">APIs and Backend Systems</a></h3>
-            <p class="service-index__outcome">APIs, services and integrations with access control designed in rather than added later.</p>
-          </div>
-          <dl class="service-index__facts">
+          </dl></li>
+          <li class="build__item"><a class="build__link" href="/services/apis-backends/">
+            <h3 class="build__title">APIs and Backend Systems</h3>
+            <p class="build__desc">APIs, services and integrations with access control designed in rather than added later.</p>
+          </a>
+          <dl class="build__facts">
             <div><dt>Typical deliverables</dt><dd>API specification, services and data model, integrations, authorisation model, observability.</dd></div>
             <div><dt>Security built in</dt><dd>Object-level authorisation and token handling tested with real accounts on every endpoint.</dd></div>
-          </dl>
-        </li>
-        <li class="service-index__item">
-          <span class="service-index__num" aria-hidden="true">05</span>
-          <div class="service-index__head">
-            <h3 class="service-index__title"><a href="/services/ai-llm-integration/">AI and LLM Integration</a></h3>
-            <p class="service-index__outcome">LLM features with guardrails, tested for prompt injection and data leakage before release.</p>
-          </div>
-          <dl class="service-index__facts">
+          </dl></li>
+          <li class="build__item"><a class="build__link" href="/services/ai-llm-integration/">
+            <h3 class="build__title">AI and LLM Integration</h3>
+            <p class="build__desc">LLM features with guardrails, tested for prompt injection and data leakage before release.</p>
+          </a>
+          <dl class="build__facts">
             <div><dt>Typical deliverables</dt><dd>Working LLM feature, evaluation set, guardrails, cost and latency controls, abuse test report.</dd></div>
             <div><dt>Security built in</dt><dd>Prompt injection, data leakage, tool permissions and cost abuse tested before release.</dd></div>
-          </dl>
-        </li>
-        <li class="service-index__item">
-          <span class="service-index__num" aria-hidden="true">06</span>
-          <div class="service-index__head">
-            <h3 class="service-index__title"><a href="/services/cloud-devops/">Cloud and DevOps</a></h3>
-            <p class="service-index__outcome">Repeatable pipelines, infrastructure as code and systems you can watch.</p>
-          </div>
-          <dl class="service-index__facts">
+          </dl></li>
+          <li class="build__item"><a class="build__link" href="/services/cloud-devops/">
+            <h3 class="build__title">Cloud and DevOps</h3>
+            <p class="build__desc">Repeatable pipelines, infrastructure as code and systems you can watch.</p>
+          </a>
+          <dl class="build__facts">
             <div><dt>Typical deliverables</dt><dd>Infrastructure as code, CI/CD pipelines, separate environments, observability, runbooks.</dd></div>
             <div><dt>Security built in</dt><dd>IAM least privilege, secrets management, network exposure and supply chain checked.</dd></div>
-          </dl>
-        </li>
-        <li class="service-index__item">
-          <span class="service-index__num" aria-hidden="true">07</span>
-          <div class="service-index__head">
-            <h3 class="service-index__title"><a href="/services/qa-automation/">QA and Test Automation</a></h3>
-            <p class="service-index__outcome">Unit, integration and end-to-end suites that run on every merge.</p>
-          </div>
-          <dl class="service-index__facts">
+          </dl></li>
+          <li class="build__item"><a class="build__link" href="/services/qa-automation/">
+            <h3 class="build__title">QA and Test Automation</h3>
+            <p class="build__desc">Unit, integration and end-to-end suites that run on every merge.</p>
+          </a>
+          <dl class="build__facts">
             <div><dt>Typical deliverables</dt><dd>Test strategy, automated suites, pipeline integration, load tests, device and browser coverage.</dd></div>
             <div><dt>Security built in</dt><dd>Every fixed vulnerability gets a regression test; authorisation tested across roles.</dd></div>
-          </dl>
-        </li>
-        <li class="service-index__item">
-          <span class="service-index__num" aria-hidden="true">08</span>
-          <div class="service-index__head">
-            <h3 class="service-index__title"><a href="/services/secure-code-review/">Secure Code Review and Pre-release Pentest</a></h3>
-            <p class="service-index__outcome">Your existing code reviewed and attacked before it goes live, with a written fix plan.</p>
-          </div>
-          <dl class="service-index__facts">
+          </dl></li>
+          <li class="build__item"><a class="build__link" href="/services/secure-code-review/">
+            <h3 class="build__title">Secure Code Review and Pre-release Pentest</h3>
+            <p class="build__desc">Your existing code reviewed and attacked before it goes live, with a written fix plan.</p>
+          </a>
+          <dl class="build__facts">
             <div><dt>Typical deliverables</dt><dd>Scoping note, manual code review, pre-release pentest, written report, fix plan, retest.</dd></div>
             <div><dt>Security built in</dt><dd>This is the security practice: authorisation, injection, file handling and business logic.</dd></div>
-          </dl>
-        </li>
-      </ol>
+          </dl></li>
+        </ol>
+      </div>
     </div>
   </section>
 
-  <section class="section section--raised section--v" data-parallax="stroke">
+  <section class="chapter chapter--tight" data-chapter="ink" id="ch-before-new-work" aria-labelledby="audit-title">
     <div class="wrap">
       <div class="split">
         <header>
-          <p class="section-label">Before new work</p>
-          <h2 id="audit-title" data-reveal="wipe">Any Service Can Start With a Security-First Audit</h2>
+          <p class="eyebrow"><b>//:</b> Before New Work</p>
+          <h2 id="audit-title">Any Service Can Start With a Security-First Audit</h2>
         </header>
         <div>
           <p class="lede">Inherited code, a product heading into a customer review, or a system nobody on the team fully understands any more: we can review the codebase and its deployment first, attack it where it matters, and hand back a prioritised fix plan.</p>
@@ -354,17 +345,17 @@
     </div>
   </section>
 
-  <section class="cta-band">
-    <div class="wrap cta-band__inner">
-      <div class="cta-band__title">
-        <h2 id="cta-title" data-reveal="wipe">Tell Us What You Are Building</h2>
-      </div>
-      <div class="cta-band__body">
-        <p>Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
-        <div class="btn-row">
+  <section class="chapter close" data-chapter="ink" id="ch-close" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 class="close__title" id="cta-title">Tell Us What You Are Building</h2>
+      <div class="close__layout">
+        <div class="close__copy">
+          <p class="lede">Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
+          <div class="btn-row">
           <a class="btn btn--primary" href="mailto:info@vantixia.in?subject=New%20project%20enquiry%20(tech.vantixia.in)">Email info@vantixia.in</a>
           <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
           <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+          </div>
         </div>
       </div>
     </div>
@@ -373,7 +364,7 @@
 </main>
 
 <!-- footer:start -->
-<footer class="site-footer">
+<footer class="site-footer" data-chapter="ink">
   <div class="wrap">
     <div class="site-footer__grid">
       <div>

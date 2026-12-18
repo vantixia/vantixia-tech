@@ -1,83 +1,188 @@
-# Design System: Dark Editorial, Branded From the V Mark
+# Design System: Blueprint and Breach (Scroll-Story Rebuild)
 
-Reference for everyone building pages on tech.vantixia.in. All styles live in `css/site.css`; behaviour in `js/site.js` (navigation, tables, year) and `js/motion.js` (reveals, progress bar, parallax, the Home sequence). Start every page from `docs/page-template.html`, then run `npm run sync`.
+Reference for everyone building pages on tech.vantixia.in. All styles live in `css/site.css`; the machine-readable summary is `DESIGN.md` at the repo root. The rebuild contract is `docs/superpowers/specs/2026-12-11-xql-rebuild-design.md`; typography follows vantixia.in by owner decision (`docs/reference/vantixia-in-typography.md`).
 
-Principles: quiet, print-like, high-contrast serif headlines; hairline rules instead of boxes and glows. Colour comes from the V mark itself: its blue for links, focus and actions, its red for attack and security moments, and the blue to red gradient only on the reading progress bar, key rules and the hero mark. The mark's slanted strokes are the one brand motif (see Motif). No glows, grid backgrounds, cut corners or gradient text. No stock photos or people. Spend boldness on type, the index list and the Home sequence; keep everything else calm.
+Principles: the page alternates two grounds by meaning. Paper chapters are building (cool drafting paper, blueprint-blue line work); ink chapters are breaking (near-black, and the only place the mark's red appears). Colour comes only from the V mark. No glows, shader backgrounds, glass, gradient text (except the 404 code) or invented proof.
+
+## Shipped State (Rebuild Phase 7, 2026-12-18)
+
+What the rebuild shipped, in one place; the sections below give the detail.
+
+| Area | Shipped |
+|---|---|
+| Tokens | Palette constants `--c-*`, semantic tokens per ground (`[data-chapter="ink"]`, `[data-chapter="paper"]`), contrast verified by `tests/e2e/tokens.spec.ts` |
+| Type | vantixia.in system: Chakra Petch (display), IBM Plex Sans (body), IBM Plex Mono (labels), Orbitron (wordmark); four faces preloaded |
+| Chapters | Every page: ink hero, paper and ink chapters (paper = building, ink = breaking), ink close; header theme and compact state; edge rail on pages with four or more chapters |
+| Home chapters | Hero (ink), Statement (ink), Published CVEs (ink), Built, Then Broken (ink, pinned), What We Build (paper), The Difference (ink), Seven Stages (paper), Proof (ink), Three Ways to Work With Us (paper), Founder (ink), Questions and Insights (paper), close (ink) |
+| Moments | Home: `word-highlight`, `marquee-row`, `counter-rolls` (`data-moments-max="3"`). About: `word-highlight`. Others: none |
+| Other motion | Hero V trace load draw, reading progress bar, Built, Then Broken pinned sequence, process `data-timeline` (Home and How We Work), list hairline draws, sticky service diagrams and the orbit (one pulse each) |
+| 3D | Home hero mark (tilt, drag, idle, scroll split), started 3 s after load; docks into Built, Then Broken through `sketch`, `build`, `test`, `attack`, `release` on the pinned layout |
+| Fallbacks | No JS, reduced motion, phones, no WebGL, Save-Data and low memory all show complete content; the 2D trace and figure stand in for the 3D mark |
+
+## Stylesheet Structure (Rebuild Phase 1, 2026-12-11)
+
+`css/site.css` declares `@layer tokens, base, chapter, layout, legacy, components, moments, utilities;`
+
+| Layer | Holds |
+|---|---|
+| `tokens` | Palette constants (`--c-*`), the design doc's names (`--ink`, `--paper`, `--mark-blue`, `--mark-red`), and every type, space, shape and motion value |
+| `base` | Element defaults, written only against tokens |
+| `chapter` | `[data-chapter="ink"]` and `[data-chapter="paper"]` set the semantic colour tokens; the page itself is ink; `html[data-theme]` gives the header the chapter beneath it |
+| `layout` | `.wrap`, `.grid`, `.chapter` (with `--h` for one or two screen heights) |
+| `legacy` | The pre-rebuild component rules (header, buttons, index list, cards, timeline, forms, prose and the rest below), rewired to the semantic tokens so every page keeps working mid-rebuild. A block is deleted once its replacement exists in `components` |
+| `components` | New components; they win over `legacy` |
+| `moments` | Maps the design-lab moment vocabulary onto ours inside `[data-moment]` (`--ink` there is the text colour, `--bg` the ground, `--s-*` space, `--t-*` type) |
+| `utilities` | Single-purpose helpers (`.visually-hidden`) |
+
+Rule: components read semantic tokens only. Never read `--ink` or `--paper` for a colour inside a component; palette constants (`--c-*`) belong to the chapter layer.
 
 ## Tokens
 
-### Colour
-
-| Token | Value | Use | Contrast on `--ink` |
-|---|---|---|---|
-| `--ink` | `#0c0d10` | Page background (cooled slightly from `#0e0d0b` so the blue sits in it) | |
-| `--ink-raised` | `#14151a` | Raised bands, cards, form fields | |
-| `--ink-raised-2` | `#1b1c22` | Inline code, rare third level | |
-| `--ivory` | `#ece7dd` | Body text, primary button fill | 15.77 : 1 |
-| `--ivory-bright` | `#f7f3ea` | Headings, emphasis | |
-| `--stone` | `#a9a296` | Secondary text, intros, descriptions | 7.68 : 1 |
-| `--faint` | `#9a9487` | Metadata and number labels only, never body copy | 6.44 : 1 (5.63 on `--ink-raised-2`) |
-| `--rule` / `--rule-strong` | ivory at 14% / 30% | Hairlines, borders | decorative |
-| `--blue-text` / `--blue-text-hover` | `#8fb0f5` / `#b9cdfa` | Links, focus ring, external link-outs (replaces the old cyan) | 8.97 / 12.19 : 1 (7.85 / 10.66 on `--ink-raised-2`) |
-| `--red-text` | `#ff8f95` | Text tied to the attack stage | 8.90 : 1 (7.78 on `--ink-raised-2`) |
-| `--blue-ui` / `--red-ui` | `#5f86e6` / `#ff6670` | Strokes and boundaries that carry meaning (need 3 : 1) | 5.59 / 6.84 : 1 |
-| `--ok` / `--err` | `#8fc99a` / `#f08a7e` | Form success and error states only | 10.17 / 8.00 : 1 |
-
-#### Brand colours (sampled from `img/vantixia-mark.png`)
-
-Sampled from the mark's opaque pixels with a small PNG decoder (no dependencies): the most frequent colours of each stroke, where the mark is unshaded.
+### Palette Constants
 
 | Token | Value | Use |
 |---|---|---|
-| `--v-blue` | `#0145c0` | The mark's blue: fills and strokes only (2.42 : 1, never text) |
-| `--v-blue-light` / `--v-blue-deep` | `#0569d1` / `#02178a` | The light and shaded ends of the mark's blue |
-| `--v-red` | `#e60d1e` | The mark's red: fills and strokes only (4.11 : 1, never body text) |
-| `--v-red-deep` | `#9a0415` | The shaded end of the mark's red |
-| `--v-gradient` | light blue, blue, red, left to right | The mark's own direction. Only on the progress bar, the current nav rule and the motif |
+| `--c-ink` (`--ink`) | `#07090d` | Ink chapter ground (cool near-black; the old `#0c0d10` is retired) |
+| `--c-ink-raised` (`--ink-raised`) | `#10141c` | Panels on ink |
+| `--c-ink-raised-2` | `#171c26` | Panels on panels |
+| `--c-paper` (`--paper`) | `#e8ebf0` | Paper chapter ground (cool drafting paper, not warm cream) |
+| `--c-paper-raised` | `#f5f7fa` | Cards on paper |
+| `--c-paper-sunk` | `#dde1e8` | Wells on paper |
+| `--c-paper-ink` (`--paper-ink`) | `#0d1220` | Headings on paper |
+| `--c-mark-blue` (`--mark-blue`, `--v-blue`) | `#0145c0` | The mark's blue: strokes, fills, line work, buttons and links on paper |
+| `--c-mark-blue-light` / `-deep` | `#0569d1` / `#02178a` | The mark's light and shaded blue |
+| `--c-mark-red` (`--mark-red`, `--v-red`) | `#e60d1e` | The mark's red: attack moments on ink only. 4.21:1 on ink, so never text |
+| `--c-mark-red-deep` | `#9a0415` | The mark's shaded red |
+| `--v-gradient` | blue to red, left to right | Progress bar, key rules, 404 code only |
 
-Rules: text never uses the pure mark colours, only the `-text` tints. Blue is the default accent; red is kept for the attack and security moments. No gradient text.
+### Chapter Tokens and Contrast
 
-Full ratio table (including on raised panels) is in the comment block at the top of `css/site.css`.
+Measured with WCAG 2.x relative luminance (script, and again in the browser by `tests/e2e/tokens.spec.ts`, which fails any text token under 4.5:1 or UI token under 3:1 on any surface of either ground).
 
-### Type
+**Ink** (`:root`, `[data-chapter="ink"]`)
+
+| Token | Value | on ground `#07090d` | on raised `#10141c` | on raised-2 `#171c26` |
+|---|---|---|---|---|
+| `--text-strong` | `#f4f6fa` | 18.42 | 17.04 | 15.77 |
+| `--text` | `#dfe4ec` | 15.60 | 14.44 | 13.37 |
+| `--muted` | `#9aa3b2` | 7.83 | 7.25 | 6.71 |
+| `--faint` | `#8a93a3` | 6.44 | 5.96 | 5.51 |
+| `--blue-text` | `#8fb0f5` | 9.20 | 8.51 | 7.88 |
+| `--blue-text-hover` | `#b9cdfa` | 12.50 | 11.57 | 10.71 |
+| `--red-text` | `#ff8f95` | 9.12 | 8.44 | 7.81 |
+| `--ok` | `#8fc99a` | 10.43 | 9.65 | 8.93 |
+| `--err` | `#f08a7e` | 8.20 | 7.59 | 7.02 |
+| `--blue-ui` (3:1) | `#5f86e6` | 5.73 | 5.30 | 4.91 |
+| `--red-ui` (3:1) | `#ff6670` | 7.01 | 6.49 | 6.00 |
+| `--line-input` (3:1) | `#7d8494` | 5.31 | 4.92 | 4.55 |
+
+Button: `--btn-text` `#07090d` on `--btn-bg` `#dfe4ec` (text), 15.60; on `--btn-bg-hover` `#f4f6fa`, 18.42. `--marker` (eyebrow marker) is `--red-text`. `--radius` 0.
+
+**Paper** (`[data-chapter="paper"]`)
+
+| Token | Value | on ground `#e8ebf0` | on raised `#f5f7fa` | on sunk `#dde1e8` |
+|---|---|---|---|---|
+| `--text-strong` | `#0d1220` | 15.63 | 17.40 | 14.24 |
+| `--text` | `#1f2636` | 12.65 | 14.09 | 11.53 |
+| `--muted` | `#4a5366` | 6.46 | 7.19 | 5.89 |
+| `--faint` | `#566074` | 5.29 | 5.89 | 4.82 |
+| `--blue-text` | `#0145c0` | 6.72 | 7.49 | 6.13 |
+| `--blue-text-hover` | `#02178a` | 11.78 | 13.11 | 10.73 |
+| `--red-text` | `#b00d1c` | 6.02 | 6.70 | 5.48 |
+| `--ok` | `#1f6b33` | 5.48 | 6.10 | 4.99 |
+| `--err` | `#a8261a` | 5.94 | 6.62 | 5.41 |
+| `--blue-ui` (3:1) | `#0145c0` | 6.72 | 7.49 | 6.13 |
+| `--red-ui` (3:1) | `#c40f1d` | 5.12 | 5.70 | 4.66 |
+| `--line-input` (3:1) | `#6b7486` | 3.93 | 4.38 | 3.58 |
+
+Button: `--btn-text` white on `--btn-bg` mark blue, 8.03; on `--btn-bg-hover` mark blue deep `#02178a`, 14.07. `--marker` is mark blue. `--radius` 6px.
+
+Hairlines (`--line`, `--line-strong`: text colour at 14% and 30%) are decorative separators, not information carriers. Selection: mark red with white text on both grounds.
+
+### Type (vantixia.in System, Task 1.2)
+
+Owner decision 2026-12-11: the text styling follows vantixia.in. Full spec: `docs/reference/vantixia-in-typography.md` (source `cyberxield/css/cyber.css`). It supersedes the earlier Newsreader and Instrument Sans system and the "no ALL-CAPS eyebrow" rule.
 
 | Family | Token | Role | Weights shipped |
 |---|---|---|---|
-| Newsreader | `--font-display` | h1 to h4, statements, FAQ questions, index titles, pull-quotes | 300, 400, 400 italic |
-| Instrument Sans | `--font-body` | Body, UI, buttons, nav | 400, 500, 600 |
-| IBM Plex Mono | `--font-mono` | Number labels, metadata, code | 400, 500 |
+| Chakra Petch | `--font-display`, `--font-display-caps` | h1 to h5, buttons, nav, stat numerals, pull quote, 404 code | 500, 600, 700 |
+| IBM Plex Sans | `--font-body` | Body and UI text | 400, 500, 600 |
+| IBM Plex Mono | `--font-mono` | Eyebrows, labels, breadcrumbs, chips, CVE IDs, footer headings and base bar | 400, 500 |
+| Orbitron | `--font-wordmark` | `.brand__word` only | 700 |
 
-Fluid scale (clamped between 360px and 1440px viewports): `--step--2` 12.5 to 13px (mono labels; nothing on the site renders below 12px), `--step--1` 15 to 16px (UI, nav, small print), `--step-0` 17 to 18px (body, card and list descriptions, buttons), `--step-1` 19 to 23px (lede), `--step-2` 23 to 32px (h3), `--step-3` 30 to 48px, `--step-4` 37 to 68px (h2), `--step-5` 42 to 84px (h1). The home hero title has its own clamp (42 to 78px).
+| Role | Tokens | Value |
+|---|---|---|
+| Body | `--body-*` | 1rem, 400, leading 1.7; p margin 0 0 1em; `text-wrap: pretty` |
+| h1 to h5 base | `--heading-*` | leading 1.15, `text-wrap: balance`, margin 0 0 0.6em |
+| h1 | `--h1-*` | clamp(2.2rem, 5.5vw, 4.2rem), 700, 0.01em |
+| Hero h1 | `--hero-*` | clamp(1.9rem, 3.5vw, 3rem), 700, leading 1.1, 0.01em, uppercase |
+| Inner page h1 | `--h1-*`, `--page-head-case` | h1 size, 700, uppercase |
+| h2 / h3 / h4 / h5 | `--h2-*` to `--h5-*` | clamp(1.7rem, 3.4vw, 2.6rem) 600 / 1.25rem 600 / 1.05rem 600 / 1rem 600 |
+| Card h3 | `--card-h3-*` | clamp(1.4rem, 3vw, 2.05rem), 600, leading 1.18 |
+| Lead / page sub | `--lead-*`, `--page-sub-*` | 1.08rem, leading 1.7, muted, 54ch / 1.05rem, 68ch |
+| Eyebrow | `--eyebrow-*` | Plex Mono 0.74rem, 0.22em, uppercase, muted; `//:` marker at 500 in `--marker` (red family on ink, mark blue on paper), then a 1px gradient rule up to 220px; under 40rem block, 0.16em, no rule |
+| Buttons | `--btn-*` | 0.92rem, 600, 0.08em, uppercase |
+| Nav / drawer / nav button | `--nav-*` | 0.88rem 500 0.12em uppercase / 1.05rem / 0.78rem |
+| Footer | `--footer-*` | headings Plex Mono 0.72rem 0.24em uppercase; links and tagline 0.92rem; base bar Plex Mono 0.72rem 0.1em |
+| Breadcrumb | `--crumb-*` | Plex Mono 0.74rem, 0.14em; separator in `--marker` |
+| Stats | `--stat-*` | numeral clamp(1.6rem, 2.6vw, 2.2rem) 700 leading 1; label 0.82rem leading 1.5 |
+| CVE card | `--cve-*`, `--chip-*` | kicker Plex Mono 0.78rem 0.14em uppercase; title 1.45rem 600; chips Plex Mono 0.75rem 0.04em uppercase |
+| Prose / legal | `--prose-*`, `--legal-h2-size` | 1.02rem, leading 1.7, 76ch; headings margin 1.8em 0 0.6em; legal h2 clamp(1.25rem, 2.3vw, 1.6rem) 600 with a mono numeral |
+| 404 code | `--code-404-size` | clamp(5rem, 18vw, 11rem), 700, gradient `--blue-text` to `--red-text` (the pure mark blue is 2.48:1 on ink) |
+| Decorative numerals | `--deco-num-*` | clamp(80px, 9vw, 130px), 700, opacity 0.06, hidden under 40rem |
 
-Rules: headings and buttons in title case; link labels and labels in sentence case ("Read the full profile on vantixia.in", "See how we work, stage by stage"); never all caps, except the wordmark; body copy max about 68 characters (`--measure`).
+Components: `.h-two__rest` (two-tone heading, second sentence in `--blue-text` on its own line), `.eyebrow` (marker in `<b>`), `.stat__num`/`.stat__label`, `.cve-card__kicker`/`.cve-card__title`, `.chip`, `.pull-quote`, `.num-deco`.
 
-### Space, layout, shape, motion
+Loading: `font-display: swap`; metric-matched Arial fallbacks per weight band, calibrated on the site's own headings and paragraphs, plus `Chakra Petch Caps Fallback` tuned on uppercase for the caps roles (`scripts/font-metrics.mjs`; `scripts/qa-font-swap.mjs` finds which font moves a block). Preloaded on every page: Chakra Petch 700, 600 and 500 and IBM Plex Sans 400 (about 51 KB), so every face above the fold is ready at first paint and CLS measures 0.0000 on Home, About and Web Apps, desktop and mobile.
 
-- Spacing: `--space-1` to `--space-7` (4px to 48px), fluid `--space-8` (48 to 80px) and `--space-9` (64 to 100px, section padding). A section head sits 40 to 64px above its content.
-- `.wrap`: content container, max 1320px with fluid side gutters (`--gutter`).
-- Grid: 12 columns, `--col-gap`. Editorial convention: labels sit in columns 1 to 3, headings and content start at column 4 (`.rail-offset` applies that indent to any block).
-- Radius: `--radius` 2px on buttons and fields only. Cards are square.
-- Motion: `--ease-out`, `--dur-fast` 160ms, `--dur` 280ms, `--dur-slow` 900ms; for drawn lines `--ease-draw` and `--dur-draw` 700ms; `--stagger` 70ms between rows. `--v-angle` (33.2deg) is the mark's stroke angle off vertical. Everything is disabled under `prefers-reduced-motion` (see Motion).
+Rules: heading source text stays Title Case (uppercase only through CSS on the hero h1, inner page h1, nav, buttons, eyebrows and footer headings); British spelling; no em dashes. Specimen: `docs/qa/rebuild/type.html` (not published), checked by `scripts/qa-type-specimen.mjs`.
 
-## Components
+### Space, Layout, Shape, Motion
 
-### Layout
+- Spacing: `--space-1` to `--space-7` (4px to 48px), fluid `--space-8` (48 to 80px), `--space-9` (64 to 100px), `--chapter-pad` (72 to 144px, chapter padding).
+- `.wrap`: max 1320px, fluid `--gutter`. `.grid`: 12 columns from 60rem, children span `--span`. `.chapter`: full-bleed band; `--h: 1 | 2` for one or two screens.
+- Radius: `--radius-ink` 0, `--radius-paper` 6px, exposed per chapter as `--radius`.
+- Motion: `--ease-out`, `--ease-draw`, `--dur-fast` 160ms, `--dur` 280ms, `--dur-slow` 900ms, `--dur-draw` 700ms, `--stagger` 70ms, `--v-angle` 33.2deg.
+
+## Chapters, Header Theme and Edge Rail (Task 1.3)
+
+`js/chapters.js` (ES module, `// @ts-check`, loaded with `<script type="module" src="/js/chapters.js">`) reads the page's top-level `[data-chapter]` sections:
+
+- `<html data-theme="ink | paper">`: the ground of the chapter under the header's bottom edge. The chapter layer gives `html[data-theme="paper"] .site-header` the paper tokens, so the sticky header always takes the chapter beneath it. Without script the header stays ink (the page default).
+- `.site-header[data-compact]`: set once the first chapter is behind the header. Compact is drawn with transform and opacity only (the mark scales to 0.85, "TECHNOLOGIES" fades); the header never changes height, so nothing moves and `--header-h` stays true.
+- Edge rail: `<nav class="rail" aria-label="Page chapters" data-rail><ol class="rail__list"><li><a class="rail__link" href="#chapter-id"><span class="rail__label">Name</span></a></li>...</ol></nav>`, placed after the header. Fixed to the right edge from 64rem, hidden below. Each mark is a short rule in `--muted`; the current chapter (the one under the middle of the screen) gets `aria-current="true"`, a longer rule in `--marker`. The name shows on hover and keyboard focus. `<html data-rail-theme>` gives the rail the tokens of the chapter it sits over.
+- A rail link scrolls to its chapter (smooth unless reduced motion), updates the hash and moves focus to the chapter's first h1 to h3 (made focusable with `tabindex="-1"` by script). The rail goes inert while the mobile menu is open, like the rest of the page.
+- Tests: `tests/e2e/chapters.spec.ts` against `tests/e2e/fixtures/chapters.html`.
+
+Page template (task 1.4): `docs/page-template.html` starts every new page: ink hero chapter (breadcrumbs, two-tone h1, one sentence, one button), the edge rail, paper and ink chapter stubs (`.chapter__head`: eyebrow, h2, optional intro, one column), and the ink close; header and footer marker pairs for `npm run sync`; `/js/chapters.js` as a module. The footer partial is an ink chapter (`data-chapter="ink"`), so the header and rail theme correctly over it. `tests/e2e/template.spec.ts` stamps the partials into the template and checks it at 1440, 390 and 320.
+
+## Components (Legacy Layer, Rewired to Semantic Tokens)
+
+Phase 5 (2026-12-12) moved every page onto chapters and removed the pre-rebuild `.section`, `.section-head`, `.section-label`, `.cta-band`, `.service-index`, `.process-line` and the V decorations (`.section--v`, `.cta-band--v`, `.page-hero--v`, `data-parallax="stroke"`) from the stylesheet.
+
+The sections below describe the pre-rebuild components that live in the `legacy` layer. Their colour names are now the semantic tokens (`--ivory` became `--text`, `--ivory-bright` `--text-strong`, `--stone` `--muted`, `--rule` `--line`, `--ink` `--ground`, `--ink-raised` `--raised`). The 3D Logo section remains current.
+
+### Layout (Chapters)
 
 ```html
-<section class="section">           <!-- add section--raised for an alternate band, section--tight for less padding -->
+<section class="chapter chapter--tight" data-chapter="paper" id="ch-services" aria-labelledby="list-title">
   <div class="wrap">
-    <header class="section-head">
-      <p class="section-label"><span class="section-label__num">01</span> Services</p>
-      <h2>What We Build</h2>
-      <p class="section-intro">Optional intro.</p>
+    <header class="chapter__head">
+      <p class="eyebrow"><b>//:</b> Services</p>
+      <h2 id="list-title">What We Build</h2>
+      <p class="lede">Optional intro.</p>
     </header>
-    <div class="rail-offset">...</div>   <!-- aligns with the heading column on wide screens -->
+    ...
     <p class="section-foot"><a class="btn btn--text" href="/process/">See how we work</a></p>
   </div>
 </section>
 ```
 
-Number labels only where the content really is a sequence (home sections, process stages). `.split` gives a 5/7 two-column layout (`.split--wide-left` 7/5, `.split--even` 1/1); its columns may shrink below their longest word. `.lede` is the large grey intro paragraph. Inside a split's content column (`.split > div > .lede`) the lede is ivory, and a following plain `p.section-foot-link` drops to stone at `--measure`.
+Every direct child of `main` is a `section[data-chapter]` (ink or paper) with an id; the first is the ink hero (`chapter page-hero`), the last the ink close (`chapter close`). `chapter--tight` is the inner-page padding (`--space-9`). Two chapters of the same ground are separated by a hairline. A page with four or more chapters carries the edge rail, one link per chapter. Number labels only where the content really is a sequence. `.split` gives a 5/7 two-column layout (`.split--wide-left` 7/5); `.lede` is the grey intro paragraph; `p.section-foot` and `p.section-foot-link` read at 58ch.
+
+### Service rows and the sticky diagram (Phase 5)
+
+`<div class="build" data-build [data-diagram="n"]><ol class="build__list">` with `li.build__item > .build__link` (an `a` on the Services overview, a `div` for deliverables) holding `h3.build__title` and `p.build__desc`; the overview adds `dl.build__facts` under each link. `js/site/diagrams.js` adds the sticky panel from 60rem: one diagram per row on the overview and on Home, or, with `data-diagram="n"`, the one diagram of service n shared by every row (service pages; n follows the order product-discovery 0, web-apps 1, mobile-apps 2, apis-backends 3, ai-llm-integration 4, cloud-devops 5, qa-automation 6, secure-code-review 7). The diagram is decorative (`aria-hidden`); its pulse runs once.
 
 ### Buttons and links
 
@@ -94,7 +199,7 @@ Button labels are a verb plus an object: "Start a Project", "Book a Scoping Call
 
 ### Index list (signature element)
 
-Numbered contents-page list with hairline rules; used for services. Add `data-reveal="rule"` to draw the rules on scroll.
+Numbered contents-page list with hairline rules; used for services. Add `data-reveal="rule"` to draw the rules on scroll (the words never move).
 
 ```html
 <ol class="index-list" data-reveal="rule">
@@ -103,26 +208,6 @@ Numbered contents-page list with hairline rules; used for services. Add `data-re
     <span class="index-item__title">Web Application Development</span>
     <span class="index-item__desc">One-line outcome.</span>
   </a></li>
-</ol>
-```
-
-### Service index (Services page)
-
-The index list expanded into a ledger: display numeral, serif title whose link covers the whole entry, the one-line outcome, and two hairline facts in the right column (one column on phones, two from 48rem, stacked in columns 9 to 12 from 60rem). Use it instead of a card grid wherever a list of services needs detail.
-
-```html
-<ol class="service-index" data-reveal="rule">
-  <li class="service-index__item">
-    <span class="service-index__num" aria-hidden="true">01</span>
-    <div class="service-index__head">
-      <h3 class="service-index__title"><a href="/services/product-discovery/">Product Discovery and UX Design</a></h3>
-      <p class="service-index__outcome">One-line outcome.</p>
-    </div>
-    <dl class="service-index__facts">
-      <div><dt>Typical deliverables</dt><dd>...</dd></div>
-      <div><dt>Security built in</dt><dd>...</dd></div>
-    </dl>
-  </li>
 </ol>
 ```
 
@@ -143,10 +228,9 @@ Whole-card links: put `class="card card--link"` on an `<a>`. Never nest cards.
 
 `.card-grid--open` (add beside `--2` or `--3`) sets the same card markup as hairline-topped columns with no box or fill. Prefer it for short groups that need no container (engagement models on Home and Engagements, the two practices on About). With a `.card__meta`, the subgrid still lines titles, bodies and meta rules up across the row; the meta row aligns to its top, so a longer answer only extends downwards.
 
-### Points, process line, timeline
+### Points, timeline
 
 - `.points`: an `<ol>` of `<li><h3>..</h3><p>..</p></li>`, auto-numbered 01, 02. Three across on wide screens; body text is ivory. Add `.points--2` for two across from 48rem (four principles on About).
-- `.process-line`: an `<ol>` of seven `<li><h3>Stage</h3><p>One line.</p></li>`; vertical rail with nodes on phones, rows of two from 768px and four then three from 960px, with a rail per row; stage 05 is emphasised. Home preview only.
 - `.timeline`: full process page and its set-piece. See the markup comment above `.timeline` in `site.css` (`.timeline__step`, `.timeline__num`, `.timeline__title`, `.timeline__facts` with three `dt`/`dd` pairs). From 60rem the stage numeral is display size (`--step-5`) in the left rail, the title is `--step-4`, "What happens" runs full width in ivory, and the other two facts sit side by side under hairlines.
 - `.facts`: standalone fact list, `<dl class="facts"><div><dt/><dd/></div></dl>`. Each fact sits under its own hairline, ivory `--step-0` text; two columns from 48rem, three from 60rem when there are three or five facts.
 
@@ -169,13 +253,13 @@ Native `<details>`: keyboard and screen reader support for free; no JS. Put the 
 
 On the FAQ page each group is `<div class="split faq-group"><header>label + h2</header><div class="faq">...</div></div>`; from 60rem the header stays pinned beside its questions.
 
-### CTA band
+### Close chapter
 
-`.cta-band > .wrap.cta-band__inner > .cta-band__title (h2) + .cta-band__body (p, .btn-row)`. End every page with it except legal pages and the 404.
+`section.chapter.close[data-chapter="ink"]#ch-close > .wrap > h2.close__title + .close__layout > .close__copy (p.lede, .btn-row)`. End every page with it except legal pages and the 404. Home adds the founder card.
 
 ### Page hero and breadcrumbs
 
-`.page-hero` with `nav.breadcrumbs[aria-label="Breadcrumb"] > ol > li`, the last item `<span aria-current="page">`. Then one `h1` and a `.lede`. That stacked form is used by Contact, Insights, articles (`.page-hero--article`, h1 at 22ch) and legal pages (`.page-hero--legal`, tighter bottom padding).
+`section.chapter.page-hero[data-chapter="ink"]#ch-intro` with `nav.breadcrumbs[aria-label="Breadcrumb"] > ol > li`, the last item `<span aria-current="page">`. Then one `h1` and a `.lede`. That stacked form is used by Contact, Insights, articles (`.page-hero--article`, h1 at 22ch) and legal pages (`.page-hero--legal`, tighter bottom padding).
 
 Interior pages with actions use the split hero:
 
@@ -264,7 +348,7 @@ Error state: add `field--error` to `.field`, `aria-invalid="true"` to the contro
 - Focus: 2px `--blue-text` outline on `:focus-visible` everywhere; do not remove it.
 - `.visually-hidden`: text for screen readers only.
 - `.figure-line`: fine-line SVG figure set on the page with no box or fill (draw a "Fig." header rule and a closing rule inside the SVG) (ivory strokes via `currentColor`, `.fig-strong` for emphasis, secondary lines via `stroke-opacity` in markup). Give the `<svg>` `role="img"` and a `<title>`. Stroke width and label sizes are set in CSS in SVG user units: label `<text>` with `.fig-meta` (header line), `.fig-name` (stage name) or `.fig-sub` (one-line note); do not put `font-size` or `stroke-width` attributes in the markup.
-- Reveal on scroll: `data-reveal` (fade and rise), `data-reveal="rule"` (index list rules draw), `data-reveal="rows"`, `data-reveal="wipe"` or `data-reveal="draw"` (see Motion). Content is visible without JS and under reduced motion; only elements below the fold are ever hidden.
+- Reveal on scroll: `data-reveal="rule"` and `data-reveal="rows"` (index list hairlines draw) and `data-reveal="draw"` (the Home hero mark), see Motion. The fade and rise and the heading wipe are retired (Phase 2): no words are ever hidden to be revealed.
 - `[data-year]`: replaced with the current year by `site.js`.
 
 ### Contact, insights and legal helpers
@@ -284,6 +368,9 @@ Edit only `partials/header.html` and `partials/footer.html`, then `npm run sync`
 | `npm run shoot -- /path/ name` | Full-page screenshots at 1440 and 390 into `docs/qa/`, fails on console errors, CSP violations or external requests. In Git Bash prefix with `MSYS_NO_PATHCONV=1`. |
 | `npm run og` | Re-render `img/og-default.png` (server must be running). |
 | `npm run mesh` | Re-bake `js/logo-mesh.js` (the 3D hero mark) from `scripts/vendor/vantixia-mark.js` with three.js in Node (devDependency only, never published). |
+| `npm run typecheck` | TypeScript 7 check of the new ES modules (`jsconfig.json`: `js/chapters.js`, `js/scroll.js`, `js/site/**` and the typed `js/motion.js`). |
+
+The rebuild QA scripts (`scripts/qa-*.mjs`) are listed in the README under Checks.
 
 ## Changes From Polish Pass
 
@@ -330,11 +417,7 @@ The mark's strokes lean 33.2 degrees off vertical (measured from the PNG: 0.655 
 | Class | What it is | Where it is used |
 |---|---|---|
 | `.v-glyph` | Two blue strokes and one red at the mark's angle, a CSS mask over the brand gradient. `<span class="v-glyph" aria-hidden="true"></span>`, sized in em. | Available for list markers and small labels. |
-| `.section--v` | Add to a `.section`: the glyph stands on the section's top rule at the content edge. | Home: Built, Then Broken and The Difference. At most two per page. |
 | footer rule | The same glyph on the footer's top rule (automatic, every page). | Shared footer. |
-| `.cta-band--v` | The glyph at poster scale, cropped by the band's lower right edge, with parallax. | Home CTA band only (other pages keep the plain band for now). |
-| `.page-hero--v` | The same poster-scale glyph standing on the inner page hero's bottom rule at the right edge, its lower half cropped by the rule, at 15% opacity (text over it stays above 6.9 : 1). Fades in once on load; with `data-parallax="hero"` on the section it drifts up 3rem as the hero scrolls away. | Every inner page hero except the legal pages. Articles have it without `data-parallax` (fade only). |
-| `.section--v[data-parallax="stroke"]` | The divider glyph slides down its own stroke angle into its place on the rule as the section's top rises to mid-viewport (scroll-linked, not timed). At rest without JS and under reduced motion. | Services: the security-first audit band. Each service page: the "Security Built Into" section. |
 | `.timeline__step--secure` | The Secure stage's node fills red instead of blue on the process timeline. | Process page. |
 | `.v-trace` | An SVG line trace of the mark in its own 157 by 120 coordinates: per stroke, a `.v-trace__fill` (light fill) and a `.v-trace__line` (hairline, `pathLength="1"`). Piece colour from `.v-trace__piece--blue` / `--red`; `.v-trace__d1` to `__d3` stagger the draw. In the hero the trace is three stacked SVGs in one box (`.v-trace__layer--guides`, `.v-trace__layer--fills`, then the hairlines), so the fades and parallax run as composited opacity and transform and only the hairlines repaint while drawing; the guides are long hairlines that continue the stroke edges. | Hero (`.v-trace--hero`), 404 (`.v-trace--broken`, the red stroke dashed and knocked out of place), Home sequence (`.v-trace--seq`). |
 | `.sequence__step::before` | The glyph as a list marker beside the active step's number. | Home sequence, pinned mode. |
@@ -343,43 +426,54 @@ The raster logo (`img/vantixia-mark.png`, `.webp`) is always used unmodified. Th
 
 ## Motion
 
-Files: `js/motion.js` (loaded on every page, `defer`, after `site.js`) and the "Brand motif and motion" section near the end of `css/site.css`. No libraries, no inline scripts or styles: JS only sets classes, attributes and CSS custom properties (`element.style.setProperty`), which the CSP allows.
+Files (Rebuild Phase 2, 2026-12-12): `js/scroll.js` (the page's one requestAnimationFrame loop, and Lenis on desktops), `js/motion.js` (a module on every page, after `site.js`), `js/moments/` (the design-lab moments, loaded only on pages that use one) and the "Brand motif and motion" section near the end of `css/site.css`. No CDN, no inline scripts or styles: JS only sets classes, attributes and CSS custom properties (`element.style.setProperty`), which the CSP allows.
+
+Scroll engine (`js/scroll.js`):
+- Lenis 1.3.30 (vendored, MIT) smooths the mouse wheel only on `(hover: hover) and (pointer: fine)` without reduced motion; it is fetched on those devices only, when the page goes idle, and started by the first wheel event (so it adds nothing to page load: its classes on `<html>` restyle the page, which cost Lighthouse mobile about 330 ms of blocking time when it started at load). That first wheel scrolls natively. Touch screens, pens and reduced motion keep native scroll. `<html data-scroll="smooth" | "native">` records the choice.
+- Lenis scrolls the window itself, so the keyboard, the scrollbar, anchor links, focus moves and find-in-page all stay native and Lenis follows them. A key press or a same-page link click stops a wheel glide first; the open mobile menu stops Lenis. Lenis's `anchors` option is off on purpose.
+- One loop: each frame advances Lenis first, then runs the scroll tasks (`addTask({ read, write })`), `onScroll(fn)` listeners and `frame(fn)` callbacks, so every reader sees this frame's position. `js/chapters.js`, `js/motion.js` and `scrub()` in `js/moments/lib.js` all run on it. The loop sleeps when nothing is due.
+
+Moments (`js/moments/`, from the design lab):
+- Put `data-moment="<id>"` (and optional `data-moment-opts='{...}'`) on the host; `motion.js` imports `js/moments/moments.js` only when the page has one. One or two moments a page; an id once.
+- Every moment shows its finished state without script, under reduced motion, on a phone (all but `word-highlight`) and when its module fails. A scrubbed moment that hides words near the screen (`line-carries-colour`, `closing-lift`) puts them back as written whenever it is far from the screen (`scrub(..., { rest })`), so a full-page capture or a print never shows a blank chapter.
+- Site changes to the lab copies (each marked `site:` in the file): `lib.js` scrub runs on the shared loop and has `rest`; `pinned-chapters` divides steps with a top hairline and draws the open step's hairline in the accent (no accent border down one side, impeccable side-tab); `marquee-row` also pauses while focus is inside it; the `.loop-pause` button is styled in `site.css` (layer moments).
 
 Rules:
-- Transform and opacity only. No layout properties, no scroll-jacking: the page always scrolls natively.
+- Transform and opacity only. No layout properties, no scroll-jacking: the page always scrolls natively (Lenis moves the native scroll position; it never transforms the content).
+- Nothing that carries words is hidden to be revealed: no fade-in on cards or sections, no heading wipe, no row rise, no text parallax. Strokes may draw (list hairlines, the timeline line and nodes, the V trace). The words that move are a moment's, and only one or two moments a page.
 - The single allowed exception: the `stroke-dashoffset` load draws of the V trace (the Home hero and the 404 trace; the Built, Then Broken figure steps with opacity and transform only). They are short (0.7s) and repaint only a few hairlines in a small SVG, so they stay; nothing else may animate a paint or layout property.
-- Scroll-driven parts use CSS `animation-timeline: scroll()` / `view()` where supported; `motion.js` provides the fallback (one IntersectionObserver for reveals, one rAF-throttled scroll and resize loop for everything else).
-- Content is complete and visible without JS. Under `prefers-reduced-motion: reduce` nothing animates: the progress bar stays as a static indicator (JS writes `--progress` on scroll, no animation), parallax offsets are zero, reveals are skipped, the sequence is not pinned and every element rests in its final state.
-- Scroll tasks in `motion.js` are `addTask({ read, write })`: every task reads its boxes first, then every task writes, so a frame never interleaves layout reads with style writes. Keep new tasks to that shape.
-- Scroll-driven (`view()`) animations keep their element on a composited layer for as long as they exist (Chromium, whatever the fill mode). Never put one on a block of body text that stays on screen: text on a composited layer renders soft. That is why `rows` is time-based.
-- One orchestrated moment per page at most (the hero trace on Home, the knocked stroke on 404). Reveals are for headings and lists, not every block.
+- Scroll-driven parts use CSS `animation-timeline: scroll()` / `view()` where supported; `motion.js` provides the fallback (one IntersectionObserver for the stroke reveals, tasks on the shared loop for everything else).
+- Content is complete and visible without JS. Under `prefers-reduced-motion: reduce` nothing animates: the progress bar stays as a static indicator (JS writes `--progress` on scroll, no animation), parallax offsets are zero, stroke reveals are skipped, the sequence is not pinned, moments show their finished state and every element rests in its final state.
+- Scroll tasks are `addTask({ read, write })` (from `js/scroll.js`): every task reads its boxes first, then every task writes, so a frame never interleaves layout reads with style writes. Keep new tasks to that shape.
+- Scroll-driven (`view()`) animations keep their element on a composited layer for as long as they exist (Chromium, whatever the fill mode). Never put one on a block of body text that stays on screen: text on a composited layer renders soft.
+- `tests/e2e/motion.spec.ts` checks that no text is hidden on load on any page (with motion, with reduced motion, with JS off) and that every moment mounts and rests visible; `tests/e2e/scroll.spec.ts` checks the scroll engine.
 
 ### API
 
 | Hook | Markup | What happens |
 |---|---|---|
 | Reading progress | `<div class="read-progress" aria-hidden="true" data-progress>` (in the header partial, every page) | A 2px `--blue-ui` bar at the top of the viewport scales with page scroll (CSS `scroll()`, else JS writes `--progress`). A red tip (`::after`, the last 8% of the bar) fades in over the last 10% of the page, so the bar ends in red only at the end of the read. Transform and opacity only. |
-| Fade and rise | `data-reveal` | As before: elements below the fold rise in once when scrolled to (IntersectionObserver). |
-| Rule draw | `data-reveal="rule"` on an `.index-list` or `.service-index` | Hairlines draw in turn (IntersectionObserver). |
-| Rows | `data-reveal="rows"` on a list whose `li` carry a `::before` rule (`.index-list`) | Rows below the fold rise in turn (staggered by `--stagger` using `--i`, set by JS) and their rules draw when the list enters (IntersectionObserver, time-based, fill backwards only). Deliberately not scroll-driven: a finished row must leave its composited layer so the text renders crisp. |
-| Heading wipe | `data-reveal="wipe"` on an `h2` | A cover in the band's colour shrinks away to the right, led by a blue hairline (CSS `view()`, else IntersectionObserver). On a raised band the cover colour is set automatically (`.section--raised`, `.cta-band`); elsewhere set `--wipe-bg`. The cover is a flat block in that colour, so the heading must sit on a solid `--ink` or `--ink-raised` background: never use the wipe over an image, a gradient, the motif or any other pattern, where the cover would show as a box. |
+| Moment | `data-moment="<id>"` on the host, markup as in the moment's file header | See Moments above. Seven are available: `word-highlight`, `marquee-row`, `pinned-chapters`, `counter-rolls`, `line-carries-colour`, `lines-rise`, `closing-lift`. |
+| Rule draw | `data-reveal="rule"` on an `.index-list` or `.service-index` | Hairlines draw in turn (IntersectionObserver). The rows' words never move. |
+| Rows | `data-reveal="rows"` on a list whose `li` carry a `::before` rule (`.index-list`) | The hairlines draw row by row (staggered by `--stagger` using `--i`, set by JS) when the list enters. Until Phase 2 the rows themselves rose in; that is retired. |
+| Heading wipe | retired (Phase 2) | It hid headings under a cover until a scroll-driven view timeline uncovered them, so a full-page capture showed blank headings below the fold. Headings now stand as written; a chapter that wants its heading to arrive uses the `lines-rise` moment. |
 | Parallax | `data-parallax` on the element whose `transform` reads `--parallax` (`hero` for the hero mark) | The diagonal strokes drift up to 2.5rem against the scroll (CSS `view()`, else JS writes `--parallax`, -1 to 1). |
-| Pinned sequence | `<section class="section sequence" data-sequence>` with `.sequence__stage`, `.sequence__steps > li[data-step]`, `.sequence__figure` (see the markup comment in `site.css`) | On screens at least 60rem wide and 50rem tall (where all five steps fit under the header), JS adds `.is-pinned`: the section grows by 35svh per step, the stage sticks under the header in a compact layout (top-aligned, the intro line visually hidden but still read), and `data-step` (1 to 5) plus `aria-current="step"` follow the native scroll. CSS changes the figure per step: sketch outlines, then the blue strokes (fills at 0.55), then the red stroke strikes in at Attack; at Release the ink outlines fade out and the fills reach full opacity, so the mark stands in its true colours. Otherwise it is a stacked list with the complete figure. |
-| Stroke accent | `data-parallax="stroke"` on a `.section--v` | The divider glyph slides into place along the mark's angle as the section rises to mid-viewport (CSS named view timeline `--stroke`, else JS writes `--parallax` from 1 to 0). |
-| Page hero | `class="page-hero page-hero--v" data-parallax="hero"` | The hero glyph fades in on load and drifts up as the hero exits (CSS view timeline `--page-hero`, else JS writes `--parallax` from 0 to 1 using the closest `.hero` or `.page-hero`). |
-| Process timeline | `data-timeline` on `ol.timeline`, `data-reveal="step"` on each `li.timeline__step` | A blue line (`.timeline::after`) grows over the grey rail with its tip at the middle of the viewport; each stage's node fills as the tip reaches it (red at `.timeline__step--secure`), and each stage's numeral then content rise in as it enters. CSS view timelines where supported (with `view-timeline-inset: 0`, since the default inset takes on the page's `scroll-padding-top` and pushed the tip about 88px past the middle; the range starts 0.6rem later to match the line's `top`); otherwise JS adds `.is-drawing`, writes `--draw` (0 to 1, measured from the line's own top) and toggles `.is-reached`, and the stages use the plain fade and rise. Without JS and under reduced motion the line and nodes are complete. |
+| Pinned sequence | `<section class="chapter sequence" data-chapter="ink" data-sequence>` (Home chapter 4, Built, Then Broken) with a `.sequence__dock` inside the figure for the 3D mark, and `.sequence__stage`, `.sequence__steps > li[data-step]`, `.sequence__figure` (see the markup comment in `site.css`) | On screens at least 60rem wide and 50rem tall (where all five steps fit under the header), JS adds `.is-pinned`: the section grows by 35svh per step, the stage sticks under the header in a compact layout (top-aligned, the intro line visually hidden but still read), and `data-step` (1 to 5) plus `aria-current="step"` follow the native scroll. CSS changes the figure per step: sketch outlines, then the blue strokes (fills at 0.55), then the red stroke strikes in at Attack; at Release the ink outlines fade out and the fills reach full opacity, so the mark stands in its true colours. Otherwise it is a stacked list with the complete figure. |
+| Stroke accent | retired (Phase 5) | `.section--v` and `data-parallax="stroke"` were removed with the pre-rebuild sections. |
+| Page hero glyph | retired (Phase 5) | `page-hero--v` was removed; inner heroes are plain ink chapters. `data-parallax="hero"` survives only on the Home `.hero__mark-inner`. |
+| Process timeline | `data-timeline` on `ol.timeline`, `data-reveal="step"` on each `li.timeline__step` | A blue line (`.timeline::after`) grows over the grey rail with its tip at the middle of the viewport; each stage's node fills as the tip reaches it (red at `.timeline__step--secure`). The stages' words stand as written (their rise-in is retired, Phase 2). CSS view timelines where supported (with `view-timeline-inset: 0`, since the default inset takes on the page's `scroll-padding-top` and pushed the tip about 88px past the middle; the range starts 0.6rem later to match the line's `top`); otherwise JS adds `.is-drawing`, writes `--draw` (0 to 1, measured from the line's own top) and toggles `.is-reached`. Without JS and under reduced motion the line and nodes are complete. |
 | Load draw | `.v-trace--hero` / `.v-trace--broken` | The trace draws itself once on load (stroke-dashoffset, 700ms, strokes staggered 60, 120 and 180ms), then its fill layer fades in (400ms from 500ms) and its guides (300ms from 600ms): about 0.9s in all. On Home the hero mark carries `data-reveal="draw"`: where it is not yet in view (phones, below the fold) the draw is held paused (`.is-pending`) and plays as it enters. Keep this the only load animation on a page: on Home, splitting it into composited layers took mobile Lighthouse total blocking time from about 600ms to under 100ms. |
 
 | 3D hero mark | `data-logo3d` on the Home `.hero__mark` | See "3D Logo (Home Hero)" below. |
 
 ### Using it on a page
 
-1. Make sure the page head has `<script src="/js/site.js" defer></script>` then `<script src="/js/motion.js" defer></script>` (the page template has both). The progress bar comes with the header partial.
-2. Pick at most one heading or list reveal per section: `data-reveal="wipe"` on the section `h2`, `data-reveal="rows"` on an index list. Inner page heroes take `page-hero--v` (plus `data-parallax="hero"` except on articles); never wipe the `h1`, it is the largest paint.
-   Articles: nothing in the article body moves (no wipes on body headings, asides or the CTA band); the hero glyph fade and the reading progress bar are the only motion. Legal pages: theme colours only (blue section numbers), no motif and no reveals.
-3. Use `.section--v` on at most two section boundaries per page.
+1. Make sure the page head has `<script src="/js/site.js" defer></script>` then `<script type="module" src="/js/motion.js"></script>` (the page template has both, plus the `/js/chapters.js` module). The progress bar comes with the header partial.
+2. Give a page one or two moments at most (`data-moment`), and at most one stroke reveal per section (`data-reveal="rows"` or `"rule"` on an index list). A page that really needs more sets `<html data-moments-max="n">` (Home only, n = 3).
+   Articles: nothing in the article body moves; the reading progress bar is the only motion. Legal pages: theme colours only (blue section numbers), no motif and no reveals.
+3. Start from `docs/page-template.html`: ink hero, paper and ink chapters, ink close, edge rail when the page has four or more chapters.
 4. Check the page with reduced motion on (DevTools rendering panel) and with JS off: everything must read in full.
-5. Run `npm run sync`, `npm run lint`, then the Playwright suite (`tests/e2e/motion-404.spec.ts` covers reduced motion).
+5. Run `npm run sync`, `npm run lint`, `npm run typecheck`, then the Playwright suite (`tests/e2e/motion.spec.ts` sweeps every page for hidden text; `motion-404.spec.ts` covers the timeline).
 
 ## Changes From Brand and Motion Upgrade, Stage 1 (2026-12-11)
 
@@ -431,9 +525,9 @@ Plan: `docs/site-plan.md` section 10. Home only; the 2D trace stays the poster, 
 **Files**
 - `js/logo3d.js` (ES module, renderer and interactions), `js/logo-mesh.js` (generated geometry), `js/vendor/ogl/` (OGL 1.0.11, Unlicense: `core/Renderer.js`, `core/Program.js`, `core/Geometry.js`, `math/Vec3.js`, `math/functions/Vec3Func.js`, unmodified, relative imports kept; licence in `LICENSE.txt`). All under `js`, which is on the build and serve allow-list.
 - Geometry source: the owner's procedural model from the design lab (`lab3d/dist/vantixia-mark.js`), copied unmodified to `scripts/vendor/vantixia-mark.js`. `npm run mesh` builds it with three.js in Node, applies each facet pivot, and writes positions, flat normals, sRGB colour ramps, a tag (bit 0 red family, bit 1 gloss streak) and indices: 1279 vertices, 1052 triangles.
-- Added JS, gzip: logo3d 6.2 KB, logo-mesh 12.6 KB, OGL 12.5 KB, the `initLogo3d` loader in `motion.js` about 1.4 KB; about 32.7 KB in all (budget 40 KB).
+- Added JS, gzip: logo3d 6.2 KB (8.7 KB after the Phase 4 stage and dock logic), logo-mesh 12.6 KB, OGL 12.5 KB, the `initLogo3d` loader in `motion.js` about 1.4 KB; about 35.2 KB in all (budget 40 KB).
 
-**Loading** (`initLogo3d` in `js/motion.js`): after `load` plus an idle callback, and only while the hero is on screen. Skipped entirely under `prefers-reduced-motion: reduce`, `navigator.deviceMemory` below 4, `navigator.connection.saveData`, or without `WebGLRenderingContext` / `ResizeObserver`. The loader creates the canvas and its WebGL context itself, so a browser that cannot make a context never downloads the module. Visibility, the scroll split and the trace's box come from one `addTask({ read, write })` in the existing scroll loop; no new observers.
+**Loading** (`initLogo3d` in `js/motion.js`): 3 s after `load` (`LOGO_DELAY`, rebuild Phase 4, open question 28), then at the next idle callback, so the start-up stays off first paint and out of Lighthouse's window. Skipped entirely under `prefers-reduced-motion: reduce`, `navigator.deviceMemory` below 4, `navigator.connection.saveData`, or without `WebGLRenderingContext` / `ResizeObserver`. The loader creates the canvas and its WebGL context itself, so a browser that cannot make a context never downloads the module. Visibility, the scroll split and the trace's box come from one `addTask({ read, write })` in the existing scroll loop; no new observers.
 
 **Look**: the model's own per facet colour ramps (sampled from the logo), lit with the lab rig's key and fill directions: Lambert balanced so a face square to the viewer shows its ramp colour unchanged, a sharp clearcoat style highlight (stronger on the two gloss edges) and a faint cool rim. Colours are never tinted. Transparent canvas on the page's dark ground.
 
@@ -444,6 +538,18 @@ Plan: `docs/site-plan.md` section 10. Home only; the 2D trace stays the poster, 
 - Drag to spin (any pointer, on the canvas): horizontal only, with inertia, then an under damped spring to the nearest front pose. `touch-action: pan-y`, so vertical swipes always scroll the page, phones included.
 - Scroll split: as the hero scrolls away (0 to 50% of its height), the red family (outer and inner strips) lifts away (translate and a small turn) and rejoins on the way back.
 - Rendering runs only while the hero is on screen and the tab is visible; DPR capped at 2; resized with a ResizeObserver on the canvas.
+
+**Docking and stages** (rebuild Phase 4, `docs/qa/rebuild/phase4.md`): one canvas and one WebGL context. While the hero is in view the canvas lives in the hero figure; once the hero is off screen and Built, Then Broken is within about 1.5 screens, the canvas is moved into `.sequence__dock` and fades in there (and moves back on the way up). Past the chapter it is parked and draws no frames. In the dock `setStage(name, t)` drives five looks from the pinned sequence's `data-step` and progress:
+
+| Stage | 3D look |
+|---|---|
+| `sketch` | Feature-edge wireframe, 1 px lines (506 edges derived at mount from the baked triangles) |
+| `build` | The blue slabs fade in solid |
+| `test` | A soft band of light sweeps down the slabs with the stage's progress |
+| `attack` | The red family comes in solid and splits away (the hero's split amplitude) |
+| `release` | The parts lock back into the mark (the hero's own resting look) |
+
+The 2D figure steps aside (opacity only; box and accessible name kept) while the 3D mark is the picture. Docking happens on the pinned layout only (at least 60rem wide and 50rem tall, no reduced motion); elsewhere the 2D figure is stepped by `data-step` as before. Stage and dock logic live in `js/logo3d.js` (8.7 KB gzip); `js/motion.js` only publishes the step, progress and rect. Tests: `tests/e2e/logo3d-dock.spec.ts` (one context, stage per step, zero frames when parked, re-dock on scroll up, loss while docked, no WebGL, reduced motion, phone).
 
 **Layout**: `.hero__canvas` is absolute inside `.hero__mark-inner`, overhanging the trace box by 20% on each side so turning slabs are not cropped (the hero clips the overhang). The projection puts the model's front plane exactly over the trace. No layout shift; Lighthouse CLS 0.0001 desktop, 0 mobile.
 

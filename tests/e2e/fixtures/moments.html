@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fixture: Every Moment on One Page</title>
+  <!-- Test fixture only (tests/e2e/motion.spec.ts serves it through a route). A real page holds one or two
+       moments; this one holds all seven so the loader, the finished states and the rest states are checked
+       together. The words are placeholders, never published. -->
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
+  <script type="module" src="/js/motion.js"></script>
+</head>
+<body>
+  <main id="main">
+    <section class="chapter" style="--h: 1" data-chapter="ink" id="m-hero" aria-labelledby="m-hero-title">
+      <div class="wrap"><h1 id="m-hero-title">Moments Fixture</h1><p>Every moment the site may use, top to bottom.</p></div>
+    </section>
+
+    <section class="chapter" data-chapter="ink" id="m-wh" aria-label="Statement" data-moment="word-highlight">
+      <div class="wrap"><p class="mo-wh__text">We design and build software, then an offensive security practice attacks it before it ships, so <strong>nothing reaches your users untested</strong>.</p></div>
+    </section>
+
+    <section class="chapter" data-chapter="ink" id="m-mq" aria-label="Marquee">
+      <div class="wrap">
+        <div data-moment="marquee-row">
+          <ul class="mo-mq__track"><li>Item Alpha</li><li>Item Bravo</li><li>Item Charlie</li><li>Item Delta</li><li>Item Echo</li><li>Item Foxtrot</li><li>Item Golf</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" data-chapter="ink" id="m-pc" aria-labelledby="m-pc-title" data-moment="pinned-chapters">
+      <div class="wrap mo-pc__grid">
+        <div class="mo-pc__text">
+          <h2 id="m-pc-title">Built, Then Broken</h2>
+          <ol class="mo-pc__steps">
+            <li class="mo-pc__step"><h3>Sketch</h3><p>The first step's two lines of text.</p><figure class="mo-pc__visual"><img src="/img/og-default.png" alt="Sketch stage" width="1200" height="630"></figure></li>
+            <li class="mo-pc__step"><h3>Build</h3><p>The second step's two lines of text.</p><figure class="mo-pc__visual"><img src="/img/og-generic.png" alt="Build stage" width="1200" height="630"></figure></li>
+            <li class="mo-pc__step"><h3>Attack</h3><p>The third step's two lines of text.</p><figure class="mo-pc__visual"><img src="/img/og-default.png" alt="Attack stage" width="1200" height="630"></figure></li>
+          </ol>
+        </div>
+        <div class="mo-pc__visuals frame"></div>
+      </div>
+    </section>
+
+    <section class="chapter" data-chapter="ink" id="m-cr" aria-label="Figures">
+      <div class="wrap">
+        <div data-moment="counter-rolls">
+          <p class="t-stat">17</p><p>first figure</p>
+          <p class="t-stat">90+</p><p>second figure</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" data-chapter="paper" id="m-lc" aria-labelledby="m-lc-title" data-moment="line-carries-colour" data-moment-opts='{"from": "inverse"}'>
+      <div class="wrap"><h2 id="m-lc-title">Seven Stages</h2><p>The line carries the paper ground up through this chapter.</p></div>
+    </section>
+
+    <section class="chapter" data-chapter="ink" id="m-lr" aria-labelledby="m-lr-title" data-moment="lines-rise">
+      <div class="wrap"><div class="chapter__head"><h2 id="m-lr-title">Founder Line Rises in Here</h2><p class="mo-lr__follow">The lead line follows the heading.</p></div></div>
+    </section>
+
+    <div data-moment="closing-lift">
+      <section class="chapter mo-cl__sheet" data-chapter="paper" id="m-cl" aria-labelledby="m-cl-title">
+        <div class="wrap"><h2 id="m-cl-title">The Last Content Chapter</h2><p>It lifts away like a sheet.</p></div>
+      </section>
+      <section class="mo-cl__under" aria-labelledby="m-close-title">
+        <img class="mo-cl__img" src="/img/og-generic.png" alt="" width="1200" height="630">
+        <div class="mo-cl__band"><div class="wrap"><h2 id="m-close-title">Tell Us What You Are Building</h2><p>The closing line.</p></div></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

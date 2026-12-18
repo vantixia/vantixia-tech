@@ -1,0 +1,141 @@
+== home desktop
+desktop run 1: perf 100 a11y 100 LCP 0.4 s TBT 20 ms CLS 0
+desktop run 2: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 3: perf 100 a11y 100 LCP 0.4 s TBT 30 ms CLS 0
+desktop median perf: 100
+(node:28920) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== home mobile
+mobile run 1: perf 97 a11y 100 LCP 2.0 s TBT 120 ms CLS 0
+mobile run 2: perf 99 a11y 100 LCP 1.7 s TBT 0 ms CLS 0
+mobile run 3: perf 96 a11y 100 LCP 2.0 s TBT 130 ms CLS 0
+mobile median perf: 97
+(node:31292) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== services desktop
+desktop run 1: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 2: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 3: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop median perf: 100
+(node:21384) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== services mobile
+mobile run 1: perf 100 a11y 100 LCP 1.5 s TBT 0 ms CLS 0
+mobile run 2: perf 100 a11y 100 LCP 1.5 s TBT 0 ms CLS 0
+mobile run 3: perf 98 a11y 100 LCP 2.0 s TBT 0 ms CLS 0
+mobile median perf: 100
+(node:18372) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== webapps desktop
+desktop run 1: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 2: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 3: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop median perf: 100
+(node:592) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== webapps mobile
+mobile run 1: perf 96 a11y 100 LCP 1.8 s TBT 160 ms CLS 0
+mobile run 2: perf 100 a11y 100 LCP 1.5 s TBT 0 ms CLS 0
+mobile run 3: perf 100 a11y 100 LCP 1.5 s TBT 0 ms CLS 0
+mobile median perf: 100
+(node:1484) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== about desktop
+desktop run 1: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 2: perf 100 a11y 100 LCP 0.4 s TBT 20 ms CLS 0
+desktop run 3: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop median perf: 100
+(node:24392) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== about mobile
+mobile run 1: perf 97 a11y 100 LCP 2.1 s TBT 0 ms CLS 0
+mobile run 2: perf 98 a11y 100 LCP 1.8 s TBT 40 ms CLS 0
+mobile run 3: perf 100 a11y 100 LCP 1.5 s TBT 0 ms CLS 0
+mobile median perf: 98
+(node:31724) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== process desktop
+desktop run 1: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 2: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 3: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop median perf: 100
+(node:30844) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== process mobile
+mobile run 1: perf 100 a11y 100 LCP 1.5 s TBT 0 ms CLS 0
+mobile run 2: perf 100 a11y 100 LCP 1.5 s TBT 0 ms CLS 0
+mobile run 3: perf 97 a11y 100 LCP 2.1 s TBT 0 ms CLS 0
+mobile median perf: 100
+(node:5128) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== contact desktop
+desktop run 1: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 2: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 3: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop median perf: 100
+(node:26808) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== contact mobile
+mobile run 1: perf 100 a11y 100 LCP 1.5 s TBT 0 ms CLS 0
+mobile run 2: perf 100 a11y 100 LCP 1.5 s TBT 0 ms CLS 0
+mobile run 3: perf 100 a11y 100 LCP 1.5 s TBT 0 ms CLS 0
+mobile median perf: 100
+(node:13648) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== insights desktop
+desktop run 1: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 2: perf 100 a11y 100 LCP 0.4 s TBT 10 ms CLS 0
+desktop run 3: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop median perf: 100
+(node:17796) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== insights mobile
+mobile run 1: perf 100 a11y 100 LCP 1.5 s TBT 0 ms CLS 0
+mobile run 2: perf 100 a11y 100 LCP 1.5 s TBT 0 ms CLS 0
+mobile run 3: perf 100 a11y 100 LCP 1.5 s TBT 0 ms CLS 0
+mobile median perf: 100
+(node:26020) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== article desktop
+desktop run 1: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 2: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 3: perf 100 a11y 100 LCP 0.4 s TBT 20 ms CLS 0
+desktop median perf: 100
+(node:28228) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== article mobile
+mobile run 1: perf 91 a11y 100 LCP 1.7 s TBT 340 ms CLS 0
+mobile run 2: perf 98 a11y 100 LCP 1.8 s TBT 110 ms CLS 0
+mobile run 3: perf 98 a11y 100 LCP 1.8 s TBT 90 ms CLS 0
+mobile median perf: 98
+(node:22068) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== privacy desktop
+desktop run 1: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 2: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 3: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop median perf: 100
+(node:29852) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== privacy mobile
+mobile run 1: perf 98 a11y 100 LCP 1.8 s TBT 0 ms CLS 0
+mobile run 2: perf 100 a11y 100 LCP 1.5 s TBT 0 ms CLS 0
+mobile run 3: perf 98 a11y 100 LCP 1.8 s TBT 0 ms CLS 0
+mobile median perf: 98
+(node:32392) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== faq desktop
+desktop run 1: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 2: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop run 3: perf 100 a11y 100 LCP 0.4 s TBT 0 ms CLS 0
+desktop median perf: 100
+(node:27304) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+== faq mobile
+mobile run 1: perf 98 a11y 100 LCP 1.8 s TBT 0 ms CLS 0
+mobile run 2: perf 98 a11y 100 LCP 1.8 s TBT 0 ms CLS 0
+mobile run 3: perf 100 a11y 100 LCP 1.5 s TBT 0 ms CLS 0
+mobile median perf: 98
+(node:13960) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ALLDONE

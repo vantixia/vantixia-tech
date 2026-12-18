@@ -27,11 +27,14 @@
   <meta name="twitter:description" content="How to report a vulnerability in tech.vantixia.in: what is in scope, how to send a report, the rules for testing and what happens after you do.">
   <meta name="twitter:image" content="https://tech.vantixia.in/img/og-generic.png">
 
-  <link rel="preload" href="/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
-  <script src="/js/motion.js" defer></script>
+  <script type="module" src="/js/motion.js"></script>
+  <script type="module" src="/js/chapters.js"></script>
 
   <script type="application/ld+json">
   {
@@ -115,7 +118,7 @@
 
 <main id="main">
 
-  <section class="page-hero page-hero--legal">
+  <section class="chapter page-hero page-hero--legal" data-chapter="ink" id="ch-intro" aria-labelledby="page-title">
     <div class="wrap">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
@@ -130,7 +133,8 @@
     </div>
   </section>
 
-  <div class="wrap article-layout legal-layout">
+  <section class="chapter" data-chapter="paper" id="ch-article" aria-labelledby="page-title">
+    <div class="wrap article-layout legal-layout">
       <div class="article-layout__toc">
         <nav class="toc" aria-labelledby="toc-title">
           <p class="toc__title" id="toc-title">Sections</p>
@@ -218,12 +222,13 @@
         <p>If you are unsure whether something is allowed, ask us first at <a href="mailto:info@vantixia.in">info@vantixia.in</a>.</p>
       </div>
     </article>
-  </div>
+    </div>
+  </section>
 
 </main>
 
 <!-- footer:start -->
-<footer class="site-footer">
+<footer class="site-footer" data-chapter="ink">
   <div class="wrap">
     <div class="site-footer__grid">
       <div>

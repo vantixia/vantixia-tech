@@ -27,11 +27,14 @@
   <meta name="twitter:description" content="How projects start, timelines, ownership, stack, security and working together.">
   <meta name="twitter:image" content="https://tech.vantixia.in/img/og-generic.png">
 
-  <link rel="preload" href="/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
-  <script src="/js/motion.js" defer></script>
+  <script type="module" src="/js/motion.js"></script>
+  <script type="module" src="/js/chapters.js"></script>
 
   <script type="application/ld+json">
   {
@@ -240,9 +243,22 @@
 </header>
 <!-- header:end -->
 
+<nav class="rail" aria-label="Page chapters" data-rail>
+  <ol class="rail__list">
+    <li><a class="rail__link" href="#ch-intro"><span class="rail__label">Overview</span></a></li>
+    <li><a class="rail__link" href="#process"><span class="rail__label">Process</span></a></li>
+    <li><a class="rail__link" href="#timelines"><span class="rail__label">Timelines</span></a></li>
+    <li><a class="rail__link" href="#ownership"><span class="rail__label">Ownership</span></a></li>
+    <li><a class="rail__link" href="#stack"><span class="rail__label">Stack</span></a></li>
+    <li><a class="rail__link" href="#security"><span class="rail__label">Security</span></a></li>
+    <li><a class="rail__link" href="#working-together"><span class="rail__label">Working Together</span></a></li>
+    <li><a class="rail__link" href="#ch-close"><span class="rail__label">Start a Project</span></a></li>
+  </ol>
+</nav>
+
 <main id="main">
 
-  <section class="page-hero page-hero--v" data-parallax="hero">
+  <section class="chapter page-hero" data-chapter="ink" id="ch-intro" aria-labelledby="page-title">
     <div class="wrap page-hero__layout">
       <nav class="breadcrumbs" aria-label="Breadcrumb">
         <ol>
@@ -265,12 +281,12 @@
     </div>
   </section>
 
-  <section class="section section--tight" id="process" aria-labelledby="process-title">
+  <section class="chapter chapter--tight" data-chapter="paper" id="process" aria-labelledby="process-title">
     <div class="wrap">
       <div class="split faq-group">
         <header>
-          <p class="section-label">Process</p>
-          <h2 id="process-title" data-reveal="wipe">Getting Started</h2>
+          <p class="eyebrow"><b>//:</b> Process</p>
+          <h2 id="process-title">Getting Started</h2>
         </header>
         <div class="faq">
           <details>
@@ -296,12 +312,12 @@
     </div>
   </section>
 
-  <section class="section section--tight" id="timelines" aria-labelledby="timelines-title">
+  <section class="chapter chapter--tight" data-chapter="paper" id="timelines" aria-labelledby="timelines-title">
     <div class="wrap">
       <div class="split faq-group">
         <header>
-          <p class="section-label">Timelines</p>
-          <h2 id="timelines-title" data-reveal="wipe">How Long Things Take</h2>
+          <p class="eyebrow"><b>//:</b> Timelines</p>
+          <h2 id="timelines-title">How Long Things Take</h2>
         </header>
         <div class="faq">
           <details>
@@ -328,12 +344,12 @@
   </section>
 
   <!-- TODO(rajnish): confirm IP terms. The ownership answers below defer to the contract on purpose; replace them once your contract template is settled. -->
-  <section class="section section--tight" id="ownership" aria-labelledby="ownership-title">
+  <section class="chapter chapter--tight" data-chapter="paper" id="ownership" aria-labelledby="ownership-title">
     <div class="wrap">
       <div class="split faq-group">
         <header>
-          <p class="section-label">Ownership</p>
-          <h2 id="ownership-title" data-reveal="wipe">Code, IP and Handover</h2>
+          <p class="eyebrow"><b>//:</b> Ownership</p>
+          <h2 id="ownership-title">Code, IP and Handover</h2>
         </header>
         <div class="faq">
           <details>
@@ -360,12 +376,12 @@
   </section>
 
   <!-- TODO(rajnish): name your preferred languages and frameworks if you want them listed here. -->
-  <section class="section section--tight" id="stack" aria-labelledby="stack-title">
+  <section class="chapter chapter--tight" data-chapter="paper" id="stack" aria-labelledby="stack-title">
     <div class="wrap">
       <div class="split faq-group">
         <header>
-          <p class="section-label">Stack</p>
-          <h2 id="stack-title" data-reveal="wipe">What We Build With</h2>
+          <p class="eyebrow"><b>//:</b> Stack</p>
+          <h2 id="stack-title">What We Build With</h2>
         </header>
         <div class="faq">
           <details>
@@ -391,12 +407,12 @@
     </div>
   </section>
 
-  <section class="section section--tight" id="security" aria-labelledby="security-title">
+  <section class="chapter chapter--tight" data-chapter="ink" id="security" aria-labelledby="security-title">
     <div class="wrap">
       <div class="split faq-group">
         <header>
-          <p class="section-label">Security</p>
-          <h2 id="security-title" data-reveal="wipe">How Security Fits In</h2>
+          <p class="eyebrow"><b>//:</b> Security</p>
+          <h2 id="security-title">How Security Fits In</h2>
         </header>
         <div class="faq">
           <details>
@@ -422,12 +438,12 @@
     </div>
   </section>
 
-  <section class="section section--tight" id="working-together" aria-labelledby="working-title">
+  <section class="chapter chapter--tight" data-chapter="paper" id="working-together" aria-labelledby="working-title">
     <div class="wrap">
       <div class="split faq-group">
         <header>
-          <p class="section-label">Working together</p>
-          <h2 id="working-title" data-reveal="wipe">Time Zones, Communication and NDAs</h2>
+          <p class="eyebrow"><b>//:</b> Working Together</p>
+          <h2 id="working-title">Time Zones, Communication and NDAs</h2>
         </header>
         <div class="faq">
           <details>
@@ -454,17 +470,17 @@
     </div>
   </section>
 
-  <section class="cta-band">
-    <div class="wrap cta-band__inner">
-      <div class="cta-band__title">
-        <h2 id="cta-title" data-reveal="wipe">Ask Us Directly</h2>
-      </div>
-      <div class="cta-band__body">
-        <p>If your question is about your own project, the quickest answer is a short email or a scoping call.</p>
-        <div class="btn-row">
+  <section class="chapter close" data-chapter="ink" id="ch-close" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 class="close__title" id="cta-title">Ask Us Directly</h2>
+      <div class="close__layout">
+        <div class="close__copy">
+          <p class="lede">If your question is about your own project, the quickest answer is a short email or a scoping call.</p>
+          <div class="btn-row">
           <a class="btn btn--primary" href="mailto:info@vantixia.in?subject=Question%20from%20tech.vantixia.in">Email info@vantixia.in</a>
           <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
           <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+          </div>
         </div>
       </div>
     </div>
@@ -473,7 +489,7 @@
 </main>
 
 <!-- footer:start -->
-<footer class="site-footer">
+<footer class="site-footer" data-chapter="ink">
   <div class="wrap">
     <div class="site-footer__grid">
       <div>

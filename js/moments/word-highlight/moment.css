@@ -1,0 +1,10 @@
+/* word-highlight: the statement in the display face; each word rests at half ink on the ground and turns to ink when
+   the scroll reaches it, a <strong> word to the accent. Without script every word is ink. */
+.mo-wh__text, [data-moment="word-highlight"] > .container > p { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h2); line-height: 1.16; letter-spacing: var(--display-tracking); max-width: 960px; text-wrap: pretty; }
+/* site: opacity, not colour. On one flat ground, ink at half opacity is the lab's 50% colour mix of ink and ground. */
+.mo-wh .mo-w { color: var(--ink); opacity: .5; transition: opacity 160ms ease; }
+.mo-wh .mo-w.is-on { opacity: 1; }
+.mo-wh strong { font-weight: inherit; }
+.mo-wh strong .mo-w { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .mo-wh .mo-w { opacity: 1; transition: none; } }
+@media (max-width: 47.99rem) { .mo-wh__text, [data-moment="word-highlight"] > .container > p { line-height: 1.3; } }

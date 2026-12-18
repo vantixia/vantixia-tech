@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en-GB" data-moments-max="3">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +11,7 @@
   <link rel="alternate" type="application/rss+xml" title="Vantixia Technologies Insights" href="https://tech.vantixia.in/feed.xml">
   <link rel="icon" href="/img/vantixia-mark.png" type="image/png">
   <link rel="apple-touch-icon" href="/img/vantixia-mark.png">
-  <meta name="theme-color" content="#0c0d10">
+  <meta name="theme-color" content="#07090d">
 
   <meta property="og:site_name" content="Vantixia Technologies">
   <meta property="og:locale" content="en_IN">
@@ -28,11 +28,15 @@
   <meta name="twitter:description" content="Engineers build it. Security researchers break it. Then it ships.">
   <meta name="twitter:image" content="https://tech.vantixia.in/img/og-default.png">
 
-  <link rel="preload" href="/fonts/newsreader-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/chakra-petch-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
-  <script src="/js/motion.js" defer></script>
+  <script type="module" src="/js/motion.js"></script>
+  <script type="module" src="/js/chapters.js"></script>
+  <script type="module" src="/js/site/diagrams.js"></script>
 
   <script type="application/ld+json">
   {
@@ -120,18 +124,40 @@
 </header>
 <!-- header:end -->
 
+<!-- Edge rail: one link per chapter, in page order (js/chapters.js marks the current one) -->
+<nav class="rail" aria-label="Page chapters" data-rail>
+  <ol class="rail__list">
+    <li><a class="rail__link" href="#ch-hero"><span class="rail__label">Home</span></a></li>
+    <li><a class="rail__link" href="#ch-statement"><span class="rail__label">What We Do</span></a></li>
+    <li><a class="rail__link" href="#ch-built"><span class="rail__label">Built, Then Broken</span></a></li>
+    <li><a class="rail__link" href="#ch-build"><span class="rail__label">What We Build</span></a></li>
+    <li><a class="rail__link" href="#ch-difference"><span class="rail__label">The Difference</span></a></li>
+    <li><a class="rail__link" href="#ch-stages"><span class="rail__label">Seven Stages</span></a></li>
+    <li><a class="rail__link" href="#ch-proof"><span class="rail__label">Proof</span></a></li>
+    <li><a class="rail__link" href="#ch-engage"><span class="rail__label">Engagements</span></a></li>
+    <li><a class="rail__link" href="#ch-founder"><span class="rail__label">Founder</span></a></li>
+    <li><a class="rail__link" href="#ch-questions"><span class="rail__label">Questions</span></a></li>
+    <li><a class="rail__link" href="#ch-close"><span class="rail__label">Start a Project</span></a></li>
+  </ol>
+</nav>
+
 <main id="main">
 
-  <!-- 1. Hero -->
-  <section class="hero">
+  <!-- 1. Hero (ink). The 3D mark's mount (.hero__mark, data-logo3d) is unchanged. -->
+  <section class="hero hero--home" data-chapter="ink" id="ch-hero" aria-labelledby="hero-title">
     <div class="wrap hero__layout">
-      <h1 class="hero__title" id="hero-title">Software Built by Engineers and Broken by Security Researchers Before It Ships</h1>
+      <h1 class="hero__title" id="hero-title">Software Built by Engineers. <span class="h-two__rest">Broken by Security Researchers Before It Ships.</span></h1>
       <div class="hero__copy">
-        <p class="lede">We design and build web apps, mobile apps, APIs, AI features and cloud platforms. Before launch, researchers from Vantixia Cybersecurity attack the build the way a real adversary would, and we fix what they find.</p>
+        <p class="lede">We design and build web apps, mobile apps, APIs, AI features and cloud platforms, then security researchers attack them before release.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="/contact/">Start a Project</a>
           <a class="btn btn--secondary" href="/process/">See How We Work</a>
         </div>
+        <ul class="fact-row" role="list" aria-label="Founder facts">
+          <li><span class="stat__num">7</span><span class="stat__label">Published CVEs</span></li>
+          <li><span class="stat__num">9</span><span class="stat__label">Offensive security certifications</span></li>
+          <li><span class="stat__num">10+</span><span class="stat__label">Hall&#8209;of&#8209;fame recognitions</span></li>
+        </ul>
         <p class="hero__credit">The engineering practice of Vantixia</p>
       </div>
       <!-- A line trace of the V mark's strokes (the logo file itself is never redrawn);
@@ -162,14 +188,25 @@
     </div>
   </section>
 
-  <!-- 2. Built, then broken. js/motion.js pins this on wide screens and steps through
-       the stages as you scroll; without it (or with reduced motion) it is a plain list. -->
-  <section class="section section--v sequence" data-sequence aria-labelledby="sequence-title">
+  <!-- 2. Statement (ink): the words light from grey to white as the paragraph crosses the screen -->
+  <section class="chapter statement" data-chapter="ink" id="ch-statement" aria-labelledby="statement-title">
+    <div class="wrap">
+      <p class="eyebrow"><b>//:</b> 01 What We Do</p>
+      <h2 class="visually-hidden" id="statement-title">What We Do</h2>
+      <div class="statement__body" data-moment="word-highlight">
+        <p class="mo-wh__text statement__text">Vantixia Technologies designs and builds web apps, mobile apps, APIs, AI features and cloud platforms. Before launch, researchers from Vantixia Cybersecurity <strong>attack</strong> every build the way a real adversary would, and we fix what they find.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Built, then broken (ink). js/motion.js pins this on wide screens and steps through the stages as you scroll;
+       without it (or with reduced motion) it is a plain list. Phase 4 docks the 3D mark into the figure. -->
+  <section class="chapter sequence" data-chapter="ink" id="ch-built" data-sequence aria-labelledby="sequence-title">
     <div class="sequence__stage">
       <div class="wrap sequence__layout">
         <header class="sequence__head">
-          <p class="section-label"><span class="section-label__num">01</span> One build, sketch to release</p>
-          <h2 id="sequence-title" data-reveal="wipe">Built, Then Broken</h2>
+          <p class="eyebrow"><b>//:</b> 02 One Build, Sketch to Release</p>
+          <h2 id="sequence-title">Built, Then Broken</h2>
           <p class="section-intro">Engineers build it. Security researchers break it. Then it ships.</p>
         </header>
         <ol class="sequence__steps" role="list">
@@ -180,6 +217,7 @@
           <li class="sequence__step" data-step="5"><h3><span class="sequence__num">05</span> Release</h3><p>Deployed by the pipeline, never by hand.</p></li>
         </ol>
         <figure class="sequence__figure">
+          <div class="sequence__mark">
           <svg class="v-trace v-trace--seq" viewBox="-6 -6 169 132" role="img" aria-labelledby="sequence-fig-title" focusable="false">
             <title id="sequence-fig-title">The V mark assembled stage by stage: sketched in outline, its blue strokes built and tested, the red stroke added at the attack stage, complete at release.</title>
             <g class="v-trace__piece v-trace__piece--blue seq-p1">
@@ -205,74 +243,107 @@
               </g>
             </g>
           </svg>
+          <!-- Where the 3D mark docks while this chapter is pinned (js/logo3d.js); the 2D figure above stays the accessible, no-JS and fallback version. -->
+          <div class="sequence__dock" aria-hidden="true"></div>
+          </div>
           <figcaption class="sequence__caption">Fig. 1 <span>One build, sketch to release</span></figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- 3. What we build -->
-  <section class="section">
+  <!-- 5. What we build (paper). The list is the content; js/site/home.js adds the sticky panel (a line diagram per service,
+       drawn from data in that file) and follows the scroll. Without it the panel is simply absent. -->
+  <section class="chapter" data-chapter="paper" id="ch-build" aria-labelledby="build-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label"><span class="section-label__num">02</span> Services</p>
-        <h2 id="build-title" data-reveal="wipe">What We Build</h2>
-        <p class="section-intro">Eight services, each designed, built and tested by our engineers, then reviewed by people whose day job is breaking software.</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> 03 Services</p>
+        <h2 id="build-title">What We Build</h2>
+        <p class="lede">Eight services, each designed, built and tested by our engineers, then reviewed by people whose day job is breaking software.</p>
       </header>
-      <ol class="index-list" role="list" data-reveal="rows">
-        <li><a class="index-item" href="/services/product-discovery/">
-          <span class="index-item__num">01</span>
-          <span class="index-item__title">Product Discovery and UX Design</span>
-          <span class="index-item__desc">Turn a loose idea into a scoped, testable plan before anyone writes production code.</span>
-        </a></li>
-        <li><a class="index-item" href="/services/web-apps/">
-          <span class="index-item__num">02</span>
-          <span class="index-item__title">Web Application Development</span>
-          <span class="index-item__desc">Web apps and dashboards shipped in small, reviewed increments you can see working.</span>
-        </a></li>
-        <li><a class="index-item" href="/services/mobile-apps/">
-          <span class="index-item__num">03</span>
-          <span class="index-item__title">Mobile App Development</span>
-          <span class="index-item__desc">iOS and Android apps built for the stores, with the API behind them secured as well.</span>
-        </a></li>
-        <li><a class="index-item" href="/services/apis-backends/">
-          <span class="index-item__num">04</span>
-          <span class="index-item__title">APIs and Backend Systems</span>
-          <span class="index-item__desc">APIs, services and integrations with access control designed in rather than added later.</span>
-        </a></li>
-        <li><a class="index-item" href="/services/ai-llm-integration/">
-          <span class="index-item__num">05</span>
-          <span class="index-item__title">AI and LLM Integration</span>
-          <span class="index-item__desc">LLM features with guardrails, tested for prompt injection and data leakage before release.</span>
-        </a></li>
-        <li><a class="index-item" href="/services/cloud-devops/">
-          <span class="index-item__num">06</span>
-          <span class="index-item__title">Cloud and DevOps</span>
-          <span class="index-item__desc">Repeatable pipelines, infrastructure as code and systems you can watch.</span>
-        </a></li>
-        <li><a class="index-item" href="/services/qa-automation/">
-          <span class="index-item__num">07</span>
-          <span class="index-item__title">QA and Test Automation</span>
-          <span class="index-item__desc">Unit, integration and end-to-end suites that run on every merge.</span>
-        </a></li>
-        <li><a class="index-item" href="/services/secure-code-review/">
-          <span class="index-item__num">08</span>
-          <span class="index-item__title">Secure Code Review and Pre-release Pentest</span>
-          <span class="index-item__desc">Your existing code reviewed and attacked before it goes live, with a written fix plan.</span>
-        </a></li>
-      </ol>
+      <div class="build" data-build>
+        <ol class="build__list" role="list">
+          <li class="build__item"><a class="build__link" href="/services/product-discovery/">
+            <span class="build__title">Product Discovery and UX Design</span>
+            <span class="build__desc">Turn a loose idea into a scoped, testable plan before anyone writes production code.</span>
+          </a></li>
+          <li class="build__item"><a class="build__link" href="/services/web-apps/">
+            <span class="build__title">Web Application Development</span>
+            <span class="build__desc">Web apps and dashboards shipped in small, reviewed increments you can see working.</span>
+          </a></li>
+          <li class="build__item"><a class="build__link" href="/services/mobile-apps/">
+            <span class="build__title">Mobile App Development</span>
+            <span class="build__desc">iOS and Android apps built for the stores, with the API behind them secured as well.</span>
+          </a></li>
+          <li class="build__item"><a class="build__link" href="/services/apis-backends/">
+            <span class="build__title">APIs and Backend Systems</span>
+            <span class="build__desc">APIs, services and integrations with access control designed in rather than added later.</span>
+          </a></li>
+          <li class="build__item"><a class="build__link" href="/services/ai-llm-integration/">
+            <span class="build__title">AI and LLM Integration</span>
+            <span class="build__desc">LLM features with guardrails, tested for prompt injection and data leakage before release.</span>
+          </a></li>
+          <li class="build__item"><a class="build__link" href="/services/cloud-devops/">
+            <span class="build__title">Cloud and DevOps</span>
+            <span class="build__desc">Repeatable pipelines, infrastructure as code and systems you can watch.</span>
+          </a></li>
+          <li class="build__item"><a class="build__link" href="/services/qa-automation/">
+            <span class="build__title">QA and Test Automation</span>
+            <span class="build__desc">Unit, integration and end-to-end suites that run on every merge.</span>
+          </a></li>
+          <li class="build__item"><a class="build__link" href="/services/secure-code-review/">
+            <span class="build__title">Secure Code Review and Pre-release Pentest</span>
+            <span class="build__desc">Your existing code reviewed and attacked before it goes live, with a written fix plan.</span>
+          </a></li>
+        </ol>
+      </div>
     </div>
   </section>
 
-  <!-- 4. The difference -->
-  <section class="section section--raised section--v">
+  <!-- 6. The difference (ink): disciplines on rings around Vantixia Cybersecurity research. The diagram is decorative
+       (aria-hidden); the three practices carry the meaning. -->
+  <section class="chapter" data-chapter="ink" id="ch-difference" aria-labelledby="difference-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label"><span class="section-label__num">03</span> The difference</p>
-        <h2 id="difference-title" data-reveal="wipe">We Sit Next to an Offensive Security Practice</h2>
-        <p class="section-intro">Vantixia Cybersecurity tests AI systems, web apps, APIs and mobile apps for a living. We build next to that practice, and it shapes how every project runs.</p>
-      </header>
-      <ol class="points rail-offset" role="list">
+      <div class="difference">
+        <header class="chapter__head difference__head">
+          <p class="eyebrow"><b>//:</b> 04 The Difference</p>
+          <h2 id="difference-title">We Sit Next to an Offensive Security Practice</h2>
+          <p class="lede">Vantixia Cybersecurity tests AI systems, web apps, APIs and mobile apps for a living. We build next to that practice, and it shapes how every project runs.</p>
+          <p class="difference__proof">Its researchers have published seven CVEs.</p>
+          <p class="difference__link"><a class="link-out" href="https://vantixia.in/research/" rel="noopener noreferrer">See Their Research on vantixia.in</a></p>
+        </header>
+        <div class="orbit" aria-hidden="true" data-orbit>
+          <svg class="orbit__svg" viewBox="0 0 520 520" focusable="false">
+            <circle class="orbit__ring orbit__ring--outer" cx="260" cy="260" r="190" pathLength="1"/>
+            <circle class="orbit__ring orbit__ring--inner" cx="260" cy="260" r="105" pathLength="1"/>
+            <line class="orbit__spoke" x1="260" y1="260" x2="125.6" y2="125.6"/>
+            <line class="orbit__spoke" x1="260" y1="260" x2="394.4" y2="125.6"/>
+            <line class="orbit__spoke" x1="260" y1="260" x2="394.4" y2="394.4"/>
+            <line class="orbit__spoke" x1="260" y1="260" x2="125.6" y2="394.4"/>
+            <line class="orbit__spoke" x1="260" y1="260" x2="260" y2="155"/>
+            <circle class="orbit__core" cx="260" cy="260" r="70"/>
+            <circle class="orbit__dot orbit__dot--1" cx="260" cy="260" r="4"/>
+            <circle class="orbit__dot orbit__dot--2" cx="260" cy="260" r="4"/>
+            <circle class="orbit__dot orbit__dot--3" cx="260" cy="260" r="4"/>
+            <circle class="orbit__dot orbit__dot--4" cx="260" cy="260" r="4"/>
+            <circle class="orbit__dot orbit__dot--5" cx="260" cy="260" r="4"/>
+            <text class="orbit__core-label" x="260" y="244" text-anchor="middle">Vantixia</text>
+            <text class="orbit__core-label" x="260" y="262" text-anchor="middle">Cybersecurity</text>
+            <text class="orbit__core-label" x="260" y="280" text-anchor="middle">research</text>
+            <rect class="orbit__node" x="84.6" y="108.6" width="82" height="34"/>
+            <text class="orbit__label" x="125.6" y="130.6" text-anchor="middle">Design</text>
+            <rect class="orbit__node" x="357.9" y="108.6" width="73" height="34"/>
+            <text class="orbit__label" x="394.4" y="130.6" text-anchor="middle">Build</text>
+            <rect class="orbit__node" x="371.4" y="377.4" width="46" height="34"/>
+            <text class="orbit__label" x="394.4" y="399.4" text-anchor="middle">QA</text>
+            <rect class="orbit__node" x="84.6" y="377.4" width="82" height="34"/>
+            <text class="orbit__label" x="125.6" y="399.4" text-anchor="middle">DevOps</text>
+            <rect class="orbit__node orbit__node--security" x="178.5" y="138" width="163" height="34"/>
+            <text class="orbit__label orbit__label--security" x="260" y="160" text-anchor="middle">Security review</text>
+          </svg>
+        </div>
+      </div>
+      <ol class="practices" role="list">
         <li>
           <h3>Threat Model at Design Time</h3>
           <p>Before the first commit, we map who could attack the product, what they would want and where the trust boundaries sit. The design changes before the code does.</p>
@@ -286,41 +357,67 @@
           <p>Before launch, researchers from Vantixia Cybersecurity attack the build. Findings come back as reproducible issues, fixed in code and retested before sign-off.</p>
         </li>
       </ol>
-      <p class="section-foot"><a class="link-out" href="https://vantixia.in/" rel="noopener noreferrer">Visit Vantixia Cybersecurity</a></p>
     </div>
   </section>
 
-  <!-- 5. How we work (preview) -->
-  <section class="section">
+  <!-- 7. Seven stages (paper): the line fills blue with the scroll and the Secure stage turns red (js/motion.js, data-timeline) -->
+  <section class="chapter" data-chapter="paper" id="ch-stages" aria-labelledby="process-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label"><span class="section-label__num">04</span> Process</p>
-        <h2 id="process-title" data-reveal="wipe">Seven Stages From Discovery to Operate</h2>
-        <p class="section-intro">One delivery line for every project. You see each stage, review its output and know what comes next.</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> 05 Process</p>
+        <h2 id="process-title">Seven Stages From Discovery to Operate</h2>
+        <p class="lede">One delivery line for every project. You see each stage, review its output and know what comes next.</p>
       </header>
-      <ol class="process-line" role="list">
-        <li><h3>Discovery</h3><p>Workshops and a written scope with milestones.</p></li>
-        <li><h3>Design</h3><p>User flows, prototypes and a threat model.</p></li>
-        <li><h3>Build</h3><p>Small, reviewed increments, demoed as they land.</p></li>
-        <li><h3>Test</h3><p>Automated suites and regression runs on every merge.</p></li>
-        <li><h3>Secure</h3><p>Secure code review and a pre&#8209;release pentest.</p></li>
-        <li><h3>Release</h3><p>Deployed by the pipeline, never by hand.</p></li>
-        <li><h3>Operate</h3><p>Monitoring, alerting and planned maintenance.</p></li>
+      <ol class="timeline timeline--compact" role="list" data-timeline>
+        <li class="timeline__step" data-reveal="step"><p class="timeline__num">01</p><div class="timeline__content"><h3 class="timeline__title">Discovery</h3><p class="timeline__line">Workshops and a written scope with milestones.</p></div></li>
+        <li class="timeline__step" data-reveal="step"><p class="timeline__num">02</p><div class="timeline__content"><h3 class="timeline__title">Design</h3><p class="timeline__line">User flows, prototypes and a threat model.</p></div></li>
+        <li class="timeline__step" data-reveal="step"><p class="timeline__num">03</p><div class="timeline__content"><h3 class="timeline__title">Build</h3><p class="timeline__line">Small, reviewed increments, demoed as they land.</p></div></li>
+        <li class="timeline__step" data-reveal="step"><p class="timeline__num">04</p><div class="timeline__content"><h3 class="timeline__title">Test</h3><p class="timeline__line">Automated suites and regression runs on every merge.</p></div></li>
+        <li class="timeline__step timeline__step--secure" data-reveal="step"><p class="timeline__num">05</p><div class="timeline__content"><h3 class="timeline__title">Secure</h3><p class="timeline__line">Secure code review and a pre&#8209;release pentest.</p></div></li>
+        <li class="timeline__step" data-reveal="step"><p class="timeline__num">06</p><div class="timeline__content"><h3 class="timeline__title">Release</h3><p class="timeline__line">Deployed by the pipeline, never by hand.</p></div></li>
+        <li class="timeline__step" data-reveal="step"><p class="timeline__num">07</p><div class="timeline__content"><h3 class="timeline__title">Operate</h3><p class="timeline__line">Monitoring, alerting and planned maintenance.</p></div></li>
       </ol>
-      <p class="section-foot"><a class="btn btn--text" href="/process/">See how we work, stage by stage</a></p>
+      <p class="chapter__foot"><a class="btn btn--text" href="/process/">See how we work, stage by stage</a></p>
     </div>
   </section>
 
-  <!-- 6. Engagement models (preview) -->
-  <section class="section">
+  <!-- 8. Proof (ink): the three real figures roll once on entry; then the seven CVE write-ups. Facts verbatim from vantixia.in. -->
+  <section class="chapter" data-chapter="ink" id="ch-proof" aria-labelledby="proof-title">
     <div class="wrap">
-      <header class="section-head">
-        <p class="section-label"><span class="section-label__num">05</span> Engagements</p>
-        <h2 id="engage-title" data-reveal="wipe">Three Ways to Work With Us</h2>
-        <p class="section-intro">Pick the shape that fits the work. Each one starts with a written scope you review before anything is built.</p>
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> 06 Proof</p>
+        <h2 id="proof-title">Research You Can Check</h2>
+        <p class="lede">Nine offensive security certifications, seven published CVEs and 10+ hall&#8209;of&#8209;fame recognitions, all listed on vantixia.in.</p>
+      </header>
+      <div class="proof__figures" data-moment="counter-rolls">
+        <div class="proof__fig"><p class="proof__num" data-count>7</p><p class="stat__label">Published CVEs</p></div>
+        <div class="proof__fig"><p class="proof__num" data-count>9</p><p class="stat__label">Offensive security certifications</p></div>
+        <div class="proof__fig"><p class="proof__num" data-count>10+</p><p class="stat__label">Hall&#8209;of&#8209;fame recognitions</p></div>
+      </div>
+      <h3 class="visually-hidden">The seven published CVEs</h3>
+      <ul class="cve-grid" role="list">
+        <li><a class="cve-card" href="https://vantixia.in/research/cve-2026-100682-budibase-arbitrary-file-write-rce/" rel="noopener noreferrer"><span class="cve-card__kicker">CVE-2026-100682</span><span class="cve-card__title">How a PWA Icon ZIP Turns a Budibase Builder into Root</span></a></li>
+        <li><a class="cve-card" href="https://vantixia.in/research/cve-2026-109962-froxlor-reseller-missing-authorization/" rel="noopener noreferrer"><span class="cve-card__kicker">CVE-2026-109962</span><span class="cve-card__title">When a Froxlor Reseller Can Read the Admin's Server Config</span></a></li>
+        <li><a class="cve-card" href="https://vantixia.in/research/cve-2026-124428-craft-cms-icon-svg-arbitrary-file-read/" rel="noopener noreferrer"><span class="cve-card__kicker">CVE-2026-124428</span><span class="cve-card__title">How a Craft CMS Icon Endpoint Reads Files Off the Server</span></a></li>
+        <li><a class="cve-card" href="https://vantixia.in/research/cve-2026-137522-tooljet-unauthenticated-draft-query-execution/" rel="noopener noreferrer"><span class="cve-card__kicker">CVE-2026-137522</span><span class="cve-card__title">Running ToolJet's Unpublished Queries Without Logging In</span></a></li>
+        <li><a class="cve-card" href="https://vantixia.in/research/cve-2026-137961-budibase-filesystem-oracle-directory-deletion/" rel="noopener noreferrer"><span class="cve-card__kicker">CVE-2026-137961</span><span class="cve-card__title">How a Budibase Workspace Import Probes, Copies and Deletes Server Paths</span></a></li>
+        <li><a class="cve-card" href="https://vantixia.in/research/cve-2026-137963-tooljet-helm-hardcoded-jwt-encryption-keys/" rel="noopener noreferrer"><span class="cve-card__kicker">CVE-2026-137963</span><span class="cve-card__title">The Public Key That Signed Every ToolJet Helm Session</span></a></li>
+        <li><a class="cve-card" href="https://vantixia.in/research/cve-2026-137964-tooljet-release-workflow-command-injection/" rel="noopener noreferrer"><span class="cve-card__kicker">CVE-2026-137964</span><span class="cve-card__title">How a Pull Request Title Became Shell in ToolJet's Release Pipeline</span></a></li>
+        <li><a class="cve-card cve-card--verify" href="https://db.gcve.eu/credits/dreamer1eh" rel="noopener noreferrer"><span class="cve-card__kicker">GCVE</span><span class="cve-card__title">Verify on GCVE</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 9. Engagement models (paper) -->
+  <section class="chapter" data-chapter="paper" id="ch-engage" aria-labelledby="engage-title">
+    <div class="wrap">
+      <header class="chapter__head">
+        <p class="eyebrow"><b>//:</b> 07 Engagements</p>
+        <h2 id="engage-title">Three Ways to Work With Us</h2>
+        <p class="lede">Pick the shape that fits the work. Each one starts with a written scope you review before anything is built.</p>
       </header>
       <div class="card-grid card-grid--3 card-grid--open">
-        <article class="card">
+        <article class="card card--lift">
           <h3 class="card__title">Fixed Scope Project</h3>
           <p class="card__body">A written scope, agreed milestones and a quote before work starts. We build to the scope and change it only in writing.</p>
           <dl class="card__meta">
@@ -328,7 +425,7 @@
             <dd>A defined product, feature or integration with a clear finish line.</dd>
           </dl>
         </article>
-        <article class="card">
+        <article class="card card--lift">
           <h3 class="card__title">Dedicated Squad</h3>
           <p class="card__body">A small cross-discipline squad working inside your backlog, rituals and tools, with security review built into the cadence.</p>
           <dl class="card__meta">
@@ -336,7 +433,7 @@
             <dd>An ongoing roadmap where priorities move week to week.</dd>
           </dl>
         </article>
-        <article class="card">
+        <article class="card card--lift">
           <h3 class="card__title">Security-First Audit</h3>
           <p class="card__body">A review of an existing codebase and its deployment before new work or a release, delivered as a written report with a prioritised fix plan.</p>
           <dl class="card__meta">
@@ -345,70 +442,36 @@
           </dl>
         </article>
       </div>
-      <p class="section-foot"><a class="btn btn--text" href="/engagements/">Compare engagement models</a></p>
+      <p class="chapter__foot"><a class="btn btn--text" href="/engagements/">Compare engagement models</a></p>
     </div>
   </section>
 
-  <!-- 7. Founder strip. Facts verbatim from vantixia.in; do not add to them. -->
-  <!-- TODO(rajnish): confirm how you are involved in software engagements; this strip states only what vantixia.in states. -->
-  <section class="section section--tight">
-    <div class="wrap">
-      <div class="founder founder--stacked">
-        <div class="founder__id">
-          <p class="section-label"><span class="section-label__num">06</span> Founder</p>
-          <h2 class="founder__name" id="founder-title">Rajnish Kumar</h2>
-          <p class="founder__role">Founder and Lead Security Consultant</p>
-        </div>
-        <div class="founder__text">
-          <p class="founder__bio">Rajnish is an offensive security specialist focused on AI and LLM systems, with deep experience in web application and API security.</p>
-          <p class="founder__creds">Nine offensive security certifications, seven published CVEs and 10+ hall‑of‑fame recognitions.</p>
-          <p class="founder__links"><a class="link-out" href="https://vantixia.in/about/" rel="noopener noreferrer">Read the full profile on vantixia.in</a></p>
-        </div>
-        <div class="founder__proof">
-          <h3 class="visually-hidden">Published CVEs</h3>
-          <ul class="cve-list cve-list--compact" role="list">
-            <li><a href="https://vantixia.in/research/cve-2026-100682-budibase-arbitrary-file-write-rce/" rel="noopener noreferrer">
-              <span class="cve-list__id">CVE-2026-100682</span>
-              <span class="cve-list__what">How a PWA Icon ZIP Turns a Budibase Builder into Root</span>
-            </a></li>
-            <li><a href="https://vantixia.in/research/cve-2026-109962-froxlor-reseller-missing-authorization/" rel="noopener noreferrer">
-              <span class="cve-list__id">CVE-2026-109962</span>
-              <span class="cve-list__what">When a Froxlor Reseller Can Read the Admin's Server Config</span>
-            </a></li>
-            <li><a href="https://vantixia.in/research/cve-2026-124428-craft-cms-icon-svg-arbitrary-file-read/" rel="noopener noreferrer">
-              <span class="cve-list__id">CVE-2026-124428</span>
-              <span class="cve-list__what">How a Craft CMS Icon Endpoint Reads Files Off the Server</span>
-            </a></li>
-            <li><a href="https://vantixia.in/research/cve-2026-137522-tooljet-unauthenticated-draft-query-execution/" rel="noopener noreferrer">
-              <span class="cve-list__id">CVE-2026-137522</span>
-              <span class="cve-list__what">Running ToolJet's Unpublished Queries Without Logging In</span>
-            </a></li>
-            <li><a href="https://vantixia.in/research/cve-2026-137961-budibase-filesystem-oracle-directory-deletion/" rel="noopener noreferrer">
-              <span class="cve-list__id">CVE-2026-137961</span>
-              <span class="cve-list__what">How a Budibase Workspace Import Probes, Copies and Deletes Server Paths</span>
-            </a></li>
-            <li><a href="https://vantixia.in/research/cve-2026-137963-tooljet-helm-hardcoded-jwt-encryption-keys/" rel="noopener noreferrer">
-              <span class="cve-list__id">CVE-2026-137963</span>
-              <span class="cve-list__what">The Public Key That Signed Every ToolJet Helm Session</span>
-            </a></li>
-            <li><a href="https://vantixia.in/research/cve-2026-137964-tooljet-release-workflow-command-injection/" rel="noopener noreferrer">
-              <span class="cve-list__id">CVE-2026-137964</span>
-              <span class="cve-list__what">How a Pull Request Title Became Shell in ToolJet's Release Pipeline</span>
-            </a></li>
-          </ul>
-          <p class="founder__links"><a class="link-out" href="https://db.gcve.eu/credits/dreamer1eh" rel="noopener noreferrer">Verify on GCVE</a></p>
-        </div>
+  <!-- 10. Founder (ink). Facts verbatim from vantixia.in; do not add to them. The line is the practice's own, not a quotation. -->
+  <!-- TODO(rajnish): confirm how you are involved in software engagements; this chapter states only what vantixia.in states. -->
+  <section class="chapter founder-chapter" data-chapter="ink" id="ch-founder" aria-labelledby="founder-title">
+    <div class="wrap founder-chapter__layout">
+      <div class="founder-chapter__line">
+        <p class="eyebrow"><b>//:</b> 08 Founder</p>
+        <p class="pull-quote pull-quote--big"><span>Engineers build it.</span> <span>Security researchers break it.</span> <span class="h-two__rest">Then it ships.</span></p>
+      </div>
+      <div class="founder-chapter__card">
+        <img class="founder-chapter__mark" src="/img/vantixia-mark.webp" alt="" width="157" height="120" loading="lazy">
+        <h2 class="founder__name" id="founder-title">Rajnish Kumar</h2>
+        <p class="founder__role">Founder and Lead Security Consultant</p>
+        <p class="founder__bio">Rajnish is an offensive security specialist focused on AI and LLM systems, with deep experience in web application and API security.</p>
+        <p class="founder__creds">Nine offensive security certifications, seven published CVEs and 10+ hall‑of‑fame recognitions.</p>
+        <p class="founder__links"><a class="link-out" href="https://vantixia.in/about/" rel="noopener noreferrer">Read the full profile on vantixia.in</a></p>
       </div>
     </div>
   </section>
 
-  <!-- 8. FAQ teaser -->
-  <section class="section">
+  <!-- 11. Questions and Insights (paper) -->
+  <section class="chapter" data-chapter="paper" id="ch-questions" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="split">
         <header>
-          <p class="section-label"><span class="section-label__num">07</span> Questions</p>
-          <h2 id="faq-title" class="faq-teaser__title" data-reveal="wipe">Questions Buyers Ask</h2>
+          <p class="eyebrow"><b>//:</b> 09 Questions</p>
+          <h2 id="faq-title" class="faq-teaser__title">Questions Buyers Ask</h2>
           <p class="section-foot-link"><a class="btn btn--text" href="/faq/">Read all questions</a></p>
         </header>
         <div class="faq">
@@ -430,67 +493,89 @@
               <p>From the first sketch. We threat model during design, review security-sensitive code as it lands, scan dependencies in the pipeline and pentest the build before release, with help from the offensive security practice at Vantixia.</p>
             </div>
           </details>
+          <details>
+            <summary class="faq__q">Who Owns the Code and IP?</summary>
+            <div class="faq__answer">
+              <p>Ownership terms are set out in the contract for your engagement, and you can review them before you sign. Work lives in your repositories and accounts from the first commit, so you can see it at every stage.</p>
+            </div>
+          </details>
+          <details>
+            <summary class="faq__q">Which Stack Do You Use?</summary>
+            <div class="faq__answer">
+              <p>Where you already have a sound stack, we work in it. Where you are starting fresh, we recommend mainstream, well-supported tools your future hires will know, and explain the trade-offs in the scope.</p>
+            </div>
+          </details>
+          <!-- TODO(rajnish): confirm you sign client NDAs before scoping calls. -->
+          <details>
+            <summary class="faq__q">Will You Sign an NDA?</summary>
+            <div class="faq__answer">
+              <p>Yes. Send it before the scoping call if you want to share details under it.</p>
+            </div>
+          </details>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- 9. Latest insights -->
-  <section class="section">
-    <div class="wrap">
-      <header class="section-head">
-        <p class="section-label"><span class="section-label__num">08</span> Insights</p>
-        <h2 id="insights-title" data-reveal="wipe">Latest Insights</h2>
-        <p class="section-intro">Working notes from building software next to a security practice, written by Rajnish Kumar.</p>
-      </header>
-      <ol class="index-list post-list" role="list" data-reveal="rule">
-        <li>
-          <article class="index-item post-item" aria-labelledby="home-post-threat-modelling-new-web-app">
-            <p class="index-item__num post-item__date"><time datetime="2026-12-10">10 December 2026</time></p>
-            <h3 class="index-item__title post-item__title" id="home-post-threat-modelling-new-web-app"><a class="post-item__link" href="/insights/threat-modelling-new-web-app/">Threat Modelling a New Web App Before the First Commit</a></h3>
-            <div class="index-item__desc post-item__body">
-              <p>A lightweight threat modelling method for new web apps: assets, trust boundaries, data flows, STRIDE questions, abuse cases, tickets and tests.</p>
-              <p class="post-item__meta">8 min read</p>
-            </div>
-          </article>
-        </li>
-        <li>
-          <article class="index-item post-item" aria-labelledby="home-post-shipping-llm-features-safely">
-            <p class="index-item__num post-item__date"><time datetime="2026-12-10">10 December 2026</time></p>
-            <h3 class="index-item__title post-item__title" id="home-post-shipping-llm-features-safely"><a class="post-item__link" href="/insights/shipping-llm-features-safely/">Shipping LLM Features Safely</a></h3>
-            <div class="index-item__desc post-item__body">
-              <p>Prompt injection, data leakage, unsafe tool calls, output handling and denial-of-wallet: the tests to run before an LLM feature ships.</p>
-              <p class="post-item__meta">9 min read</p>
-            </div>
-          </article>
-        </li>
-        <li>
-          <article class="index-item post-item" aria-labelledby="home-post-pre-release-security-review">
-            <p class="index-item__num post-item__date"><time datetime="2026-12-10">10 December 2026</time></p>
-            <h3 class="index-item__title post-item__title" id="home-post-pre-release-security-review"><a class="post-item__link" href="/insights/pre-release-security-review/">What a Pre-release Security Review Actually Checks</a></h3>
-            <div class="index-item__desc post-item__body">
-              <p>The checks we run between feature complete and live: auth, input handling, secrets, dependencies, configuration, logging and triage.</p>
-              <p class="post-item__meta">8 min read</p>
-            </div>
-          </article>
-        </li>
-      </ol>
-      <p class="section-foot"><a class="btn btn--text" href="/insights/">Read all insights</a></p>
-    </div>
-  </section>
-
-  <!-- 10. CTA band -->
-  <section class="cta-band cta-band--v" data-parallax="cta">
-    <div class="wrap cta-band__inner">
-      <div class="cta-band__title">
-        <h2 id="cta-title" data-reveal="wipe">Tell Us What You Are Building</h2>
+      <div class="insights">
+        <header class="chapter__head insights__head">
+          <p class="eyebrow"><b>//:</b> 10 Insights</p>
+          <h2 id="insights-title">Latest Insights</h2>
+          <p class="lede">Working notes from building software next to a security practice, written by Rajnish Kumar.</p>
+        </header>
+        <ol class="index-list post-list" role="list" data-reveal="rule">
+          <li>
+            <article class="index-item post-item" aria-labelledby="home-post-threat-modelling-new-web-app">
+              <p class="index-item__num post-item__date"><time datetime="2026-12-10">10 December 2026</time></p>
+              <h3 class="index-item__title post-item__title" id="home-post-threat-modelling-new-web-app"><a class="post-item__link" href="/insights/threat-modelling-new-web-app/">Threat Modelling a New Web App Before the First Commit</a></h3>
+              <div class="index-item__desc post-item__body">
+                <p>A lightweight threat modelling method for new web apps: assets, trust boundaries, data flows, STRIDE questions, abuse cases, tickets and tests.</p>
+                <p class="post-item__meta">8 min read</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="index-item post-item" aria-labelledby="home-post-shipping-llm-features-safely">
+              <p class="index-item__num post-item__date"><time datetime="2026-12-10">10 December 2026</time></p>
+              <h3 class="index-item__title post-item__title" id="home-post-shipping-llm-features-safely"><a class="post-item__link" href="/insights/shipping-llm-features-safely/">Shipping LLM Features Safely</a></h3>
+              <div class="index-item__desc post-item__body">
+                <p>Prompt injection, data leakage, unsafe tool calls, output handling and denial-of-wallet: the tests to run before an LLM feature ships.</p>
+                <p class="post-item__meta">9 min read</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="index-item post-item" aria-labelledby="home-post-pre-release-security-review">
+              <p class="index-item__num post-item__date"><time datetime="2026-12-10">10 December 2026</time></p>
+              <h3 class="index-item__title post-item__title" id="home-post-pre-release-security-review"><a class="post-item__link" href="/insights/pre-release-security-review/">What a Pre-release Security Review Actually Checks</a></h3>
+              <div class="index-item__desc post-item__body">
+                <p>The checks we run between feature complete and live: auth, input handling, secrets, dependencies, configuration, logging and triage.</p>
+                <p class="post-item__meta">8 min read</p>
+              </div>
+            </article>
+          </li>
+        </ol>
+        <p class="chapter__foot"><a class="btn btn--text" href="/insights/">Read all insights</a></p>
       </div>
-      <div class="cta-band__body">
-        <p>Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="mailto:info@vantixia.in?subject=New%20project%20enquiry%20(tech.vantixia.in)">Email info@vantixia.in</a>
-          <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
-          <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+    </div>
+  </section>
+
+  <!-- 12. Contact close (ink). The project form lives on /contact/ (it needs the EmailJS script and a wider CSP). -->
+  <section class="chapter close" data-chapter="ink" id="ch-close" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 class="close__title" id="cta-title">Tell Us What You Are Building</h2>
+      <div class="close__layout">
+        <div class="close__copy">
+          <p class="lede">Who uses it, what it has to do and what it has to survive. A short paragraph is enough to begin.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="/contact/">Start a Project</a>
+            <a class="btn btn--secondary" href="mailto:info@vantixia.in?subject=New%20project%20enquiry%20(tech.vantixia.in)">Email info@vantixia.in</a>
+            <!-- TODO(rajnish): confirm this cal.com event suits software projects. -->
+            <a class="btn btn--secondary" href="https://cal.com/vantixia/scoping-call-vantixia" rel="noopener noreferrer">Book a Scoping Call</a>
+          </div>
+        </div>
+        <div class="close__card">
+          <p class="close__name">Rajnish Kumar</p>
+          <p class="close__role">Founder and Lead Security Consultant</p>
+          <p class="close__mail"><a href="mailto:info@vantixia.in">info@vantixia.in</a></p>
         </div>
       </div>
     </div>
@@ -499,7 +584,7 @@
 </main>
 
 <!-- footer:start -->
-<footer class="site-footer">
+<footer class="site-footer" data-chapter="ink">
   <div class="wrap">
     <div class="site-footer__grid">
       <div>

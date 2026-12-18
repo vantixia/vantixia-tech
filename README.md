@@ -8,6 +8,8 @@ The parent site is [vantixia.in](https://vantixia.in), the website of Vantixia C
 
 The site is plain HTML, CSS and JavaScript with no framework and no bundler. The repository root is the web root. Each page is a folder with an `index.html`, so `/services/web-apps/` lives at `services/web-apps/index.html`.
 
+Since the scroll-story rebuild (December 2026, `docs/site-plan.md` section 11) every page is a run of full-bleed chapters: `main > section[data-chapter="ink" | "paper"]`. Paper chapters are building, ink chapters are breaking; the first chapter is an ink hero and the last an ink close. Pages with four or more chapters carry an edge rail. Components, tokens, motion and the 3D mark are documented in `docs/design-system.md`; new pages start from `docs/page-template.html`.
+
 Published paths (the allow-list in `scripts/site-files.mjs`):
 
 | Path | Contents |
@@ -16,11 +18,16 @@ Published paths (the allow-list in `scripts/site-files.mjs`):
 | `about/`, `contact/`, `engagements/`, `faq/`, `process/`, `privacy/`, `terms/`, `security-policy/` | One folder per page |
 | `services/` | Services overview and the eight service pages |
 | `insights/` | Listing page plus one folder per article |
-| `css/site.css` | All styles and design tokens |
+| `css/site.css` | All styles, in cascade layers: tokens, base, chapter (ink and paper grounds), layout, legacy, components, moments, utilities |
 | `js/site.js` | Navigation toggle, scrollable table regions, footer year |
-| `js/motion.js` | Reveal on scroll, reading progress bar, parallax, the Home "Built, Then Broken" sequence (see `docs/design-system.md`, Motion) |
+| `js/scroll.js` | The page's one scroll loop; Lenis smooth scroll on desktop mouse wheels only |
+| `js/chapters.js` | Header takes the theme of the chapter beneath it and compacts; the edge rail of chapters |
+| `js/motion.js` | Stroke reveals, reading progress bar, the process timeline, the Home "Built, Then Broken" pinned sequence, the moment loader and the delayed 3D logo start |
+| `js/moments/` | Design-lab scroll moments (`word-highlight`, `marquee-row`, `counter-rolls` in use), loaded only on pages that carry one |
+| `js/site/diagrams.js` | Hand-drawn SVG service and orbit diagrams (Home, Services overview, the eight service pages) |
+| `js/logo3d.js`, `js/logo-mesh.js` | The interactive 3D V mark on Home: hero, then docked into "Built, Then Broken" through five stages |
 | `js/contact.js` | Contact form, loaded only on `/contact/` |
-| `js/vendor/` | Vendored EmailJS SDK and its licence (no CDN) |
+| `js/vendor/` | Vendored EmailJS SDK, Lenis 1.3.30 and OGL 1.0.11, each with its licence (no CDN) |
 | `fonts/` | Self-hosted woff2 files with their licences |
 | `img/` | Brand mark and Open Graph images |
 | `partials/` | `header.html` and `footer.html`, the source for the shared header and footer |
@@ -76,8 +83,25 @@ Draft in `content-drafts/` first if the article should stay private until it is 
 | `npm run sync:check` | Fails if any page's header or footer differs from `partials/`, or a marker pair is missing. Writes nothing. |
 | `npm run lint` | Zero-dependency checks: canonical and `og:url` match the page path, sitemap matches the pages, internal links and anchors resolve, no dashes, no duplicate ids, one h1, title and description lengths, JSON-LD parses, social image files exist. |
 | `npm run build` | Copies the allow-listed paths into `_site/`, strips `TODO(rajnish)` notes and prints them, and minifies the CSS. Fails if a TODO survives in published HTML or JS. |
-| `npm run e2e` | Playwright across Chromium, Firefox and WebKit. Needs `node scripts/serve.mjs 8080` running and browsers installed once with `npx playwright install`. |
+| `npm run typecheck` | TypeScript 7 check of the new ES modules listed in `jsconfig.json`. |
+| `npm run e2e` | Playwright across Chromium, Firefox and WebKit. Needs `node scripts/serve.mjs 8080` running and browsers installed once with `npx playwright install`. For another port set `E2E_ORIGIN`, for example `E2E_ORIGIN=http://127.0.0.1:5174 npx playwright test --project=chromium`. |
 | `npm run shoot` | Full-page screenshots at 1440 and 390 pixels into `docs/qa/`. Optional. |
+
+The gate run before every rebuild commit: `npm run sync`, `npm run sync:check`, `npm run lint`, `npm run typecheck`, `npm run build`, then the Chromium e2e suite against a server on port 5174.
+
+QA scripts (optional, server on 5174 unless an origin is passed; output goes to `docs/qa/rebuild/`, PNG and raw Lighthouse JSON are git-ignored):
+
+| Script | What it does |
+|---|---|
+| `scripts/qa-rebuild-shoot.mjs <outDir> <origin>` | Full-page shots of every sitemap page and the 404 at 1440 and 390; fails on console, page or HTTP errors. Before and after sets are `docs/qa/rebuild/before/` and `after/`. |
+| `scripts/qa-js-budget.mjs` | Added JavaScript per page type, gzip (Home budget 30,000 bytes, excluding the logo). |
+| `scripts/qa-lh-set.mjs`, `qa-lh-run.mjs`, `qa-lh-summary.mjs` | Lighthouse 13.8.0 (via `npx`) three runs per page and form factor, and a summary of score, LCP, TBT, CLS and long tasks. |
+| `scripts/qa-text-diff.mjs <ref>` | Content guard: the visible words of `main` and every JSON-LD block against a git ref. |
+| `scripts/qa-inner-sweep.mjs`, `qa-overflow.mjs`, `qa-overflow-fine.mjs` | Sideways overflow and JavaScript-off checks on every page in one browser. |
+| `scripts/qa-a11y-probe.mjs`, `qa-leading.mjs` | Tap target, focus and line-height probes. |
+| `scripts/qa-home-chapters.mjs`, `qa-home-motion.mjs`, `qa-motion-frames.mjs` | Home chapter screenshots and motion filmstrips for review. |
+| `scripts/qa-logo3d*.mjs` | 3D mark captures, stages, frame time and robustness (context loss, resize, hidden tab, touch). |
+| `scripts/qa-engines.mjs` | Runs the e2e suite spec by spec on Firefox and WebKit. |
 
 The e2e suite checks every sitemap page at 1440, 768 and 390 pixels for HTTP 200, one h1, a title, console errors, CSP violations, foreign requests and horizontal overflow. It also checks that every internal link returns 200, the contact form states (validation, success, error, honeypot), keyboard navigation, reduced motion and the 404 page. EmailJS requests are stubbed with `page.route`, so nothing leaves the machine. Results are written to `docs/qa/e2e/results.json`.
 

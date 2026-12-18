@@ -85,7 +85,8 @@ test('chapters: a rail link moves focus to the chapter heading (pointer and keyb
   await expect(page.locator('#h-build')).toBeInViewport();
 });
 
-test('chapters: the rail is reachable by keyboard on desktop and hidden under 64rem', async ({ page }) => {
+test('chapters: the rail is reachable by keyboard on desktop and hidden under 64rem', async ({ page, browserName }) => {
+  test.skip(browserName === 'webkit', 'WebKit Tab skips links by default (Safari keyboard-access setting)');
   await open(page, 1440);
   await expect(page.locator('[data-rail]')).toBeVisible();
   let reached = false;

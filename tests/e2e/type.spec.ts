@@ -54,16 +54,16 @@ test('type: families, weights and casing follow the vantixia.in spec', async ({ 
       },
     };
   });
-  expect(s.body?.family).toMatch(/^"IBM Plex Sans"/);
-  expect(s.h1?.family).toMatch(/^"Chakra Petch"/);
+  expect(s.body?.family).toMatch(/^"?IBM Plex Sans"?/);
+  expect(s.h1?.family).toMatch(/^"?Chakra Petch"?/);
   expect(s.h1?.weight).toBe('700');
   expect(s.h1?.transform).toBe('uppercase');
-  expect(s.h2?.family).toMatch(/^"Chakra Petch"/);
-  expect(s.btn?.family).toMatch(/^"Chakra Petch"/);
+  expect(s.h2?.family).toMatch(/^"?Chakra Petch"?/);
+  expect(s.btn?.family).toMatch(/^"?Chakra Petch"?/);
   expect(s.btn?.transform).toBe('uppercase');
   expect(s.nav?.transform).toBe('uppercase');
   expect(s.wordmark?.family).toMatch(/^Orbitron/);
-  expect(s.eyebrow?.family).toMatch(/^"IBM Plex Mono"/);
+  expect(s.eyebrow?.family).toMatch(/^"?IBM Plex Mono"?/);
   expect(s.eyebrow?.transform).toBe('uppercase');
   expect(s.loaded).toEqual({ display700: true, body400: true });
   expect(fontRequests.filter((u) => /newsreader|instrument-sans/.test(u))).toEqual([]);

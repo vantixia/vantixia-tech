@@ -1,0 +1,3 @@
+
+Running 349 tests using 1 worker
+························
